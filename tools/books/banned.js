@@ -862,7 +862,7 @@ ep('Unmasked', 'ev_unmask', [
   n(`You take the microphone. Your hand is shaking. Your voice isn't.`),
   th(`Say it all. Say it so loudly they can't turn the TV down.`),
   n(`"Five years ago, somebody put a bag of money in my room. I didn't touch it until the cameras came. I was banned because I protected a friend."`),
-  n(`"Three weeks ago, the owner of this team told me to bowl a no-ball on a signal. He bought my father's land to make me do it. When I said no to him, his people burned my father's farm."`),
+  n(`"Three weeks ago, the owner of this team told me to bowl a no-ball on a signal. He bought my father's land to make me do it. When I stood up to him, his people burned my father's farm."`),
   iff('refusedBall', 'clean'),
   n(`"And in match three, I did it. I bowled that no-ball. I'm saying it here first, so nobody can say it about me later."`),
   fx({ bapu: 1 }),
