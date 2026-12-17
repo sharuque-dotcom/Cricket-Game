@@ -334,6 +334,7 @@ const Story = {
     const html = `<div class="lang-list">${LANGS.map(l => `<button class="lang-opt ${l.id === I18N.lang && !first ? 'on' : ''}" data-l="${l.id}"><b>${l.native}</b><span>${l.name}</span></button>`).join('')}</div>`;
     const choose = async (l) => {
       Sfx.select(); await I18N.set(l); await Content.lang(l);
+      Track.ev('language_select', { language: l, from: first ? 'first_launch' : 'settings' });
       if (first) done(); else { closeSheet(); done(); }
     };
     if (first) {
@@ -524,7 +525,7 @@ const Story = {
     const e = this.eps()[i];
     this.ep = e; this.replay = replay; this.abort = false;
     this.labels = {}; e.nodes.forEach((n, k) => { if (n.label) this.labels[n.label] = k; });
-    if (!replay) { this.st.flagsAtStart = { ...this.st.flags }; Track.ev('chapter_start', { book: this.st.book, chapter: e.no, shelf: this.shelf().name }); }
+    if (!replay) { this.st.flagsAtStart = { ...this.st.flags }; Track.ev('chapter_start', { book: this.st.book, chapter: String(e.no), lang: I18N.lang, shelf: this.shelf().name }); }
     this.scene = { bg: null, left: null, right: null, speaking: null };
     this.st.cur = { ep: e.id, pos: 0, scene: this.scene, replay };
     this.save();
@@ -836,7 +837,7 @@ const Story = {
     s.done[e.id] = true; s.cur = null;
     if (first) {
       const read = Object.values(s.books).reduce((n, p) => n + Object.keys(p.done || {}).length, 0);
-      Track.ev('chapter_complete', { book: s.book, chapter: e.no, read, shelf: this.shelf().name });
+      Track.ev('chapter_complete', { book: s.book, chapter: String(e.no), read, lang: I18N.lang, shelf: this.shelf().name });
       if (read === 1) Track.ev('first_chapter_complete', { book: s.book });
       if (read === 3) Track.ev('third_chapter_complete', { book: s.book });
     }
