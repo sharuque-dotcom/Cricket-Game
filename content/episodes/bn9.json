@@ -1,0 +1,275 @@
+{
+ "id": "bn9",
+ "no": 9,
+ "book": "banned",
+ "title": "The Signal",
+ "art": "ev_haystack_fire",
+ "cast": {
+  "kavya": {
+   "name": "Kavya Bhatt",
+   "col": "#c084fc"
+  },
+  "vicky": {
+   "name": "Vicky Sehgal",
+   "col": "#2dd4bf"
+  },
+  "bapu": {
+   "name": "Bapu",
+   "col": "#f59e0b"
+  },
+  "golu": {
+   "name": "Golu",
+   "col": "#facc15"
+  },
+  "simmi": {
+   "name": "Simmi",
+   "col": "#f472b6"
+  },
+  "dhanraj": {
+   "name": "Dhanraj Bansal",
+   "col": "#eab308"
+  },
+  "saxena": {
+   "name": "R.K. Saxena",
+   "col": "#94a3b8"
+  }
+ },
+ "nodes": [
+  {
+   "bg": "bd_stadium_night"
+  },
+  {
+   "n": "Match three. Sultans against the Kings. Fifty thousand people. Your mask is new: black, with a thin gold stripe. Dhanraj had it made. It fits too well."
+  },
+  {
+   "if": "toldKavyaFix",
+   "go": "plan"
+  },
+  {
+   "if": "kissed",
+   "go": "plan"
+  },
+  {
+   "th": "Nobody knows about tonight but me, Dhanraj and a coach with a towel."
+  },
+  {
+   "go": "over"
+  },
+  {
+   "label": "plan"
+  },
+  {
+   "phone": "Kavya Bhatt",
+   "msgs": [
+    {
+     "t": "I'm in the stands. Block C. I've got a camera with a long lens and no permission to use it."
+    },
+    {
+     "t": "If the coach gives the signal, I want it on film. His face, the towel, the time."
+    },
+    {
+     "t": "Whatever you bowl after that is your choice. I won't judge you either way."
+    }
+   ]
+  },
+  {
+   "set": "kavyaFilming"
+  },
+  {
+   "label": "over"
+  },
+  {
+   "n": "Your first over: a wicket and two dots. The crowd chants SHER. You can't hear them. You can only hear your heart."
+  },
+  {
+   "n": "Second over. You walk back to your mark. You don't look at the dugout. Then you look at the dugout."
+  },
+  {
+   "n": "The Sultans' coach takes off his cap. He wipes his face with a white towel, very slowly, both sides."
+  },
+  {
+   "n": "THE SIGNAL.",
+   "reveal": true
+  },
+  {
+   "th": "One ball. Five lakh. Bapu's fields. Simmi's future. Jail if I say no. And five years of being called a cheat for something I never did."
+  },
+  {
+   "choice": [
+    {
+     "t": "Bowl the no-ball.",
+     "d": "One ball. Survive. Fight later.",
+     "set": "bowledNo"
+    },
+    {
+     "t": "Bowl the best yorker of your life, from behind the line.",
+     "d": "Not one ball. Not for anyone.",
+     "fx": {
+      "bapu": 1
+     },
+     "set": "refusedBall"
+    },
+    {
+     "t": "Bowl the no-ball, then stare straight at the coach.",
+     "d": "Let Kavya's camera see where you look.",
+     "show": "kavyaFilming",
+     "fx": {
+      "kavya": 2
+     },
+     "set": "stungSignal"
+    }
+   ]
+  },
+  {
+   "if": "refusedBall",
+   "go": "refuse"
+  },
+  {
+   "if": "stungSignal",
+   "go": "sting"
+  },
+  {
+   "n": "Your front foot lands a full step past the line. The umpire's arm goes out. NO-BALL. The batter hits the free hit for six. Fifty thousand people cheer."
+  },
+  {
+   "th": "Nobody here knows what they just watched. I do. I'll know for the rest of my life."
+  },
+  {
+   "go": "after"
+  },
+  {
+   "label": "sting"
+  },
+  {
+   "set": "bowledNo"
+  },
+  {
+   "n": "Your front foot lands a full step past the line. NO-BALL. And then, instead of walking back, you turn and stare at the Sultans' dugout. At the coach. Five full seconds."
+  },
+  {
+   "n": "The coach looks away first. He fumbles the towel. In Block C, a long lens catches every frame."
+  },
+  {
+   "go": "after"
+  },
+  {
+   "label": "refuse"
+  },
+  {
+   "n": "Your foot lands a hand's width behind the line. The ball comes out like a bullet and smashes into the base of off stump. The batter is still lifting his bat."
+  },
+  {
+   "n": "The stadium explodes. The coach puts his cap back on with shaking hands. In the owner's box, behind glass, a man stops counting his prayer beads."
+  },
+  {
+   "label": "after"
+  },
+  {
+   "n": "The Sultans win by twenty-two runs. You take four wickets. On the big screen, a giant SHER SINGH raises his arms, and you watch yourself do it like a stranger."
+  },
+  {
+   "if": "refusedBall",
+   "go": "angry"
+  },
+  {
+   "phone": "Unknown",
+   "msgs": [
+    {
+     "t": "Good boy. Five lakh is with your driver."
+    },
+    {
+     "t": "But tell me, Sher Singh: since when do my players meet officers at bus stands at night?"
+    }
+   ]
+  },
+  {
+   "go": "fire"
+  },
+  {
+   "label": "angry"
+  },
+  {
+   "phone": "Unknown",
+   "msgs": [
+    {
+     "t": "You think you're a hero."
+    },
+    {
+     "t": "Heroes in my family don't last."
+    },
+    {
+     "t": "Check on your father."
+    }
+   ]
+  },
+  {
+   "label": "fire"
+  },
+  {
+   "bg": "ev_haystack_fire"
+  },
+  {
+   "n": "2 AM. You're still forty kilometres away when Golu calls, screaming. By the time the taxi reaches the farm, the sky over Ranipur is orange."
+  },
+  {
+   "n": "The haystacks are burning. All of them. A whole winter's feed for the buffalo, in flames six metres high."
+  },
+  {
+   "n": "Half the village is there with buckets. And in the middle of it, in a white kurta black with smoke, is Bapu, throwing water at a fire that's three times his height."
+  },
+  {
+   "choice": [
+    {
+     "t": "Run straight into the line with a bucket.",
+     "d": "Stand next to him.",
+     "fx": {
+      "bapu": 2
+     },
+     "set": "buckets"
+    },
+    {
+     "t": "Get Bapu out of there before he's hurt.",
+     "d": "He's fifty-eight. He won't stop on his own.",
+     "fx": {
+      "bapu": 1,
+      "simmi": 1
+     },
+     "set": "pulledBapu"
+    }
+   ]
+  },
+  {
+   "if": "pulledBapu",
+   "go": "pull"
+  },
+  {
+   "n": "You take the bucket from the boy next to him. Bapu doesn't look at you. But when the next bucket comes down the line, he hands it to you first."
+  },
+  {
+   "go": "dawn"
+  },
+  {
+   "label": "pull"
+  },
+  {
+   "n": "You grab him around the chest. He's still strong as a bull. He fights you for three steps, and then his legs give out, and you're holding him up in front of the whole village."
+  },
+  {
+   "label": "dawn"
+  },
+  {
+   "n": "Dawn. The fire is out. The house is black on one side but standing. The buffalo is safe. Simmi is sitting on the charpai holding a bucket nobody needs any more."
+  },
+  {
+   "n": "On the courtyard wall, next to the patch where your photo used to hang, someone has painted three words in red, still dripping."
+  },
+  {
+   "n": "\"TAKE OFF YOUR MASK.\"",
+   "reveal": true
+  },
+  {
+   "end": true,
+   "cliff": "Dhanraj burned your father's farm. And Bapu saw the message on the wall."
+  }
+ ]
+}

@@ -1,0 +1,315 @@
+{
+ "id": "bn1",
+ "no": 1,
+ "book": "banned",
+ "title": "The Masked Man",
+ "art": "bg_village_ground",
+ "cast": {
+  "kavya": {
+   "name": "Kavya Bhatt",
+   "col": "#c084fc"
+  },
+  "vicky": {
+   "name": "Vicky Sehgal",
+   "col": "#2dd4bf"
+  },
+  "bapu": {
+   "name": "Bapu",
+   "col": "#f59e0b"
+  },
+  "golu": {
+   "name": "Golu",
+   "col": "#facc15"
+  },
+  "simmi": {
+   "name": "Simmi",
+   "col": "#f472b6"
+  },
+  "dhanraj": {
+   "name": "Dhanraj Bansal",
+   "col": "#eab308"
+  },
+  "saxena": {
+   "name": "R.K. Saxena",
+   "col": "#94a3b8"
+  }
+ },
+ "nodes": [
+  {
+   "bg": "bg_village_ground"
+  },
+  {
+   "n": "Ranipur, Haryana. Saturday night. The final of the Ranipur Village Cup, under four floodlights that lean like tired uncles."
+  },
+  {
+   "n": "Three thousand people on rooftops, on tractor trailers, on the bonnets of jeeps. Somebody has brought a dhol. Somebody always brings a dhol."
+  },
+  {
+   "n": "Last over. Kharkhoda need eight to win. And the ball is in the hand of the man nobody knows."
+  },
+  {
+   "th": "Black cloth over my nose and mouth. A borrowed shirt. Spikes I glued back together on Thursday. Nobody here has seen my face in two years."
+  },
+  {
+   "enter": "golu",
+   "side": "right"
+  },
+  {
+   "s": "golu",
+   "t": "Bhaiya! Their batter hit sixes off everybody today. Everybody! I've already told my mother we're losing, so no pressure.",
+   "mood": "shout"
+  },
+  {
+   "n": "Golu, sixteen, wicketkeeper, the only person in Ranipur who knows who is behind the mask. He films everything on a phone with a screen cracked like a spider's web."
+  },
+  {
+   "s": "golu",
+   "t": "Hundred and forty-plus, okay? Show them the real thing. Just once."
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "n": "First ball. The batter is a big man with a gold chain and a bat like a door. He's grinning."
+  },
+  {
+   "choice": [
+    {
+     "t": "Full and fast at the toes.",
+     "d": "The yorker. The only ball you trust.",
+     "set": "b1Yorker"
+    },
+    {
+     "t": "Short at the throat.",
+     "d": "Wipe that grin off.",
+     "set": "b1Bouncer"
+    }
+   ]
+  },
+  {
+   "if": "b1Bouncer",
+   "go": "b1b"
+  },
+  {
+   "n": "The ball lands on his toes before his bat comes down. He hops, he misses, and the stumps go cartwheeling past Golu's ear. The dhol goes mad."
+  },
+  {
+   "go": "b2"
+  },
+  {
+   "label": "b1b"
+  },
+  {
+   "n": "It rears up off a length. He sways back, too late, and gloves it straight up in the air. Golu takes the catch with his eyes shut and screams anyway."
+  },
+  {
+   "label": "b2"
+  },
+  {
+   "n": "Out. Eight off five. The new batter takes three runs off an edge, then a single. Four off two balls."
+  },
+  {
+   "n": "The crowd goes very quiet. Somebody's grandmother is praying out loud on a rooftop."
+  },
+  {
+   "choice": [
+    {
+     "t": "Slower ball. Let him swing at air.",
+     "d": "He's nervous. Make him wait.",
+     "set": "b5Slow"
+    },
+    {
+     "t": "Another yorker.",
+     "d": "Same ball, same spot.",
+     "set": "b5Yorker"
+    },
+    {
+     "t": "The fastest ball you've bowled in five years.",
+     "d": "Let your arm go.",
+     "set": "b5Fast"
+    }
+   ]
+  },
+  {
+   "if": "b5Fast",
+   "go": "b5f"
+  },
+  {
+   "n": "He swings at it like he's swatting a fly. The ball is still on its way. It dribbles on and hits the stumps very gently, as if it is apologising. Out."
+  },
+  {
+   "go": "b6"
+  },
+  {
+   "label": "b5f"
+  },
+  {
+   "n": "You don't think. Your arm comes over the way it did when you were twenty-one, and the ball is past the bat before the batter's feet have moved."
+  },
+  {
+   "n": "A boy behind the fence with a borrowed speed gun shouts a number. It sounds impossible. Nobody believes him."
+  },
+  {
+   "label": "b6"
+  },
+  {
+   "n": "Last ball. Four to win. Their best batter is still at the other end, but this one, the number ten, is shaking."
+  },
+  {
+   "choice": [
+    {
+     "t": "Bowl it straight. Trust your arm.",
+     "d": "Simple.",
+     "set": "b6Straight"
+    },
+    {
+     "t": "Bowl it wide of off stump and make him reach.",
+     "d": "Clever.",
+     "set": "b6Wide"
+    }
+   ]
+  },
+  {
+   "if": "b6Wide",
+   "go": "b6w"
+  },
+  {
+   "n": "Straight, full, fast. He swings, misses, and the middle stump goes for a walk."
+  },
+  {
+   "set": "cupWon"
+  },
+  {
+   "go": "won"
+  },
+  {
+   "label": "b6w"
+  },
+  {
+   "n": "He reaches, he edges, and the ball flies high over slip. Kharkhoda are already running onto the field. Golu turns, sprints, dives full length into the dust, and comes up holding the ball."
+  },
+  {
+   "s": "golu",
+   "t": "I caught it! I don't know how! I caught it!",
+   "mood": "shout"
+  },
+  {
+   "set": "cupWon"
+  },
+  {
+   "label": "won"
+  },
+  {
+   "n": "RANIPUR WIN THE CUP.",
+   "reveal": true
+  },
+  {
+   "n": "The crowd pours onto the ground. Somebody lifts you onto their shoulders. You hold the mask to your face with both hands, because one strong pull and your whole life comes apart."
+  },
+  {
+   "bg": "bg_brick_kiln"
+  },
+  {
+   "n": "3 AM. The brick kiln on the edge of the village, where you've worked for five years. The chimney is still warm. So are you."
+  },
+  {
+   "enter": "golu",
+   "side": "right"
+  },
+  {
+   "s": "golu",
+   "t": "Twenty-one thousand rupees. Prize money. Count it. No, let me count it, your hands are shaking."
+  },
+  {
+   "s": "golu",
+   "t": "Also, I posted the last over. Only the over! Not your face. Two hundred views already. Two hundred! My mother's cooking videos get eleven."
+  },
+  {
+   "choice": [
+    {
+     "t": "\"Take it down. Now.\"",
+     "d": "Nobody can find out.",
+     "fx": {
+      "golu": -1
+     },
+     "set": "askedDown"
+    },
+    {
+     "t": "\"Two hundred people. Fine. Nobody watches village cricket.\"",
+     "d": "Let him have his moment.",
+     "fx": {
+      "golu": 2
+     },
+     "set": "letPost"
+    }
+   ]
+  },
+  {
+   "if": "askedDown",
+   "go": "down"
+  },
+  {
+   "s": "golu",
+   "t": "See? You're smiling. I can see it through the mask."
+  },
+  {
+   "go": "sleep"
+  },
+  {
+   "label": "down"
+  },
+  {
+   "s": "golu",
+   "t": "Okay, okay. Deleting... Bhaiya, it says \"this video has already been shared four hundred times.\" Is that bad? It sounds bad.",
+   "mood": "soft"
+  },
+  {
+   "label": "sleep"
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "n": "You sleep on the brick stack with the mask folded in your pocket. In the morning, the video has nine lakh views."
+  },
+  {
+   "n": "The caption somebody added: \"WHO IS THE MASKED MAN? 140 KM/H IN A VILLAGE CUP.\"",
+   "reveal": true
+  },
+  {
+   "th": "I know what happens next. Somebody slows the video down. Somebody looks at the action. Somebody remembers."
+  },
+  {
+   "n": "8 AM. A white SUV with a government number plate turns off the highway and bumps down the dirt track to the kiln."
+  },
+  {
+   "n": "A woman gets out. White shirt, charcoal blazer, an ID card on a dark-blue lanyard. She looks around the kiln like she's reading it."
+  },
+  {
+   "enter": "kavya",
+   "side": "right"
+  },
+  {
+   "s": "kavya",
+   "t": "I'm looking for a bowler. About twenty-six. Very fast. Covers his face."
+  },
+  {
+   "s": "kavya",
+   "t": "Five years ago I banned him for life. I think I made a mistake."
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "end": true,
+   "cliff": "The woman who ended your career is standing in your kiln. She says she was wrong."
+  }
+ ],
+ "rel": {
+  "kavya": "Kavya",
+  "bapu": "Bapu",
+  "simmi": "Simmi",
+  "golu": "Golu",
+  "vicky": "Vicky"
+ }
+}

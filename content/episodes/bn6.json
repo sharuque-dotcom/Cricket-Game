@@ -1,0 +1,327 @@
+{
+ "id": "bn6",
+ "no": 6,
+ "book": "banned",
+ "title": "Old Friends",
+ "art": "bg_highway_dhaba",
+ "cast": {
+  "kavya": {
+   "name": "Kavya Bhatt",
+   "col": "#c084fc"
+  },
+  "vicky": {
+   "name": "Vicky Sehgal",
+   "col": "#2dd4bf"
+  },
+  "bapu": {
+   "name": "Bapu",
+   "col": "#f59e0b"
+  },
+  "golu": {
+   "name": "Golu",
+   "col": "#facc15"
+  },
+  "simmi": {
+   "name": "Simmi",
+   "col": "#f472b6"
+  },
+  "dhanraj": {
+   "name": "Dhanraj Bansal",
+   "col": "#eab308"
+  },
+  "saxena": {
+   "name": "R.K. Saxena",
+   "col": "#94a3b8"
+  }
+ },
+ "nodes": [
+  {
+   "bg": "bg_highway_dhaba"
+  },
+  {
+   "n": "Midnight. A dhaba on the Delhi highway, the kind truck drivers swear by. Tube lights, steaming dal, rows of empty charpais. One black car parked a little apart."
+  },
+  {
+   "phone": "Vicky",
+   "msgs": [
+    {
+     "t": "Our dhaba. 12 o'clock. Come alone. No mask needed. Nobody here watches cricket after midnight."
+    }
+   ]
+  },
+  {
+   "th": "Our dhaba. We used to come here after nets on his scooter and split one plate of parathas because we couldn't afford two."
+  },
+  {
+   "enter": "golu",
+   "side": "left"
+  },
+  {
+   "s": "golu",
+   "t": "I'm coming. I'll sit at the next table. I'll pretend to be a truck driver."
+  },
+  {
+   "s": "golu",
+   "t": "I'm sixteen and I weigh forty-one kilos, I know, I know. I'll pretend to be a small truck driver."
+  },
+  {
+   "choice": [
+    {
+     "t": "\"Stay in the auto. If I'm not out in an hour, call Kavya.\"",
+     "d": "Keep him safe.",
+     "fx": {
+      "golu": 1
+     },
+     "set": "goluAuto"
+    },
+    {
+     "t": "\"Give me your phone. Recording. In my pocket.\"",
+     "d": "Vicky talks when he's nervous.",
+     "fx": {
+      "golu": 2
+     },
+     "set": "recording"
+    }
+   ]
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "enter": "vicky",
+   "side": "right"
+  },
+  {
+   "n": "Vicky is at the corner table. A hoodie, a cap, two cups of tea already poured. He's ordered your paratha. Aloo, extra butter, no onion. He remembered."
+  },
+  {
+   "s": "vicky",
+   "t": "Sit. Please. Five years, brother. Let me just look at you.",
+   "mood": "soft"
+  },
+  {
+   "choice": [
+    {
+     "t": "Sit and eat.",
+     "d": "You're hungry. And you want to hear this.",
+     "fx": {
+      "vicky": 1
+     },
+     "set": "ate"
+    },
+    {
+     "t": "Stay standing.",
+     "d": "He doesn't get your paratha too.",
+     "set": "stood"
+    },
+    {
+     "t": "Push the plate back to him. \"You eat it. You've always taken my share.\"",
+     "d": "Say it.",
+     "fx": {
+      "vicky": -1
+     },
+     "set": "pushedPlate"
+    }
+   ]
+  },
+  {
+   "s": "vicky",
+   "t": "You think I planned it. I didn't. I swear on my mother. I was twenty-one, and I owed money. Online betting. Stupid. Two crore by the end."
+  },
+  {
+   "s": "vicky",
+   "t": "The people I owed said they'd hurt Mummy. Then a man came and said: there's a way to clear everything. One bag. One night. \"Nobody gets hurt. Your friend gets a small ban, a year maybe. Saxena-ji will take care of it.\""
+  },
+  {
+   "th": "Saxena. Kavya's boss."
+  },
+  {
+   "s": "vicky",
+   "t": "A year, they said. Then it was life. And by then I was in too deep to stand up. Every year I'm captain, I'm a little more in debt to the same people."
+  },
+  {
+   "s": "vicky",
+   "t": "I'm sorry. I've wanted to say it for five years.",
+   "mood": "soft",
+   "ex": "broken"
+  },
+  {
+   "choice": [
+    {
+     "t": "\"Then say it in front of Kavya.\"",
+     "d": "Sorry means nothing in a dhaba.",
+     "set": "askedConfess"
+    },
+    {
+     "t": "\"Who is 'the people'? Say his name.\"",
+     "d": "You already know.",
+     "set": "askedName"
+    },
+    {
+     "t": "\"I forgave you years ago. I just never told you.\"",
+     "d": "Is it true? You're not sure.",
+     "fx": {
+      "vicky": 3
+     },
+     "set": "forgaveVicky"
+    }
+   ]
+  },
+  {
+   "if": "forgaveVicky",
+   "go": "forgave"
+  },
+  {
+   "n": "For a second he looks like the boy on the scooter. Then his face closes like a shop shutter."
+  },
+  {
+   "go": "offer"
+  },
+  {
+   "label": "forgave"
+  },
+  {
+   "n": "His eyes fill. He opens his mouth. Then his phone buzzes on the table, face up, a name with no surname: \"SETH\". He turns it over fast."
+  },
+  {
+   "label": "offer"
+  },
+  {
+   "s": "vicky",
+   "t": "Listen to me. You can't win this. Sethji has the Board, the police, half the press. He owns your father's loan.",
+   "ex": "cold"
+  },
+  {
+   "s": "vicky",
+   "t": "Leave. Tonight. Fifty lakh in cash, and the loan disappears. Go to Dubai, Canada, anywhere. Bowl in the Gulf, I'll get you a team.",
+   "ex": "cold"
+  },
+  {
+   "s": "vicky",
+   "t": "If you stay in that mask, Sethji will use it. And when he's finished using it, he'll take it off you in front of the whole country.",
+   "ex": "cold"
+  },
+  {
+   "choice": [
+    {
+     "t": "\"No.\"",
+     "d": "One word.",
+     "set": "refusedVicky"
+    },
+    {
+     "t": "\"Give me a week to think.\"",
+     "d": "Let him believe it's working.",
+     "set": "weekVicky"
+    },
+    {
+     "t": "Throw the tea in his face.",
+     "d": "It's hot. Good.",
+     "fx": {
+      "vicky": -2
+     },
+     "set": "teaFace"
+    }
+   ]
+  },
+  {
+   "if": "teaFace",
+   "go": "tea"
+  },
+  {
+   "if": "weekVicky",
+   "go": "week"
+  },
+  {
+   "s": "vicky",
+   "t": "Then I can't help you. Remember I tried.",
+   "ex": "cold"
+  },
+  {
+   "go": "out"
+  },
+  {
+   "label": "week"
+  },
+  {
+   "s": "vicky",
+   "t": "A week. Good. You were always the smart one."
+  },
+  {
+   "n": "He says it with relief. He actually believes you. That's the worst part."
+  },
+  {
+   "go": "out"
+  },
+  {
+   "label": "tea"
+  },
+  {
+   "n": "Not very hot, it turns out. He sits there dripping, and then he laughs, a strange, broken laugh."
+  },
+  {
+   "s": "vicky",
+   "t": "I deserved that. I deserved a lot worse.",
+   "ex": "broken"
+  },
+  {
+   "label": "out"
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "n": "He leaves two thousand rupees under the cup and walks to the black car. The driver opens the door. In the back seat, for a moment, the inside light shows a man counting prayer beads."
+  },
+  {
+   "if": "recording",
+   "go": "rec"
+  },
+  {
+   "enter": "golu",
+   "side": "left"
+  },
+  {
+   "s": "golu",
+   "t": "You were in there forty minutes! I called Kavya didi twice and hung up twice! What happened?"
+  },
+  {
+   "th": "Everything happened. And I've got nothing to prove any of it."
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "end": true,
+   "cliff": "Vicky named the boss's man: Saxena. And Dhanraj was in the car the whole time."
+  },
+  {
+   "label": "rec"
+  },
+  {
+   "enter": "golu",
+   "side": "left"
+  },
+  {
+   "s": "golu",
+   "t": "Did it work? Did he say it?"
+  },
+  {
+   "n": "You play it back. \"Saxena-ji will take care of it.\" Clear as a bell. Then a truck horn, three long seconds, right on top of the next name."
+  },
+  {
+   "s": "golu",
+   "t": "That's a start, Bhaiya. That's a real start.",
+   "mood": "soft"
+  },
+  {
+   "set": "tape1"
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "end": true,
+   "cliff": "You have Vicky's voice on tape: \"Saxena-ji will take care of it.\" And Dhanraj was in the car."
+  }
+ ]
+}

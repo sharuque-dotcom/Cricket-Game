@@ -1,0 +1,292 @@
+{
+ "id": "bn2",
+ "no": 2,
+ "book": "banned",
+ "title": "Five Years Ago",
+ "art": "ev_sting",
+ "cast": {
+  "kavya": {
+   "name": "Kavya Bhatt",
+   "col": "#c084fc"
+  },
+  "vicky": {
+   "name": "Vicky Sehgal",
+   "col": "#2dd4bf"
+  },
+  "bapu": {
+   "name": "Bapu",
+   "col": "#f59e0b"
+  },
+  "golu": {
+   "name": "Golu",
+   "col": "#facc15"
+  },
+  "simmi": {
+   "name": "Simmi",
+   "col": "#f472b6"
+  },
+  "dhanraj": {
+   "name": "Dhanraj Bansal",
+   "col": "#eab308"
+  },
+  "saxena": {
+   "name": "R.K. Saxena",
+   "col": "#94a3b8"
+  }
+ },
+ "nodes": [
+  {
+   "bg": "bg_brick_kiln"
+  },
+  {
+   "n": "You know her face. You've seen it every night for five years, in the half-second before sleep. Kavya Bhatt. Anti-Corruption Unit."
+  },
+  {
+   "th": "She was twenty-four then. She read out the evidence like a weather report. She never looked at me once."
+  },
+  {
+   "n": "You turn away from her, and the kiln smoke turns into a hotel corridor in Mumbai, five years ago."
+  },
+  {
+   "bg": "bg_hotel_suite"
+  },
+  {
+   "n": "Five years ago. You're twenty-one. Two matches for India. Five wickets. A newspaper has called you \"the fastest arm since anybody can remember.\""
+  },
+  {
+   "enter": "vicky",
+   "side": "right"
+  },
+  {
+   "n": "Vicky Sehgal. Your new-ball partner since the under-16s. Two boys from two villages ten kilometres apart, who learnt to bowl at the same broken stumps."
+  },
+  {
+   "s": "vicky",
+   "t": "Brother, do me one favour. Keep my kit bag in your room tonight. My room has a leak, and my new bats will get wet."
+  },
+  {
+   "s": "vicky",
+   "t": "Don't open it. There's a surprise for my mother inside. Promise."
+  },
+  {
+   "choice": [
+    {
+     "t": "\"Promise. Go to sleep, captain.\"",
+     "d": "You'd do anything for him.",
+     "fx": {
+      "vicky": 2
+     },
+     "set": "promisedVicky"
+    },
+    {
+     "t": "\"A surprise? Is it a TV? It's heavy enough to be a TV.\"",
+     "d": "Tease him.",
+     "fx": {
+      "vicky": 1
+     },
+     "set": "teasedVicky"
+    }
+   ]
+  },
+  {
+   "n": "He laughs, hugs you with one arm, and goes. You put the bag beside your bed. It's heavy. You don't open it."
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "n": "At 2 AM there's a knock. Two men from the hotel. Then three men who aren't from the hotel. Then lights. Then a camera."
+  },
+  {
+   "bg": "ev_sting"
+  },
+  {
+   "n": "Somebody unzips the bag in front of you. It's full of cash. Bundles of five-hundred-rupee notes, forty-two lakh."
+  },
+  {
+   "n": "Later, the video plays on every news channel in India. It shows you, alone, opening the bag. It does not show anyone else."
+  },
+  {
+   "n": "THE VIDEO SHOWS ONLY YOU.",
+   "reveal": true
+  },
+  {
+   "th": "I never touched that zip. I know I never touched it. But there I am on every TV, touching it."
+  },
+  {
+   "bg": "bg_hearing_room"
+  },
+  {
+   "n": "Three weeks later. A hearing room in Delhi. A long table, a microphone, a water glass nobody drinks from."
+  },
+  {
+   "enter": "kavya",
+   "side": "right"
+  },
+  {
+   "s": "kavya",
+   "t": "The bag was found in the bowler's room. The video shows the bowler opening it. A bookie's number was found saved in the bowler's phone."
+  },
+  {
+   "th": "A number I never saved. In a phone I'd left in the dressing room for a whole afternoon."
+  },
+  {
+   "s": "kavya",
+   "t": "Does the player have anything to say?"
+  },
+  {
+   "th": "Vicky is sitting at the back of the room in dark glasses. He hasn't looked at me once. If I say his name, it's my word against the captain-in-waiting."
+  },
+  {
+   "choice": [
+    {
+     "t": "\"It was Vicky's bag. Ask him.\"",
+     "d": "Tell the truth, even if nobody believes it.",
+     "fx": {
+      "vicky": -2
+     },
+     "set": "namedVicky"
+    },
+    {
+     "t": "\"I have nothing to say.\"",
+     "d": "Protect him. Maybe he'll speak up himself.",
+     "fx": {
+      "vicky": 2
+     },
+     "set": "protectedVicky"
+    }
+   ]
+  },
+  {
+   "if": "protectedVicky",
+   "go": "quiet"
+  },
+  {
+   "n": "The room turns to Vicky. He takes off his glasses. His eyes are wet."
+  },
+  {
+   "enter": "vicky",
+   "side": "left"
+  },
+  {
+   "s": "vicky",
+   "t": "I lent him my bag a month ago. I don't know what he kept in it. I'm sorry, brother. I'm so sorry.",
+   "mood": "soft"
+  },
+  {
+   "n": "Everybody believes him. Why wouldn't they? He's crying."
+  },
+  {
+   "go": "verdict"
+  },
+  {
+   "label": "quiet"
+  },
+  {
+   "n": "You wait for Vicky to stand up. He doesn't. He studies his shoes. When you walk out, he is already on the phone."
+  },
+  {
+   "label": "verdict"
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "enter": "kavya",
+   "side": "right"
+  },
+  {
+   "s": "kavya",
+   "t": "The committee finds the player guilty of corruption. He is banned from all cricket recognised by the Board. For life."
+  },
+  {
+   "n": "BANNED FOR LIFE. AGE TWENTY-ONE.",
+   "reveal": true
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "bg": "bg_farmhouse"
+  },
+  {
+   "n": "Ranipur. Your family's farmhouse. Reporters at the gate for three days. On the fourth day, they get bored and leave."
+  },
+  {
+   "n": "On the courtyard wall hangs a framed photo: you in the national kit, cap in your hand, Bapu's hand on your shoulder. The whole village came to see it go up."
+  },
+  {
+   "enter": "bapu",
+   "side": "right"
+  },
+  {
+   "n": "Bapu. Once the best wrestler in twelve villages. He's never lost a fight, and he has never said sorry to anybody."
+  },
+  {
+   "s": "bapu",
+   "t": "Forty-two lakh. Is that the price of my name? Of your mother's name?",
+   "ex": "angry",
+   "mood": "shout"
+  },
+  {
+   "choice": [
+    {
+     "t": "\"Bapu, I didn't do it. I swear on Maa.\"",
+     "d": "Beg him to believe you.",
+     "fx": {
+      "bapu": 1
+     },
+     "set": "swore"
+    },
+    {
+     "t": "Say nothing. Let him shout.",
+     "d": "He needs to.",
+     "set": "letShout"
+    },
+    {
+     "t": "\"If you won't believe me, who will?\"",
+     "d": "Shout back.",
+     "fx": {
+      "bapu": -1
+     },
+     "set": "shoutedBack"
+    }
+   ]
+  },
+  {
+   "n": "He reaches up, takes the frame off the nail, and carries it inside. He doesn't hit you. You almost wish he would."
+  },
+  {
+   "s": "bapu",
+   "t": "From today, nobody in this house talks about cricket.",
+   "ex": "angry"
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "n": "He hasn't said a full sentence to you since. Five years. He eats when you've left, and he leaves when you come in."
+  },
+  {
+   "bg": "bg_brick_kiln"
+  },
+  {
+   "n": "Back to the kiln. Back to now. Kavya is still standing by her SUV, holding a file against her chest, waiting."
+  },
+  {
+   "enter": "kavya",
+   "side": "right"
+  },
+  {
+   "s": "kavya",
+   "t": "I know you hate me. You should. Five minutes. Then I'll go, if you want me to."
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "end": true,
+   "cliff": "Five years ago she ended your life with one word. Now she wants five minutes."
+  }
+ ]
+}

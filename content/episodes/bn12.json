@@ -1,0 +1,218 @@
+{
+ "id": "bn12",
+ "no": 12,
+ "book": "banned",
+ "title": "Unmasked",
+ "art": "ev_unmask",
+ "cast": {
+  "kavya": {
+   "name": "Kavya Bhatt",
+   "col": "#c084fc"
+  },
+  "vicky": {
+   "name": "Vicky Sehgal",
+   "col": "#2dd4bf"
+  },
+  "bapu": {
+   "name": "Bapu",
+   "col": "#f59e0b"
+  },
+  "golu": {
+   "name": "Golu",
+   "col": "#facc15"
+  },
+  "simmi": {
+   "name": "Simmi",
+   "col": "#f472b6"
+  },
+  "dhanraj": {
+   "name": "Dhanraj Bansal",
+   "col": "#eab308"
+  },
+  "saxena": {
+   "name": "R.K. Saxena",
+   "col": "#94a3b8"
+  }
+ },
+ "nodes": [
+  {
+   "bg": "bd_stadium_night"
+  },
+  {
+   "n": "Semi-final. Gurugram Sultans against the Mumbai Tide. Sixty thousand people, and the biggest TV audience the league has ever had."
+  },
+  {
+   "n": "In the stands: Golu with a banner he painted himself, SHER IS REAL. Simmi, in her best dupatta. And Bapu, who has never been inside a stadium in his life, with his shawl around his shoulders and his head held up."
+  },
+  {
+   "if": "kavyaFilming",
+   "go": "kav"
+  },
+  {
+   "go": "match"
+  },
+  {
+   "label": "kav"
+  },
+  {
+   "n": "And in Block C, a woman with no ID card and a camera with a long lens."
+  },
+  {
+   "label": "match"
+  },
+  {
+   "n": "You bowl four overs for twenty-six. Two wickets. Fine, not magic. Your mind is somewhere else."
+  },
+  {
+   "n": "Then the chase goes wrong. Seven down. You walk out at number nine, mask on, with eleven needed off the last over."
+  },
+  {
+   "th": "Win this first. Then tell them. Nobody listens to the loser."
+  },
+  {
+   "moment": {
+    "kind": "chase",
+    "title": "11 off 6",
+    "desc": "Semi-final. Live in front of a hundred million. Eleven off the last over, and after the last ball, the mask comes off.",
+    "bowler": "Ricky Fernandes",
+    "balls": 6,
+    "need": 11,
+    "winCall": "INTO THE FINAL!",
+    "winSub": "Sixty thousand people chanting a name that isn't yours. Yet.",
+    "loseCall": "SO CLOSE",
+    "loseSub": "The Sultans are out. The cameras are still on you."
+   },
+   "win": "semiWon",
+   "lose": "semiLost"
+  },
+  {
+   "label": "semiWon"
+  },
+  {
+   "set": "semiWon"
+  },
+  {
+   "n": "The ball sails into the second tier. The Sultans are in the final. Your teammates run at you from the dugout."
+  },
+  {
+   "go": "unmask"
+  },
+  {
+   "label": "semiLost"
+  },
+  {
+   "n": "One short. The Mumbai players collapse in joy. Your teammates sink to their knees. The cameras turn to the Masked Man, standing alone at the crease."
+  },
+  {
+   "label": "unmask"
+  },
+  {
+   "n": "The presenter from Dhanraj's own channel runs onto the field with a microphone. \"Sher Singh! A word for the fans? Will you ever tell us who you are?\""
+  },
+  {
+   "th": "Up in the owner's box, a man in a black bandhgala is leaning forward with his hand on a phone."
+  },
+  {
+   "choice": [
+    {
+     "t": "\"Yes. Tonight.\"",
+     "d": "Short. Like a yorker.",
+     "set": "unmaskShort"
+    },
+    {
+     "t": "\"Bapu, this one's for you.\"",
+     "d": "Look up at the stands.",
+     "fx": {
+      "bapu": 2
+     },
+     "set": "unmaskBapu"
+    },
+    {
+     "t": "\"Golu, are you filming? Good.\"",
+     "d": "He's waited for this more than you.",
+     "fx": {
+      "golu": 2
+     },
+     "set": "unmaskGolu"
+    }
+   ]
+  },
+  {
+   "bg": "ev_unmask"
+  },
+  {
+   "n": "You pull the mask down."
+  },
+  {
+   "n": "For one second, sixty thousand people are completely silent. Then somebody in the press box says your name out loud, and then everybody is saying it."
+  },
+  {
+   "n": "\"I AM THE BOWLER YOU BANNED FOR LIFE.\"",
+   "reveal": true
+  },
+  {
+   "n": "You take the microphone. Your hand is shaking. Your voice isn't."
+  },
+  {
+   "th": "Say it all. Say it so loudly they can't turn the TV down."
+  },
+  {
+   "n": "\"Five years ago, somebody put a bag of money in my room. I didn't touch it until the cameras came. I was banned because I protected a friend.\""
+  },
+  {
+   "n": "\"Three weeks ago, the owner of this team told me to bowl a no-ball on a signal. He bought my father's land to make me do it. When I said no to him, his people burned my father's farm.\""
+  },
+  {
+   "if": "refusedBall",
+   "go": "clean"
+  },
+  {
+   "n": "\"And in match three, I did it. I bowled that no-ball. I'm saying it here first, so nobody can say it about me later.\""
+  },
+  {
+   "fx": {
+    "bapu": 1
+   }
+  },
+  {
+   "go": "names"
+  },
+  {
+   "label": "clean"
+  },
+  {
+   "n": "\"In match three, they gave me the signal. I bowled a yorker instead. Ask the coach what his towel was for.\""
+  },
+  {
+   "label": "names"
+  },
+  {
+   "n": "\"His name is Dhanraj Bansal. And the man in the Anti-Corruption Unit who helped him five years ago is R.K. Saxena. I'm not hiding any more. Arrest me if you want. I'll tell the judge the same thing.\""
+  },
+  {
+   "n": "The broadcast cuts to an advert halfway through the last name. Too late. Six million people have already clipped it."
+  },
+  {
+   "bg": "bd_stadium_night"
+  },
+  {
+   "n": "Within four minutes, there are police on the field. A sub-inspector, sweating and apologetic, takes your arm."
+  },
+  {
+   "n": "\"Sir, a banned player in a recognised tournament. Complaint from the Anti-Corruption Unit. Signed by Mr. Saxena, one hour before the match.\""
+  },
+  {
+   "th": "One hour before. He knew. He wanted it to look like I'd been caught, not like I'd confessed."
+  },
+  {
+   "n": "As they walk you off, the stadium does something nobody planned. Sixty thousand people start chanting. Not SHER. Your name. Your real name."
+  },
+  {
+   "n": "And above the noise, from somewhere in the stands, one deep, cracked old voice is louder than all of them."
+  },
+  {
+   "end": true,
+   "cliff": "The mask is off. You're under arrest. And Bapu is shouting your name."
+  }
+ ]
+}

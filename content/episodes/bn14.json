@@ -1,0 +1,230 @@
+{
+ "id": "bn14",
+ "no": 14,
+ "book": "banned",
+ "title": "The Hearing",
+ "art": "bg_hearing_room",
+ "cast": {
+  "kavya": {
+   "name": "Kavya Bhatt",
+   "col": "#c084fc"
+  },
+  "vicky": {
+   "name": "Vicky Sehgal",
+   "col": "#2dd4bf"
+  },
+  "bapu": {
+   "name": "Bapu",
+   "col": "#f59e0b"
+  },
+  "golu": {
+   "name": "Golu",
+   "col": "#facc15"
+  },
+  "simmi": {
+   "name": "Simmi",
+   "col": "#f472b6"
+  },
+  "dhanraj": {
+   "name": "Dhanraj Bansal",
+   "col": "#eab308"
+  },
+  "saxena": {
+   "name": "R.K. Saxena",
+   "col": "#94a3b8"
+  }
+ },
+ "nodes": [
+  {
+   "bg": "bg_hearing_room"
+  },
+  {
+   "n": "Delhi. The same hearing room. The same long table, the same microphone, the same water glass nobody drinks from. Five years ago you sat here at twenty-one. You're twenty-six now, and you're not alone."
+  },
+  {
+   "n": "Behind you: Bapu, in a fresh white turban. Simmi. Golu in a borrowed shirt three sizes too big. Forty journalists. And on a laptop at the front, the Ombudsman, a retired judge with half-moon glasses and no patience."
+  },
+  {
+   "enter": "saxena",
+   "side": "right"
+  },
+  {
+   "s": "saxena",
+   "t": "Your Honour, this is a banned player who broke the law on live television and then slandered a respected businessman. The Unit asks that his ban stand and the police case continue."
+  },
+  {
+   "n": "The judge asks: \"And the allegation against you, Mr. Saxena?\""
+  },
+  {
+   "s": "saxena",
+   "t": "A desperate man's fantasy, Your Honour. There is no evidence. There never was."
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "enter": "kavya",
+   "side": "left"
+  },
+  {
+   "n": "Kavya stands up. No ID card. Just a pen drive in her hand."
+  },
+  {
+   "s": "kavya",
+   "t": "There is now, Your Honour."
+  },
+  {
+   "n": "On the big screen: the hotel corridor, five years ago, timestamped 1:47 AM. Two minutes nobody has ever seen."
+  },
+  {
+   "n": "Vicky, in a hoodie, carrying a black bag into your room while you sleep. A man in a beige safari suit standing at the end of the corridor, watching. He turns towards the camera, just for a second."
+  },
+  {
+   "n": "R.K. SAXENA. FIVE YEARS YOUNGER. SAME SUIT.",
+   "reveal": true
+  },
+  {
+   "n": "The room makes a sound like a wave hitting a wall. Forty journalists stand up at once. Saxena takes off his glasses and cleans them very slowly."
+  },
+  {
+   "if": "stungSignal",
+   "go": "photos"
+  },
+  {
+   "go": "vicky"
+  },
+  {
+   "label": "photos"
+  },
+  {
+   "s": "kavya",
+   "t": "And from match three, Your Honour: the Sultans' coach, the towel, the time, and the bowler staring straight at him after the no-ball. The coach has agreed to give a statement."
+  },
+  {
+   "set": "coachTalks"
+  },
+  {
+   "label": "vicky"
+  },
+  {
+   "if": "vickyTestify",
+   "go": "vickyTalks"
+  },
+  {
+   "if": "vickyTape",
+   "go": "vickyTape"
+  },
+  {
+   "go": "verdict"
+  },
+  {
+   "label": "vickyTalks"
+  },
+  {
+   "enter": "vicky",
+   "side": "right"
+  },
+  {
+   "n": "Then Vicky Sehgal, captain of India, walks to the microphone without being asked. The cameras turn so fast one of them falls over."
+  },
+  {
+   "s": "vicky",
+   "t": "I carried the bag. Dhanraj Bansal's man gave it to me. Mr. Saxena was paid fifty lakh. My friend did nothing wrong. Nothing. I let him take my punishment for five years.",
+   "ex": "broken"
+  },
+  {
+   "s": "vicky",
+   "t": "I resign as captain. I'll accept whatever ban I get. I'm sorry.",
+   "ex": "broken"
+  },
+  {
+   "n": "He walks past you on the way back to his seat. He stops. He doesn't say anything. He just touches your shoulder, once, the way he did when you were sixteen and got your first wicket."
+  },
+  {
+   "go": "verdict"
+  },
+  {
+   "label": "vickyTape"
+  },
+  {
+   "n": "Kavya plays one more file. A tinny recording from inside a tiffin box. Vicky's voice, shouting: \"I carried it in! Saxena got fifty lakh! I watched him count it!\""
+  },
+  {
+   "n": "At the back of the room, Vicky Sehgal puts his head in his hands. Nobody is looking at his cap any more."
+  },
+  {
+   "label": "verdict"
+  },
+  {
+   "n": "The judge takes off her half-moon glasses."
+  },
+  {
+   "n": "\"The life ban is suspended, with immediate effect, pending a full inquiry. The police case is withdrawn. Mr. Saxena is relieved of all duties and will not leave Delhi. Ms. Bhatt is reinstated, and will lead the inquiry.\""
+  },
+  {
+   "if": "bowledNo",
+   "go": "noBall"
+  },
+  {
+   "go": "free"
+  },
+  {
+   "label": "noBall"
+  },
+  {
+   "n": "\"As for the no-ball in match three: the player confessed it on live television before anyone accused him. He will be fined one match fee. The panel notes that he was being blackmailed.\""
+  },
+  {
+   "label": "free"
+  },
+  {
+   "n": "\"The player is free to play. Including, I suppose, on Sunday.\""
+  },
+  {
+   "n": "BAN SUSPENDED. YOU'RE FREE TO PLAY.",
+   "reveal": true
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "n": "Bapu doesn't cheer. Bapu doesn't cry. Bapu stands up, very straight, and salutes the judge like a soldier, and the whole room laughs and claps."
+  },
+  {
+   "enter": "golu",
+   "side": "right"
+  },
+  {
+   "s": "golu",
+   "t": "Bhaiya! The final! Sunday! Against the Kings! You're playing! I'm going to faint. Hold my phone. No, I need the phone. Hold me.",
+   "mood": "shout"
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "n": "And Dhanraj Bansal? His lawyers say he's \"travelling for business\". His team is still in the final. You're still on it. The league says the contract is valid."
+  },
+  {
+   "th": "He paid for my run-up. Now he'll have to watch where it goes."
+  },
+  {
+   "phone": "Vicky",
+   "msgs": [
+    {
+     "t": "I'm still playing on Sunday. The league says I can until the inquiry ends."
+    },
+    {
+     "t": "Final. Me against you. Like the nets at Rohtak."
+    },
+    {
+     "t": "Bowl to me one last time."
+    }
+   ]
+  },
+  {
+   "end": true,
+   "cliff": "Your ban is suspended. On Sunday, you bowl at Vicky Sehgal one last time."
+  }
+ ]
+}

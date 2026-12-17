@@ -1,0 +1,272 @@
+{
+ "id": "bn10",
+ "no": 10,
+ "book": "banned",
+ "title": "The Trunk",
+ "art": "bg_farmhouse",
+ "cast": {
+  "kavya": {
+   "name": "Kavya Bhatt",
+   "col": "#c084fc"
+  },
+  "vicky": {
+   "name": "Vicky Sehgal",
+   "col": "#2dd4bf"
+  },
+  "bapu": {
+   "name": "Bapu",
+   "col": "#f59e0b"
+  },
+  "golu": {
+   "name": "Golu",
+   "col": "#facc15"
+  },
+  "simmi": {
+   "name": "Simmi",
+   "col": "#f472b6"
+  },
+  "dhanraj": {
+   "name": "Dhanraj Bansal",
+   "col": "#eab308"
+  },
+  "saxena": {
+   "name": "R.K. Saxena",
+   "col": "#94a3b8"
+  }
+ },
+ "nodes": [
+  {
+   "bg": "bg_farmhouse"
+  },
+  {
+   "n": "Morning. The smell of smoke is in everything: the walls, the quilts, your hair. The police came, wrote two lines in a register, and left. \"Short circuit,\" they said. There's no electricity near the haystacks."
+  },
+  {
+   "enter": "simmi",
+   "side": "right"
+  },
+  {
+   "s": "simmi",
+   "t": "Bapu wants you. Inside. Now.",
+   "mood": "soft"
+  },
+  {
+   "s": "simmi",
+   "t": "He said your name. Your actual name. I dropped a plate.",
+   "mood": "soft",
+   "ex": "tearful"
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "enter": "bapu",
+   "side": "right"
+  },
+  {
+   "n": "Bapu is sitting on the floor of his room beside an old tin trunk with the lid open. His hands are bandaged. He doesn't look up."
+  },
+  {
+   "s": "bapu",
+   "t": "Sit."
+  },
+  {
+   "n": "You sit. Inside the trunk, in neat piles, tied with string, are newspaper clippings. All five years of them. Every Village Cup. Every tape-ball final in a sixty-kilometre circle."
+  },
+  {
+   "n": "And at the top, printed out at the cyber café in the market, every video Golu has ever posted of the Masked Man."
+  },
+  {
+   "s": "bapu",
+   "t": "I know my son's run-up from a kilometre away. Did you think a cloth on your face would fool me?"
+  },
+  {
+   "s": "bapu",
+   "t": "Every Saturday night, I went to the Village Cup. I stood at the back, behind the tractors, with my shawl over my head. Like a thief."
+  },
+  {
+   "choice": [
+    {
+     "t": "\"Why didn't you say anything?\"",
+     "d": "Five years.",
+     "set": "askedBapu"
+    },
+    {
+     "t": "Say nothing. Just look at the clippings.",
+     "d": "You can't speak anyway.",
+     "fx": {
+      "bapu": 1
+     },
+     "set": "silentBapu"
+    }
+   ]
+  },
+  {
+   "s": "bapu",
+   "t": "Because five years ago, my son told me the truth, and I didn't believe him. I believed the TV.",
+   "mood": "soft",
+   "ex": "tearful"
+  },
+  {
+   "s": "bapu",
+   "t": "What kind of father believes the TV over his own son? I couldn't look at you. Not because of your shame. Because of mine.",
+   "mood": "soft",
+   "ex": "tearful"
+  },
+  {
+   "if": "swore",
+   "go": "swore"
+  },
+  {
+   "go": "photo"
+  },
+  {
+   "label": "swore"
+  },
+  {
+   "s": "bapu",
+   "t": "You swore on your mother. And I still didn't listen. Every night since, I've heard you saying it.",
+   "mood": "soft",
+   "ex": "tearful"
+  },
+  {
+   "label": "photo"
+  },
+  {
+   "n": "At the bottom of the trunk, wrapped in a cotton cloth, is the framed photo. You in the national kit. His hand on your shoulder. The glass is cracked from when he took it down."
+  },
+  {
+   "choice": [
+    {
+     "t": "\"Put it back up, Bapu.\"",
+     "d": "Today. On the burnt wall.",
+     "fx": {
+      "bapu": 2
+     },
+     "set": "photoUp"
+    },
+    {
+     "t": "\"Not yet. When my name is clean. Not before.\"",
+     "d": "You want to earn it.",
+     "fx": {
+      "bapu": 1
+     },
+     "set": "photoLater"
+    },
+    {
+     "t": "Hug him.",
+     "d": "He's never been hugged by a grown son. Neither have you hugged a father.",
+     "fx": {
+      "bapu": 3
+     },
+     "set": "huggedBapu"
+    }
+   ]
+  },
+  {
+   "if": "photoLater",
+   "go": "later"
+  },
+  {
+   "if": "huggedBapu",
+   "go": "hug"
+  },
+  {
+   "n": "He gets up, slowly, knees cracking, and carries it out into the smoke-black courtyard. He hammers the old nail back in with the heel of his shoe. Crooked. He leaves it crooked."
+  },
+  {
+   "go": "mask"
+  },
+  {
+   "label": "later"
+  },
+  {
+   "s": "bapu",
+   "t": "Good. A wrestler doesn't take the medal before the fight."
+  },
+  {
+   "n": "He wraps the photo up again, carefully, and puts it on top of the trunk instead of at the bottom."
+  },
+  {
+   "go": "mask"
+  },
+  {
+   "label": "hug"
+  },
+  {
+   "n": "He goes stiff, like a wall. Then the wall gives way. He holds the back of your head the way he did when you were six and fell off the tractor."
+  },
+  {
+   "n": "Simmi is standing in the doorway, crying into her dupatta. Nobody tells her to go away."
+  },
+  {
+   "label": "mask"
+  },
+  {
+   "s": "bapu",
+   "t": "Now listen to me. Those people want you to take off your mask. They wrote it on my wall."
+  },
+  {
+   "s": "bapu",
+   "t": "So you will take it off. But on the day YOU choose. In front of the whole country. And when you do, you tell them the truth so loudly they can't turn the TV down.",
+   "ex": "angry"
+  },
+  {
+   "s": "bapu",
+   "t": "In wrestling, you don't wait for the other man to choose the moment. You choose it."
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "phone": "Vicky",
+   "msgs": [
+    {
+     "t": "I heard about the fire. I swear on Mummy, I didn't know."
+    },
+    {
+     "t": "He's not going to stop. He never stops."
+    },
+    {
+     "t": "Please. Take the money. Leave."
+    }
+   ]
+  },
+  {
+   "choice": [
+    {
+     "t": "Reply: \"Tell the truth, Vicky. That's the only way either of us gets out.\"",
+     "d": "Leave the door open.",
+     "fx": {
+      "vicky": 2
+     },
+     "set": "doorOpen"
+    },
+    {
+     "t": "Reply: \"My father's hands are burnt. Don't text me again.\"",
+     "d": "Shut it.",
+     "fx": {
+      "vicky": -1
+     },
+     "set": "doorShut"
+    },
+    {
+     "t": "Don't reply.",
+     "d": "Let him sweat.",
+     "set": "noReply"
+    }
+   ]
+  },
+  {
+   "n": "The semi-final is in nine days. Pinto's tape is somewhere in Mumbai. And on the burnt wall, under the red paint, a new message is waiting. This time, it's in Bapu's handwriting, in white chalk."
+  },
+  {
+   "n": "\"WHEN YOU CHOOSE.\"",
+   "reveal": true
+  },
+  {
+   "end": true,
+   "cliff": "Bapu is on your side. Now you choose the day the mask comes off."
+  }
+ ]
+}

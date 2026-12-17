@@ -1,0 +1,334 @@
+{
+ "id": "bn13",
+ "no": 13,
+ "book": "banned",
+ "title": "Lock-up",
+ "art": "bg_lockup",
+ "cast": {
+  "kavya": {
+   "name": "Kavya Bhatt",
+   "col": "#c084fc"
+  },
+  "vicky": {
+   "name": "Vicky Sehgal",
+   "col": "#2dd4bf"
+  },
+  "bapu": {
+   "name": "Bapu",
+   "col": "#f59e0b"
+  },
+  "golu": {
+   "name": "Golu",
+   "col": "#facc15"
+  },
+  "simmi": {
+   "name": "Simmi",
+   "col": "#f472b6"
+  },
+  "dhanraj": {
+   "name": "Dhanraj Bansal",
+   "col": "#eab308"
+  },
+  "saxena": {
+   "name": "R.K. Saxena",
+   "col": "#94a3b8"
+  }
+ },
+ "nodes": [
+  {
+   "bg": "bg_lockup"
+  },
+  {
+   "n": "Gurugram, Sector 29 police station. A lock-up two metres by three, a ceiling fan that turns only when it feels like it, and a constable who keeps asking for selfies through the bars."
+  },
+  {
+   "n": "Charges: playing in a recognised tournament while banned. Cheating the public. \"Impersonation,\" which makes you laugh, because for the first time in five years you're not impersonating anybody."
+  },
+  {
+   "th": "Nine hours. Bapu stood outside the gate all night. The constable told me. He wouldn't sit down."
+  },
+  {
+   "enter": "simmi",
+   "side": "right"
+  },
+  {
+   "n": "Morning. Simmi, with a steel tiffin box, a fresh kurta for you, and the face she makes when she's decided not to cry."
+  },
+  {
+   "s": "simmi",
+   "t": "Rajma and rice. Bapu made it himself. It's terrible. He burnt the rice. He insisted.",
+   "ex": "tearful"
+  },
+  {
+   "s": "simmi",
+   "t": "And Rohit's mother called this morning. To say how \"brave\" you were. Can you imagine?",
+   "ex": "tearful"
+  },
+  {
+   "choice": [
+    {
+     "t": "\"What did you tell her?\"",
+     "d": "You have to know.",
+     "fx": {
+      "simmi": 1
+     },
+     "set": "askedRohit"
+    },
+    {
+     "t": "\"Simmi, I'm sorry I put you through this.\"",
+     "d": "Again.",
+     "fx": {
+      "simmi": 1
+     },
+     "set": "sorryAgain"
+    }
+   ]
+  },
+  {
+   "if": "askedRohit",
+   "go": "rohit"
+  },
+  {
+   "s": "simmi",
+   "t": "Stop saying sorry. You told the truth on TV with your hands shaking. I've never been prouder of anyone.",
+   "mood": "soft",
+   "ex": "tearful"
+  },
+  {
+   "go": "tiffin"
+  },
+  {
+   "label": "rohit"
+  },
+  {
+   "s": "simmi",
+   "t": "I told her I'm very busy this year. Exams. Then I hung up. It felt wonderful."
+  },
+  {
+   "label": "tiffin"
+  },
+  {
+   "n": "She pushes the tiffin through the gap in the bars and lowers her voice."
+  },
+  {
+   "s": "simmi",
+   "t": "Golu's idea. Bottom compartment, under the rice. His phone. It's recording. Keep the tiffin with you. \"To eat later.\"",
+   "mood": "soft"
+  },
+  {
+   "s": "simmi",
+   "t": "He says somebody important will come to see you today. Important people always talk too much.",
+   "mood": "soft"
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "n": "Golu was right. At noon, the whole station stands up at once. India's captain walks in wearing a cap and dark glasses and asks for ten minutes with the prisoner."
+  },
+  {
+   "enter": "vicky",
+   "side": "right"
+  },
+  {
+   "n": "The constable brings him a plastic chair. Vicky doesn't sit. He holds the bars with both hands. He looks like he hasn't slept since the semi-final."
+  },
+  {
+   "s": "vicky",
+   "t": "You said his name on live TV. Do you understand what you've done? He'll kill us both.",
+   "ex": "broken"
+  },
+  {
+   "s": "vicky",
+   "t": "Sethji called me at 3 AM. He wants me to give a statement saying you sold matches with me, five years ago. Both of us. Then I get a small fine and you go to jail.",
+   "ex": "broken"
+  },
+  {
+   "choice": [
+    {
+     "t": "\"Then tell the truth instead. Tomorrow, at the hearing. With me.\"",
+     "d": "He's your friend. Somewhere in there.",
+     "show": {
+      "rel": "vicky",
+      "min": 4
+     },
+     "fx": {
+      "vicky": 3
+     },
+     "set": "vickyTestify"
+    },
+    {
+     "t": "\"Who carried the bag into my room, Vicky? Say it. Just once. To my face.\"",
+     "d": "Push him until he breaks.",
+     "set": "pushedVicky"
+    },
+    {
+     "t": "\"Go and give your statement. Lie. You're good at it.\"",
+     "d": "Let him go.",
+     "fx": {
+      "vicky": -1
+     },
+     "set": "letLie"
+    }
+   ]
+  },
+  {
+   "if": "letLie",
+   "go": "lie"
+  },
+  {
+   "if": "vickyTestify",
+   "go": "testify"
+  },
+  {
+   "s": "vicky",
+   "t": "You want me to say it? Fine! I carried it in! I put it by your bed with my own hands! Sethji's man gave it to me in the lift!",
+   "ex": "broken",
+   "mood": "shout"
+  },
+  {
+   "s": "vicky",
+   "t": "Saxena got fifty lakh to fix the hearing. Fifty! I watched him count it in Sethji's car! Are you happy now?",
+   "ex": "broken",
+   "mood": "shout"
+  },
+  {
+   "n": "The constable has stopped pretending not to listen. So has the tiffin."
+  },
+  {
+   "set": "vickyTape"
+  },
+  {
+   "go": "kavya"
+  },
+  {
+   "label": "testify"
+  },
+  {
+   "n": "He stares at you for a long time. Then he takes off his cap and his dark glasses and puts them on the chair."
+  },
+  {
+   "s": "vicky",
+   "t": "I carried the bag in. Sethji's man gave it to me in the lift. Saxena got fifty lakh to make the hearing go fast. I watched him count it.",
+   "mood": "soft",
+   "ex": "broken"
+  },
+  {
+   "s": "vicky",
+   "t": "I've been captain of India for three years and I've never felt like one. Not for one day.",
+   "mood": "soft",
+   "ex": "broken"
+  },
+  {
+   "s": "vicky",
+   "t": "Tomorrow. I'll say it. All of it. Then I'm finished. But at least I'll sleep.",
+   "mood": "soft",
+   "ex": "broken"
+  },
+  {
+   "set": "vickyTape"
+  },
+  {
+   "go": "kavya"
+  },
+  {
+   "label": "lie"
+  },
+  {
+   "s": "vicky",
+   "t": "I'm sorry, brother. I'm not brave. I never was. You were the brave one. That's why they chose you.",
+   "ex": "broken"
+  },
+  {
+   "n": "He walks out. The constable spits on the floor where he stood, and then looks embarrassed and mops it up."
+  },
+  {
+   "label": "kavya"
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "n": "Evening. The fan finally decides to turn. Footsteps, fast, a woman's."
+  },
+  {
+   "enter": "kavya",
+   "side": "right"
+  },
+  {
+   "s": "kavya",
+   "t": "I'm not allowed to be here. I'm suspended. I told the constable I'm your lawyer. He asked for a selfie."
+  },
+  {
+   "s": "kavya",
+   "t": "Listen. Your speech has forty million views. The Board panicked. The Ombudsman, a retired High Court judge, has called an emergency hearing. Tomorrow, 10 AM."
+  },
+  {
+   "s": "kavya",
+   "t": "And Anil Pinto called me at 6. From a phone booth. He saw you on TV."
+  },
+  {
+   "s": "kavya",
+   "t": "He made two copies of the tape, five years ago. One was in the cupboard they broke into. The other one is sewn into the lining of his mother's old suitcase in Goa. He's on a train now."
+  },
+  {
+   "if": "vickyTape",
+   "go": "tape"
+  },
+  {
+   "go": "night"
+  },
+  {
+   "label": "tape"
+  },
+  {
+   "n": "You hand her the tiffin through the bars. She opens it, lifts out the rice, and finds the phone underneath, still recording, at eleven percent battery."
+  },
+  {
+   "s": "kavya",
+   "t": "Golu?"
+  },
+  {
+   "n": "You nod. She laughs, and then she has to wipe her eyes with her sleeve."
+  },
+  {
+   "s": "kavya",
+   "t": "Remind me to give that boy a job. Any job.",
+   "ex": "happy"
+  },
+  {
+   "label": "night"
+  },
+  {
+   "choice": [
+    {
+     "t": "Put your hand through the bars. She takes it.",
+     "d": "For one minute.",
+     "fx": {
+      "kavya": 2
+     },
+     "set": "barsHand"
+    },
+    {
+     "t": "\"Go home and sleep. I need you sharp tomorrow.\"",
+     "d": "Practical. Kind.",
+     "fx": {
+      "kavya": 1
+     },
+     "set": "sentHome"
+    }
+   ]
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "n": "TOMORROW, THE SAME ROOM WHERE THEY BANNED YOU.",
+   "reveal": true
+  },
+  {
+   "end": true,
+   "cliff": "Pinto is on a train with the full tape. Tomorrow, the hearing."
+  }
+ ]
+}
