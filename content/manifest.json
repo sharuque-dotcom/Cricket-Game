@@ -1376,6 +1376,86 @@
         "ep": "dr16",
         "file": "i18n/hinglish/dr16.json",
         "rev": 2
+      },
+      {
+        "ep": "bn1",
+        "file": "i18n/hinglish/bn1.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn2",
+        "file": "i18n/hinglish/bn2.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn3",
+        "file": "i18n/hinglish/bn3.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn4",
+        "file": "i18n/hinglish/bn4.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn5",
+        "file": "i18n/hinglish/bn5.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn6",
+        "file": "i18n/hinglish/bn6.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn7",
+        "file": "i18n/hinglish/bn7.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn8",
+        "file": "i18n/hinglish/bn8.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn9",
+        "file": "i18n/hinglish/bn9.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn10",
+        "file": "i18n/hinglish/bn10.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn11",
+        "file": "i18n/hinglish/bn11.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn12",
+        "file": "i18n/hinglish/bn12.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn13",
+        "file": "i18n/hinglish/bn13.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn14",
+        "file": "i18n/hinglish/bn14.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn15",
+        "file": "i18n/hinglish/bn15.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn16",
+        "file": "i18n/hinglish/bn16.json",
+        "rev": 1
       }
     ],
     "manglish": [
@@ -1778,6 +1858,86 @@
         "ep": "dr16",
         "file": "i18n/manglish/dr16.json",
         "rev": 2
+      },
+      {
+        "ep": "bn1",
+        "file": "i18n/manglish/bn1.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn2",
+        "file": "i18n/manglish/bn2.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn3",
+        "file": "i18n/manglish/bn3.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn4",
+        "file": "i18n/manglish/bn4.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn5",
+        "file": "i18n/manglish/bn5.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn6",
+        "file": "i18n/manglish/bn6.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn7",
+        "file": "i18n/manglish/bn7.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn8",
+        "file": "i18n/manglish/bn8.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn9",
+        "file": "i18n/manglish/bn9.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn10",
+        "file": "i18n/manglish/bn10.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn11",
+        "file": "i18n/manglish/bn11.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn12",
+        "file": "i18n/manglish/bn12.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn13",
+        "file": "i18n/manglish/bn13.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn14",
+        "file": "i18n/manglish/bn14.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn15",
+        "file": "i18n/manglish/bn15.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn16",
+        "file": "i18n/manglish/bn16.json",
+        "rev": 1
       }
     ],
     "banglish": [
@@ -2180,6 +2340,86 @@
         "ep": "dr16",
         "file": "i18n/banglish/dr16.json",
         "rev": 2
+      },
+      {
+        "ep": "bn1",
+        "file": "i18n/banglish/bn1.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn2",
+        "file": "i18n/banglish/bn2.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn3",
+        "file": "i18n/banglish/bn3.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn4",
+        "file": "i18n/banglish/bn4.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn5",
+        "file": "i18n/banglish/bn5.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn6",
+        "file": "i18n/banglish/bn6.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn7",
+        "file": "i18n/banglish/bn7.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn8",
+        "file": "i18n/banglish/bn8.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn9",
+        "file": "i18n/banglish/bn9.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn10",
+        "file": "i18n/banglish/bn10.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn11",
+        "file": "i18n/banglish/bn11.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn12",
+        "file": "i18n/banglish/bn12.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn13",
+        "file": "i18n/banglish/bn13.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn14",
+        "file": "i18n/banglish/bn14.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn15",
+        "file": "i18n/banglish/bn15.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn16",
+        "file": "i18n/banglish/bn16.json",
+        "rev": 1
       }
     ]
   },
