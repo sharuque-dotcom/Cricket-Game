@@ -149,6 +149,14 @@ html, body { background: var(--bg); color: var(--text); }
 .np-body { position: relative; display: flex; flex-direction: column; justify-content: flex-end; }
 .np-h { font-family: 'Barlow'; font-weight: 800; font-size: 32px; line-height: 1.1; margin-top: 14px; }
 .np-sub { color: var(--muted); font-size: 14.5px; margin: 6px 0 16px; }
+.welcome .np-art { height: 60%; }
+.welcome .np-body .brand { margin-bottom: 10px; }
+.wl-pill { align-self: flex-start; padding: 5px 12px; border-radius: 99px; background: var(--grad); color: #fff; font-family: 'Barlow'; font-weight: 800; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; box-shadow: 0 3px 10px rgba(255,61,127,.3); }
+.welcome .np-h { margin-top: 8px; }
+.welcome .np-sub { margin-bottom: 12px; }
+.wl-lab { font-size: 13.5px; font-weight: 700; color: var(--ink, #241a3a); margin-bottom: 8px; }
+.wl-go { margin-top: 12px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.wl-more { margin: 10px auto 22px; padding: 8px 14px; background: none; border: 0; color: var(--violet); font-family: 'Barlow'; font-weight: 800; font-size: 15px; }
 
 /* how to play */
 .howto .ht-step { display: flex; gap: 12px; align-items: flex-start; margin-top: 12px; animation: rise .45s var(--ease-out) both; }
