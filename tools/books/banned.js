@@ -675,7 +675,7 @@ ep('The Signal', 'ev_haystack_fire', [
   ph('Unknown', `Good boy. Five lakh is with your driver.`, `But tell me, Sher Singh: since when do my players meet officers at bus stands at night?`),
   go('fire'),
   lb('angry'),
-  ph('Unknown', `You think you're a hero.`, `Heroes in my family don't last.`, `Check on your father.`),
+  ph('Unknown', `You think you're a hero.`, `Heroes don't last long in my league.`, `Check on your father.`),
   lb('fire'),
   bg('ev_haystack_fire'),
   n(`2 AM. You're still forty kilometres away when Golu calls, screaming. By the time the taxi reaches the farm, the sky over Ranipur is orange.`),
