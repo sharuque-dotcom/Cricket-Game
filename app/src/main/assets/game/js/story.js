@@ -2,7 +2,8 @@
 const STORY_KEY = 'gg_story_v1';
 // Key economy. These are the defaults; content/manifest.json "economy" can change them from the server
 // (keyMax, keyMins, free) so the gate can be tuned without a Play update.
-const ECON = { keyMax: 3, keyMins: 90, free: 3 };
+const ECON = { keyMax: 3, keyMins: 90, free: 3, daily: 1 }; // daily: one more chapter is free each calendar day
+const REMIND_HOUR = 19; // the comeback reminder goes out at 7 PM, phone time
 const keyEvery = () => ECON.keyMins % 60 ? t('{n} min', { n: ECON.keyMins }) : ECON.keyMins === 60 ? t('1 hour') : t('{n} hours', { n: ECON.keyMins / 60 });
 // Rewarded ads allowed per day. Keys: one ad = one chapter, so effectively unlimited; 40 is only a
 // safety net against automated ad farming (which can get the AdMob account flagged). Gems stay capped
@@ -301,8 +302,12 @@ const Story = {
       <span class="ch-t"><b>${esc(this.et(e))}${I18N.has(e.id) ? '' : ' <i class="en-tag">EN</i>'}</b><small>${here ? t('In progress') : done ? t('Read · tap to replay') : next ? t('Up next') : t('Chapter {n}', { n: e.no })}</small></span>
       <span class="ch-cta">${done ? '<i class="tick">✓</i>' : locked ? '<i class="lk">🔒</i>' : here ? '<span class="go">▶</span>' : this.costTag(i)}</span></button>`;
   },
-  costTag(i) { return i < ECON.free ? `<span class="cost-tag free">${t('Free')}</span>` : `<span class="cost-tag">${KEY_SVG}1</span>`; 
+  costTag(i) { return i < ECON.free ? `<span class="cost-tag free">${t('Free')}</span>` : this.dailyFree() ? `<span class="cost-tag free">🎁 ${t('Free today')}</span>` : `<span class="cost-tag">${KEY_SVG}1</span>`;
   },
+  // ---------- daily free chapter ----------
+  // One chapter past the free ones costs no key each calendar day (phone's date), in any book.
+  dayKey(d) { d = d || new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); },
+  dailyFree() { return !!ECON.daily && !!this.st && this.st.dailyOn !== this.dayKey(); },
   bindRows(el, b) {
     $$('.ch-row[data-ep]', el).forEach(btn => btn.onclick = () => {
       this.st.book = btn.dataset.b; this.bk(); this.save();
@@ -357,6 +362,7 @@ const Story = {
       ['🏏', t('Cricket moments'), t('Sometimes you bat. Tap the big <b>HIT</b> button when it turns green.')],
       [KEY_SVG, t('Keys'), t('The first {n} chapters of every story are free. After that each new chapter uses 1 key. Keys refill for free every {time}, or watch a short ad to get one straight away. Replays are free.', { n: ECON.free, time: keyEvery() })],
     ];
+    if (ECON.daily) steps.push(['🎁', t('A free chapter every day'), t('One new chapter is free every day, on top of your keys.')]);
     openSheet(`<div class="pad howto">
       <div class="sheet-title">${t('How to play')}</div>
       ${steps.map(([ic, h, d], k) => `<div class="ht-step" style="animation-delay:${.05 + k * .07}s"><div class="ht-ic">${ic}</div><div><b>${h}</b><p>${d}</p></div></div>`).join('')}
@@ -424,6 +430,12 @@ const Story = {
     if (s.done[e.id]) { Sfx.select(); return this.startEpisode(i, true); }
     this.refillKeys();
     if (i < ECON.free) { this.save(); Sfx.coin(); return this.startEpisode(i, false); }   // the first chapters of every story are free
+    if (this.dailyFree()) {   // today's free chapter, before any key is spent
+      s.dailyOn = this.dayKey(); this.save(); this.scheduleReminders(); Sfx.coin();
+      Track.ev('daily_free', { book: s.book, chapter: String(e.no) });
+      toast('🎁 ' + t('Free chapter for today. Come back tomorrow for another.'));
+      return this.startEpisode(i, false);
+    }
     if (s.keys < 1) return this.noKeys();
     s.keys--; if (s.keys === ECON.keyMax - 1) s.keyTs = Date.now();
     this.save(); this.scheduleReminders(); Sfx.coin(); this.startEpisode(i, false);
@@ -834,6 +846,7 @@ const Story = {
     const s = this.st, e = this.ep;
     const first = !s.done[e.id];
     s.done[e.id] = true; s.cur = null;
+    s.last = { book: s.book, ep: e.id, cliff: n.cliff || '' };   // what the comeback reminder names
     if (first) {
       const read = Object.values(s.books).reduce((n, p) => n + Object.keys(p.done || {}).length, 0);
       Track.ev('chapter_complete', { book: s.book, chapter: e.no, read, shelf: this.shelf().name });
@@ -853,7 +866,7 @@ const Story = {
         <div class="tbc">${t('To be continued')}<span>...</span></div>
         <div class="cliff">${esc(this.fill(this.tr(n.cliff)))}</div>
         ${first ? `<div class="reward">${GEM_SVG}<b>+2</b><span>${t('Earned')}</span></div><button class="btn block btn-double" data-double>▶ ${t('Watch an ad · Double it')} <span class="dbl-gem">${GEM_SVG}+2</span></button>` : ''}
-        ${next ? `<button class="btn primary block" style="margin-top:18px" data-next>▶ ${t('Next: Chapter {n}', { n: next.no })} <span class="cost-tag">${KEY_SVG}1</span></button>` : sequel ? `<button class="btn primary block" style="margin-top:18px" data-sequel>${t('Start {book}', { book: esc(this.bt(sequel.title)) })}</button>` : T ? `<div class="card" style="margin-top:18px"><b class="cond gold">${/^\d+$/.test(String(T.no)) ? t('Chapter {n}', { n: T.no }) + ': ' : ''}${esc(this.bt(T.title || ''))} · ${esc(T.note ? this.bt(T.note) : t('Coming soon'))}</b><div class="small muted">${t('Turn on notifications so you don\'t miss it.')}</div></div>` : ''}
+        ${next ? `<button class="btn primary block" style="margin-top:18px" data-next>▶ ${t('Next: Chapter {n}', { n: next.no })} ${this.costTag(nextIdx)}</button>${nextIdx >= ECON.free && ECON.daily && !this.dailyFree() ? `<div class="small muted" style="margin-top:8px">🎁 ${t('One chapter is free every day. Come back tomorrow for the next one.')}</div>` : ''}` : sequel ? `<button class="btn primary block" style="margin-top:18px" data-sequel>${t('Start {book}', { book: esc(this.bt(sequel.title)) })}</button>` : T ? `<div class="card" style="margin-top:18px"><b class="cond gold">${/^\d+$/.test(String(T.no)) ? t('Chapter {n}', { n: T.no }) + ': ' : ''}${esc(this.bt(T.title || ''))} · ${esc(T.note ? this.bt(T.note) : t('Coming soon'))}</b><div class="small muted">${t('Turn on notifications so you don\'t miss it.')}</div></div>` : ''}
         <div class="row" style="gap:8px;margin-top:8px"><button class="btn ghost grow" data-book>${t('Chapters')}</button><button class="btn ghost grow" data-lib>${t('Home')}</button></div>
         <div class="rel-sum">${Object.entries(this.relKeys()).filter(([k]) => CAST[k]).map(([k, l]) => `<div class="rel-row" style="--c:${CAST[k].col}"><span>${esc(this.bt(l))}</span><span>${relHearts(s.rel[k])}</span></div>`).join('')}</div>
       </div></div></div>`);
@@ -868,7 +881,8 @@ const Story = {
     $('[data-lib]', el).onclick = () => this.home();
     const sq = $('[data-sequel]', el); if (sq) sq.onclick = () => { Sfx.select(); this.openBook(sequel.id); };
     this.scheduleReminders();
-    const askBell = e.no >= 3 && !s.notifyAsked && !Notify.granted();
+    // ask after the first chapter a player finishes: the next-evening reminder is what brings them back on day 2
+    const askBell = first && !s.notifyAsked && !Notify.granted();
     if (askBell) setTimeout(() => this.askNotify(false), 2200);
     else if (first) this.maybeReview();
   },
@@ -917,7 +931,7 @@ const Story = {
     openSheet(`<div class="pad" style="text-align:center">
       <div style="font-size:54px;line-height:1;margin:4px 0 6px">🔔</div>
       <div class="sheet-title">${t('Don\'t miss what happens next')}</div>
-      <div class="small muted" style="margin:8px auto 0;max-width:300px">${t('We\'ll tell you when your free key refills and when the next chapter is waiting. No spam.')}</div>
+      <div class="small muted" style="margin:8px auto 0;max-width:300px">${t('We\'ll remind you when your free chapter is ready and when your keys refill. No spam.')}</div>
       ${st === 'denied' ? `<div class="small" style="margin-top:10px;color:var(--gold)">${t('Notifications are off for this app. Turn them on in Android Settings → Apps → Gully to Glory → Notifications.')}</div>` : ''}
       <button class="btn primary block" style="margin-top:16px" data-yes ${st === 'denied' ? 'disabled' : ''}>${t('Notify me')}</button>
       <button class="btn ghost block" style="margin-top:8px" data-no>${t('Not now')}</button></div>`, sh => {
@@ -931,7 +945,9 @@ const Story = {
     });
   },
 
-  // Key-refill reminder + next-day comeback nudge built from the latest cliffhanger.
+  // Reminders, rebuilt every time the player leaves the app (so they only fire if the player hasn't come back):
+  // key refill; the next evening at REMIND_HOUR, naming the cliffhanger they stopped on and today's free chapter;
+  // and the same again on the evening of day 7.
   scheduleReminders() {
     if (!this.st || !Notify.granted()) return;
     const s = this.st;
@@ -941,9 +957,37 @@ const Story = {
       const nextEp = this.eps().find(e => !s.done[e.id]);
       Notify.schedule(Notify.KEY_ID, due, '🔑 ' + t('Your key is ready'), nextEp ? t('Chapter {n}, "{title}", is waiting for you.', { n: nextEp.no, title: this.et(nextEp) }) : t('Replay a chapter and try a different choice.'));
     } else Notify.cancel(Notify.KEY_ID);
-    const lastDone = [...this.eps()].reverse().find(e => s.done[e.id]);
-    const cliff = lastDone ? (lastDone.nodes.find(n => n.end) || {}).cliff : null;
-    Notify.schedule(Notify.COMEBACK_ID, 22 * 60 * 60 * 1000, 'Gully to Glory', cliff ? this.fill(this.tr(cliff, lastDone.id)) : t('Rajgarh is waiting. Your story isn\'t over.'));
+    const c = this.comeback();
+    Notify.schedule(Notify.COMEBACK_ID, this.eveningIn(1), c.title, c.body);
+    Notify.schedule(Notify.WEEK_ID, this.eveningIn(7), c.title, c.body);
+  },
+  // ms until REMIND_HOUR, `days` evenings from now. A session after midnight but before 4 AM counts as the night before.
+  eveningIn(days, now) {
+    now = now || new Date();
+    const d = new Date(now.getTime()); d.setHours(REMIND_HOUR, 0, 0, 0);
+    d.setDate(d.getDate() + (now.getHours() < 4 ? days - 1 : days));
+    return Math.max(60 * 60 * 1000, d - now);
+  },
+  // Comeback text: "🎁 Free today: Chapter 5 of The Blue Cap" + the cliffhanger the player last stopped on.
+  comeback() {
+    const s = this.st, plain = x => String(x).replace(/\{first\}/g, (s.name || 'Beta').split(' ')[0]);
+    let L = s.last && this.bookDef(s.last.book) && EPISODES.find(e => e.id === s.last.ep) ? s.last : null;
+    if (!L) {   // older saves: the latest chapter read in the current book
+      const e = [...this.eps()].reverse().find(x => s.done[x.id]);
+      if (e) L = { book: s.book, ep: e.id, cliff: (e.nodes.find(n => n.end) || {}).cliff || '' };
+    }
+    if (!L) return { title: 'Gully to Glory', body: t('Your story is waiting. The first chapters are free.') };
+    const b = this.bookDef(L.book), E = this.eps(L.book), p = s.books[L.book] || { done: {} };
+    const i = E.findIndex(e => !p.done[e.id]), next = E[i], book = this.bt(b.title);
+    const body = L.cliff ? plain(this.tr(L.cliff, L.ep)) : '';
+    if (!next) return { title: t('Start a new story today'), body: body || t('Your next story is waiting.') };
+    const title = i < ECON.free || ECON.daily ? '🎁 ' + t('Free today: Chapter {n} of {book}', { n: next.no, book }) : t('Chapter {n} of {book} is waiting', { n: next.no, book });
+    return { title, body: body || t('Chapter {n}, "{title}", is waiting for you.', { n: next.no, title: this.et(next) }) };
+  },
+  // A tap on one of our notifications opened the app: count it (Firebase "notify_open").
+  notifyOpened() {
+    let id = 0; try { id = window.AndroidBridge && AndroidBridge.takeNotifyOpen ? AndroidBridge.takeNotifyOpen() : 0; } catch (e) {}
+    if (id) Track.ev('notify_open', { kind: id === Notify.COMEBACK_ID ? 'comeback' : id === Notify.WEEK_ID ? 'week' : 'key' });
   },
 };
 

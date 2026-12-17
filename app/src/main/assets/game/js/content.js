@@ -142,13 +142,14 @@ const Content = (() => {
     Object.assign(CONTENT_SHELF, one(c));
     if (Array.isArray(c.variants)) CONTENT_SHELF.variants = c.variants.filter(v => v && typeof v === 'object').slice(0, 4).map(one);
   }
-  // key rules from the server: { keyMax, keyMins, free }; anything missing or out of range keeps the app's default
+  // key rules from the server: { keyMax, keyMins, free, daily (0 = no daily free chapter) }; anything missing or out of range keeps the app's default
   function applyEconomy(e) {
     if (!e || typeof e !== 'object' || typeof ECON === 'undefined') return;
     const ok = (v, lo, hi) => typeof v === 'number' && v >= lo && v <= hi;
     if (ok(e.keyMax, 1, 10)) ECON.keyMax = Math.round(e.keyMax);
     if (ok(e.keyMins, 15, 720)) ECON.keyMins = Math.round(e.keyMins);
     if (ok(e.free, 0, 10)) ECON.free = Math.round(e.free);
+    if (ok(e.daily, 0, 1)) ECON.daily = Math.round(e.daily);
   }
   // the relationship list an episode's `rel` should add to (a sequel shares its first book's list)
   function relMap(id, seen) {

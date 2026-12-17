@@ -323,7 +323,7 @@ const Ads = {
 
 // ---------- Local notifications (scheduled on the phone, no server) ----------
 const Notify = {
-  KEY_ID: 101, COMEBACK_ID: 102,
+  KEY_ID: 101, COMEBACK_ID: 102, WEEK_ID: 103,
   native() { return !!(window.AndroidBridge && AndroidBridge.scheduleNotify); },
   state() { try { return this.native() ? AndroidBridge.notifyState() : 'prompt'; } catch (e) { return 'prompt'; } },
   granted() { return this.state() === 'granted'; },

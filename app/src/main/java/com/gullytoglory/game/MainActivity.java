@@ -54,6 +54,7 @@ public class MainActivity extends Activity {
     @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        openedFromNotify = getIntent() != null ? getIntent().getIntExtra("notify", 0) : 0;
         super.onCreate(savedInstanceState);
         Window w = getWindow();
         w.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
@@ -135,6 +136,17 @@ public class MainActivity extends Activity {
             web.onPause();
             web.pauseTimers();
         }
+    }
+
+    // id of the reminder the player tapped to open the app (0 = none); the game reads it once for analytics
+    volatile int openedFromNotify = 0;
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        int id = intent.getIntExtra("notify", 0);
+        if (id != 0) openedFromNotify = id;
     }
 
     @Override
@@ -365,6 +377,10 @@ public class MainActivity extends Activity {
                 return Build.VERSION.SDK_INT >= 28 ? (int) pi.getLongVersionCode() : pi.versionCode;
             } catch (Exception e) { return 0; }
         }
+
+        // which reminder opened the app, once (0 = none)
+        @JavascriptInterface
+        public int takeNotifyOpen() { int id = act.openedFromNotify; act.openedFromNotify = 0; return id; }
 
         @JavascriptInterface
         public void openStore() { act.runOnUiThread(act::openStore); }
