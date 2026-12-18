@@ -113,8 +113,15 @@ const Story = {
     this.load();
     Content.refresh().then(Content.announce);
     if (!I18N.chosen()) return this.pickLang(() => this.open(), true);
-    if (!this.st.name) return this.askName();
+    // new players (no name yet, or nothing started) land on one story with one button, not the full shelf
+    if (!this.st.name || !this.anyStarted()) return this.welcome();
     this.home();
+  },
+  anyStarted() { return Object.values(this.st.books).some(p => p.cur || Object.keys(p.done || {}).length); },
+  // the story new players should start: the server's pick (manifest shelf.hero), else the shelf order, else Book 1
+  firstBook() {
+    const sh = this.shelf(), ids = [sh.hero, ...(sh.order || []), ...BOOKS.map(b => b.id)];
+    return ids.map(id => id && this.bookDef(id)).find(b => b && this.bookInfo(b).playable && !this.bookInfo(b).locked) || BOOKS[0];
   },
   library() { this.home(); }, // old name, still used by the content refresher
 
@@ -365,6 +372,49 @@ const Story = {
       $('[data-ok]', sh).onclick = () => { closeSheet(); if (firstTime) Track.ev('tutorial_complete'); done && setTimeout(done, 350); };
     });
     if (!this.st.seenHowTo) { this.st.seenHowTo = true; this.save(); }
+  },
+
+  // First screen: the first story's cover, the name box and one button that goes straight into Chapter 1.
+  welcome() {
+    let b = this.firstBook();
+    const needName = !this.st.name;
+    const el = UI.show(`<div class="screen story-home name-page welcome">
+      <div class="np-art" data-wart style="${this.coverStyle(b.art)}"><div class="hero-fade"></div></div>
+      <div class="scroll pad np-body">
+        <div class="brand"><span class="brand-ball"></span><b>Gully <i>to</i> Glory</b></div>
+        <div class="wl-pill">📖 ${t('Your first story')}</div>
+        <div class="np-h" data-wtitle>${esc(this.bt(b.title))}</div>
+        <div class="np-sub" data-wblurb>${esc(this.bt(b.blurb || ''))}</div>
+        ${needName ? `<div class="wl-lab">${t('You\'re the hero. Every choice you make writes the story.')}</div>
+        <input class="field" maxlength="20" placeholder="${t('Your name')}" data-name>` : ''}
+        <button class="btn primary block wl-go" data-go>▶ ${t('Start Chapter {n}', { n: 1 })} ${this.costTag(0)}</button>
+        <button class="wl-more" data-more>${t('All stories')} ›</button>
+      </div></div>`);
+    const named = () => {
+      if (!needName) return true;
+      const n = ($('[data-name]', el).value || '').trim();
+      if (n.length < 2) { toast(t('Type your name first (2 letters or more).')); $('[data-name]', el).focus(); return false; }
+      this.st.name = n.replace(/\b\w/g, c => c.toUpperCase()); this.save(); return true;
+    };
+    const go = () => {
+      if (!named()) return;
+      Sfx.select();
+      Track.ev('book_open', { book: b.id, from: 'welcome', pos: 0, shelf: this.shelf().name });
+      this.st.book = b.id; this.bk(); this.save();
+      this.tryStart(0);
+    };
+    $('[data-go]', el).onclick = go;
+    $('[data-more]', el).onclick = () => { if (named()) { Sfx.select(); this.home(); } };
+    const nm = $('[data-name]', el); if (nm) nm.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+    // on a fresh install the server's stories may still be downloading: switch to the chosen story when they arrive
+    Content.refresh().then(() => {
+      const nb = this.firstBook();
+      if (nb === b || !document.body.contains(el)) return;
+      b = nb;
+      $('[data-wart]', el).setAttribute('style', this.coverStyle(b.art));
+      $('[data-wtitle]', el).textContent = this.bt(b.title);
+      $('[data-wblurb]', el).textContent = this.bt(b.blurb || '');
+    });
   },
 
   askName() {

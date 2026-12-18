@@ -16,7 +16,9 @@
       "tags": [
         "cricket",
         "rivalry"
-      ]
+      ],
+      "genre": "Sports drama",
+      "after": null
     },
     {
       "id": "b3",
@@ -121,7 +123,7 @@
       "id": "bc1",
       "no": 1,
       "file": "episodes/bc1.json",
-      "rev": 1
+      "rev": 2
     },
     {
       "id": "bc2",
@@ -1040,7 +1042,7 @@
       {
         "ep": "bc1",
         "file": "i18n/hinglish/bc1.json",
-        "rev": 1
+        "rev": 2
       },
       {
         "ep": "bc2",
@@ -1522,7 +1524,7 @@
       {
         "ep": "bc1",
         "file": "i18n/manglish/bc1.json",
-        "rev": 1
+        "rev": 2
       },
       {
         "ep": "bc2",
@@ -2004,7 +2006,7 @@
       {
         "ep": "bc1",
         "file": "i18n/banglish/bc1.json",
-        "rev": 1
+        "rev": 2
       },
       {
         "ep": "bc2",
@@ -2489,5 +2491,17 @@
     "ev_kavya_rain": "romance",
     "ev_haystack_fire": "tense",
     "ev_unmask": "stadium"
+  },
+  "shelf": {
+    "name": "bluecap_first",
+    "hero": "bluecap",
+    "order": [
+      "bluecap",
+      "banned",
+      "b1",
+      "b2",
+      "b3",
+      "dropped"
+    ]
   }
 }
