@@ -83,7 +83,7 @@ const Story = {
       ${light === 'home' ? `<div class="brand"><span class="brand-ball"></span><b>Gully <i>to</i> Glory</b></div>`
         : `<button class="st-iconbtn ${light ? 'back' : ''}" data-menu aria-label="${light ? t('Back') : t('Menu')}">${light ? '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '<span></span><span></span><span></span>'}</button>
       <div class="st-title">${title || ''}</div>`}
-      <div class="row" style="gap:6px"><button class="cur-pill" data-store data-gems>${GEM_SVG}<b>${this.st.diamonds}</b></button><button class="cur-pill" data-store data-keys>${KEY_SVG}<b>${this.st.keys}</b></button>${light === 'home' ? `<button class="st-iconbtn dots" data-settings aria-label="${t('Settings')}"><i></i><i></i><i></i></button>` : ''}</div>
+      <div class="row" style="gap:6px">${muteBtn(light)}<button class="cur-pill" data-store data-gems>${GEM_SVG}<b>${this.st.diamonds}</b></button><button class="cur-pill" data-store data-keys>${KEY_SVG}<b>${this.st.keys}</b></button>${light === 'home' ? `<button class="st-iconbtn dots" data-settings aria-label="${t('Settings')}"><i></i><i></i><i></i></button>` : ''}</div>
     </div>`;
   },
   bumpCur() {
@@ -95,6 +95,8 @@ const Story = {
     $$('[data-store]', el).forEach(b => b.onclick = (e) => { e.stopPropagation(); this.store(); });
     const m = $('[data-menu]', el);
     if (m) m.onclick = (e) => { e.stopPropagation(); where === true ? this.pauseMenu() : (Sfx.select(), this.home()); };
+    const mb = $('[data-mute]', el);
+    if (mb) mb.onclick = (e) => { e.stopPropagation(); toggleSound(); };
     const st = $('[data-settings]', el);
     if (st) st.onclick = (e) => { e.stopPropagation(); this.settings(); };
   },
@@ -317,13 +319,13 @@ const Story = {
     openSheet(`<div class="pad"><div class="sheet-title">${t('Settings')}</div>
       <button class="btn ghost block" style="margin-top:14px" data-lang>🌐 ${t('Language')}: ${cur.native}</button>
       <button class="btn ghost block" style="margin-top:8px" data-howto>❓ ${t('How to play')}</button>
-      <button class="btn ghost block" style="margin-top:8px" data-snd>${Sfx.muted ? '🔇 ' + t('Sound off') : '🔊 ' + t('Sound on')}</button>
+      <button class="btn ghost block" style="margin-top:8px" data-snd>${soundLabel()}</button>
       <button class="btn ghost block" style="margin-top:8px" data-mus>${musicLabel()}</button>
       <button class="btn ghost block" style="margin-top:8px" data-bell>${Notify.granted() ? '🔔 ' + t('Notifications on') : '🔔 ' + t('Turn on notifications')}</button>
       <div class="tiny" style="margin-top:14px;text-align:center">${t('Playing as {name}', { name: esc(this.st.name || '') })}</div></div>`, sh => {
       $('[data-lang]', sh).onclick = () => { closeSheet(); setTimeout(() => this.pickLang(() => this.home()), 300); };
       $('[data-howto]', sh).onclick = () => { closeSheet(); setTimeout(() => this.howTo(), 300); };
-      $('[data-snd]', sh).onclick = (e) => { Sfx.setMuted(!Sfx.muted); try { localStorage.setItem('gg_muted', Sfx.muted ? '1' : ''); } catch (er) {} e.target.textContent = Sfx.muted ? '🔇 ' + t('Sound off') : '🔊 ' + t('Sound on'); };
+      $('[data-snd]', sh).onclick = (e) => { toggleSound(); e.target.textContent = soundLabel(); };
       $('[data-bell]', sh).onclick = () => { closeSheet(); setTimeout(() => this.askNotify(true), 300); };
       $('[data-mus]', sh).onclick = (e) => toggleMusic(e.target);
     });
@@ -528,7 +530,7 @@ const Story = {
       <button class="btn primary block" style="margin-top:14px" data-go>▶ ${t('Keep reading')}</button>
       <button class="btn ghost block" style="margin-top:8px" data-book>${t('All chapters')}</button>
       <button class="btn ghost block" style="margin-top:8px" data-home>${t('Home')}</button>
-      <div class="row" style="gap:8px;margin-top:8px"><button class="btn ghost grow" data-how>❓ ${t('How to play')}</button><button class="btn ghost grow" data-snd>${Sfx.muted ? '🔇 ' + t('Sound off') : '🔊 ' + t('Sound on')}</button></div>
+      <div class="row" style="gap:8px;margin-top:8px"><button class="btn ghost grow" data-how>❓ ${t('How to play')}</button><button class="btn ghost grow" data-snd>${soundLabel()}</button></div>
       <button class="btn ghost block" style="margin-top:8px" data-mus>${musicLabel()}</button>
       <div class="tiny" style="margin-top:12px;text-align:center">${t('Your place in this chapter is saved')}</div></div>`, sh => {
       $('[data-mus]', sh).onclick = (e) => toggleMusic(e.target);
@@ -536,7 +538,7 @@ const Story = {
       $('[data-how]', sh).onclick = () => { closeSheet(); setTimeout(() => this.howTo(), 300); };
       $('[data-home]', sh).onclick = () => { closeSheet(); this.abort = true; this.home(); };
       $('[data-book]', sh).onclick = () => { closeSheet(); this.abort = true; this.bookScreen(); };
-      $('[data-snd]', sh).onclick = (e) => { Sfx.setMuted(!Sfx.muted); e.target.textContent = Sfx.muted ? '🔇 ' + t('Sound off') : '🔊 ' + t('Sound on'); };
+      $('[data-snd]', sh).onclick = (e) => { toggleSound(); e.target.textContent = soundLabel(); };
     });
   },
 
@@ -994,7 +996,22 @@ function burstSvg() {
 
 // Music on/off (separate from sound), remembered on the phone
 function musicLabel() { return Sfx.musicOn ? '🎵 ' + t('Music on') : '🎵 ' + t('Music off'); }
-function toggleMusic(btn) { Sfx.setMusic(!Sfx.musicOn); try { localStorage.setItem('gg_music', Sfx.musicOn ? '' : 'off'); } catch (e) {} if (btn) btn.textContent = musicLabel(); }
+// Music is off unless the player turned it on ('on'); before 1.6 it was on by default and '' meant on.
+function toggleMusic(btn) { Sfx.setMusic(!Sfx.musicOn); try { localStorage.setItem('gg_music', Sfx.musicOn ? 'on' : 'off'); } catch (e) {} if (btn) btn.textContent = musicLabel(); }
+function soundLabel() { return Sfx.muted ? '🔇 ' + t('Sound off') : '🔊 ' + t('Sound on'); }
+// one-tap mute in the top bar of every screen (home included); silences music and all sounds
+const SPK = '<path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor"/>';
+function muteIcon() {
+  return `<svg viewBox="0 0 24 24">${SPK}${Sfx.muted ? '<path d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'
+    : '<path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'}</svg>`;
+}
+function muteBtn() { return `<button class="st-iconbtn snd ${Sfx.muted ? 'off' : ''}" data-mute aria-label="${Sfx.muted ? t('Sound off') : t('Sound on')}">${muteIcon()}</button>`; }
+function toggleSound() {
+  Sfx.setMuted(!Sfx.muted); try { localStorage.setItem('gg_muted', Sfx.muted ? '1' : ''); } catch (e) {}
+  if (!Sfx.muted) Sfx.select();
+  $$('[data-mute]').forEach(b => { b.innerHTML = muteIcon(); b.classList.toggle('off', Sfx.muted); b.setAttribute('aria-label', Sfx.muted ? t('Sound off') : t('Sound on')); });
+  Track.ev('sound_toggle', { sound: Sfx.muted ? 'off' : 'on' });
+}
 
 // home screen categories: [tag, icon, label]; a book joins one through its "tags"
 const HOME_CATS = [['cricket', '🏏', 'Cricket'], ['romance', '💕', 'Romance'], ['revenge', '🔥', 'Revenge'], ['underdog', '⭐', 'Underdog'], ['rivalry', '⚔️', 'Rivalry'], ['family', '👪', 'Family']];
