@@ -341,6 +341,7 @@ const Story = {
     const html = `<div class="lang-list">${LANGS.map(l => `<button class="lang-opt ${l.id === I18N.lang && !first ? 'on' : ''}" data-l="${l.id}"><b>${l.native}</b><span>${l.name}</span></button>`).join('')}</div>`;
     const choose = async (l) => {
       Sfx.select(); await I18N.set(l); await Content.lang(l);
+      Track.ev('language_select', { language: l, from: first ? 'first_launch' : 'settings' });
       if (first) done(); else { closeSheet(); done(); }
     };
     if (first) {
@@ -487,6 +488,7 @@ const Story = {
       <button class="btn primary block" style="margin-top:16px" data-ad ${this.adsLeft('key') > 0 ? '' : 'disabled'}>▶ ${t('Watch an ad · +1 key')}</button>
       ${this.adsLeft('key') <= 0 ? `<div class="tiny" style="margin-top:6px">${t('Ad keys used up for today')}</div>` : capNote(this.adsLeft('key')) ? `<div class="tiny" style="margin-top:6px">${t('{n} ad keys left today', { n: this.adsLeft('key') })}</div>` : ''}
       <button class="btn ghost block" style="margin-top:8px" data-shop>${t('Open store')}</button></div>`, sh => {
+      this.armAd($('[data-ad]', sh), 900);
       $('[data-ad]', sh).onclick = async (e) => {
         const ok = await this.watchAd('key', e.currentTarget, () => { this.st.keys++; toast(`${KEY_SVG} ${t('+1 key')}`); });
         if (ok) closeSheet();
@@ -504,6 +506,7 @@ const Story = {
       <button class="btn primary block" style="margin-top:14px" data-ad="gems" ${gemsLeft ? '' : 'disabled'}>▶ ${t('+5 diamonds')} <span class="tiny" style="margin-left:6px;color:#1a0c00">${t('{n} left today', { n: gemsLeft })}</span></button>
       <button class="btn ghost block" style="margin-top:8px" data-ad="key" ${keysLeft ? '' : 'disabled'}>▶ ${t('+1 key')}${capNote(keysLeft) ? ` <span class="tiny" style="margin-left:6px">${t('{n} left today', { n: keysLeft })}</span>` : ''}</button>
       <div class="small muted" style="text-align:center;margin-top:14px">${t('Free key every {time} · +2 diamonds for every new chapter', { time: keyEvery() })}</div></div>`, sh => {
+      $$('[data-ad]', sh).forEach(btn => this.armAd(btn, 900));
       $$('[data-ad]', sh).forEach(btn => btn.onclick = async (e) => {
         const kind = btn.dataset.ad;
         const ok = await this.watchAd(kind, e.currentTarget, () => {
@@ -520,8 +523,25 @@ const Story = {
     if (s.adDay !== day) { s.adDay = day; s.adUsed = { key: 0, gems: 0 }; }
     return AD_CAP[kind] - (s.adUsed[kind] || 0);
   },
+  // Accidental-tap guard for rewarded-ad buttons. Players tap fast through story lines, and a
+  // button that appears under a moving finger (end card, or a sheet opened by the tap before) can
+  // start an ad nobody asked for; their next taps then land on the ad itself. An armed button
+  // stays dimmed and ignores taps for `ms`, and only a press that STARTS after that counts.
+  armAd(btn, ms) {
+    if (!btn) return;
+    btn._armAt = Date.now() + ms;
+    btn.classList.add('ad-arming');
+    btn.addEventListener('pointerdown', () => { btn._downAt = Date.now(); }, true);
+    setTimeout(() => btn.classList.remove('ad-arming'), ms);
+  },
+  adTapOk(btn) {
+    if (!btn || !btn._armAt) return true;
+    const down = btn._downAt || Date.now();
+    return down >= btn._armAt && Date.now() - down < 1500;   // a fresh, short tap; not a held or pre-arming press
+  },
   // play a rewarded ad; calls give() only if the player watched to the end
   async watchAd(kind, btn, give) {
+    if (btn && (btn.disabled || !this.adTapOk(btn))) return false;
     if (kind !== 'double' && this.adsLeft(kind) <= 0) { toast(t('Daily ad limit reached. Come back tomorrow.')); return false; }
     const label = btn ? btn.innerHTML : '';
     if (btn) { btn.disabled = true; btn.innerHTML = t('Loading ad…'); }
@@ -531,6 +551,7 @@ const Story = {
       give(); this.save(); this.bumpCur(); Sfx.success();
       Track.ev('ad_reward', { kind });
     };
+    await sleep(400);   // let a double-tap land on the disabled button, not on the ad as it opens
     const r = await Ads.show(kind, pay);
     if (btn) { btn.disabled = false; btn.innerHTML = label; }
     if (r === 'rewarded') { pay(); return true; }
@@ -574,7 +595,7 @@ const Story = {
     const e = this.eps()[i];
     this.ep = e; this.replay = replay; this.abort = false;
     this.labels = {}; e.nodes.forEach((n, k) => { if (n.label) this.labels[n.label] = k; });
-    if (!replay) { this.st.flagsAtStart = { ...this.st.flags }; Track.ev('chapter_start', { book: this.st.book, chapter: e.no, shelf: this.shelf().name }); }
+    if (!replay) { this.st.flagsAtStart = { ...this.st.flags }; Track.ev('chapter_start', { book: this.st.book, chapter: String(e.no), lang: I18N.lang, shelf: this.shelf().name }); }
     this.scene = { bg: null, left: null, right: null, speaking: null };
     this.st.cur = { ep: e.id, pos: 0, scene: this.scene, replay };
     this.save();
@@ -886,7 +907,7 @@ const Story = {
     s.done[e.id] = true; s.cur = null;
     if (first) {
       const read = Object.values(s.books).reduce((n, p) => n + Object.keys(p.done || {}).length, 0);
-      Track.ev('chapter_complete', { book: s.book, chapter: e.no, read, shelf: this.shelf().name });
+      Track.ev('chapter_complete', { book: s.book, chapter: String(e.no), read, lang: I18N.lang, shelf: this.shelf().name });
       if (read === 1) Track.ev('first_chapter_complete', { book: s.book });
       if (read === 3) Track.ev('third_chapter_complete', { book: s.book });
     }
@@ -910,6 +931,7 @@ const Story = {
     Sfx.stinger(); if (first) setTimeout(() => { Sfx.coin(); Burst.sparks(innerWidth / 2, innerHeight * .45, 40, '#7ef0ff'); }, 900);
     if (next) $('[data-next]', el).onclick = () => this.tryStart(nextIdx);
     const dbl = $('[data-double]', el);
+    this.armAd(dbl, 1600);   // the end card appears under a finger that was tapping through the story
     if (dbl) dbl.onclick = async () => {
       const ok = await this.watchAd('double', dbl, () => { this.st.diamonds += 2; toast(`${GEM_SVG} ${t('+2 diamonds')}`); });
       if (ok) { dbl.outerHTML = `<div class="dbl-done">✓ ${t('Doubled · {gem}+4 this chapter', { gem: GEM_SVG })}</div>`; Burst.sparks(innerWidth / 2, innerHeight * .42, 40, '#7ef0ff'); }

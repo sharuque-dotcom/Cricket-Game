@@ -20,12 +20,12 @@ const I18N = {
     let l = 'en';
     try { l = localStorage.getItem(LANG_KEY) || 'en'; } catch (e) {}
     if (!LANGS.some(x => x.id === l)) l = 'en';
-    this.lang = l; this.apply();
+    this.lang = l; this.apply(); Track.prop('app_language', l);
     return this.load(l);
   },
   set(l) {
     this.lang = l; try { localStorage.setItem(LANG_KEY, l); } catch (e) {}
-    this.apply();
+    this.apply(); Track.prop('app_language', l);
     return this.load(l);
   },
   apply() {
