@@ -34,7 +34,7 @@ const Sfx = (() => {
       const lim = ctx.createDynamicsCompressor();
       lim.threshold.value = -10; lim.knee.value = 8; lim.ratio.value = 8; lim.attack.value = .004; lim.release.value = .25;
       master.connect(air); air.connect(lim); lim.connect(ctx.destination);
-      musicGain = ctx.createGain(); musicGain.gain.value = 1.3; musicGain.connect(master);
+      musicGain = ctx.createGain(); musicGain.gain.value = 1.2; musicGain.connect(master);
       noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
       const d = noiseBuf.getChannelData(0);
       for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
@@ -67,42 +67,54 @@ const Sfx = (() => {
   }
 
   // ---------- procedural music ----------
-  // Indian-flavoured mood loops over a tanpura-style drone. Everything sits above ~200 Hz so phone
-  // speakers can play it. Moods: calm | romance | tense | festive | stadium | off.
-  // Pattern letters: lead x = note; drums k = dhol, s = slap, h = shaker, c = clap.
+  // Soft Indian-flavoured mood loops. 1.5.9 and earlier used buzzy sawtooth drones/leads and white-noise
+  // drums under a constant noise bed, which players heard as hiss ("white noise") and uninstalled over.
+  // This version is pure tones only: no noise anywhere, sine/triangle voices, a quiet sine drone, a soft
+  // echo for space and a gentle top cut. Everything sits above ~150 Hz so phone speakers can play it.
+  // Moods: calm | romance | tense | festive | stadium | off. Music is OFF until the player turns it on.
+  // Pattern letters: lead x = note; drums k = dhol (low), t = tabla tak (high), d = soft double.
   const MOODS = {
-    calm:    { bpm: 70,  root: 220.0, scale: [0, 2, 4, 6, 7, 9, 11], prog: [0, 4, 5, 3], lead: 'pluck', rhythm: 'x...x...x.x.x...', alt: 'x...x.x.x...x...', drums: '................', shake: 'h.......h.......' },
-    romance: { bpm: 76,  root: 196.0, scale: [0, 2, 4, 5, 7, 9, 11], prog: [0, 5, 3, 4], lead: 'flute', rhythm: 'x.....x.x.....x.', alt: 'x...x.....x.x...', drums: 'k.......k...s...', shake: '....h.......h...' },
-    tense:   { bpm: 92,  root: 164.8, scale: [0, 1, 3, 5, 7, 8, 10], prog: [0, 0, 5, 6], lead: 'pluck', rhythm: 'x.x.x.x.x.x.x.x.', alt: 'x.x.x.x.xx.x.x..', drums: 'k...k.....k.k...', shake: '................', low: true },
-    festive: { bpm: 112, root: 196.0, scale: [0, 2, 4, 5, 7, 9, 11], prog: [0, 3, 4, 0], lead: 'pluck', rhythm: 'x.xxx.x.x.xxx.x.', alt: 'xx.x.xx.x.x.xx..', drums: 'k..sk.s.k..sk.ss', shake: 'h.h.h.h.h.h.h.h.' },
-    stadium: { bpm: 104, root: 164.8, scale: [0, 2, 3, 5, 7, 8, 10], prog: [0, 5, 6, 4], lead: 'pluck', rhythm: 'x.x.x...x.x.x...', alt: 'x.x.x.x.x...x.x.', drums: 'k...c...k.k.c...', shake: 'h.h.h.h.h.h.h.h.' },
+    calm:    { bpm: 68,  root: 220.0, scale: [0, 2, 4, 7, 9],          prog: [0, 3, 4, 2], lead: 'bell',  rhythm: 'x.....x...x.....', alt: 'x...x.....x.....', drums: '................' },
+    romance: { bpm: 72,  root: 196.0, scale: [0, 2, 4, 5, 7, 9, 11], prog: [0, 5, 3, 4], lead: 'flute', rhythm: 'x.......x...x...', alt: 'x...x.......x...', drums: 'k.......k.......' },
+    tense:   { bpm: 84,  root: 164.8, scale: [0, 1, 3, 5, 7, 8, 10], prog: [0, 0, 5, 6], lead: 'bell',  rhythm: 'x...x...x...x...', alt: 'x...x...x.x.....', drums: 'k.......k...k...' },
+    festive: { bpm: 104, root: 196.0, scale: [0, 2, 4, 7, 9],          prog: [0, 3, 4, 0], lead: 'bell',  rhythm: 'x.x...x.x.x...x.', alt: 'x...x.x.x.x.x...', drums: 'k...t.t.k.k.t...' },
+    stadium: { bpm: 98,  root: 164.8, scale: [0, 2, 3, 5, 7, 8, 10], prog: [0, 5, 6, 4], lead: 'bell',  rhythm: 'x...x...x.x.....', alt: 'x.x.x.......x...', drums: 'k...t...k.k.t...' },
   };
-  let musicGain = null, musicOn = true, mus = { mood: null, timer: null, next: 0, step: 0, drone: [] }, musicWant = null;
+  let musicGain = null, musicOn = false, mus = { mood: null, timer: null, next: 0, step: 0, drone: [] }, musicWant = null;
   const semi = (f, n) => f * Math.pow(2, n / 12);
   const degree = (m, d) => { const n = m.scale.length, o = Math.floor(d / n); return m.scale[((d % n) + n) % n] + 12 * o; };
   const rnd = (seed) => { let x = Math.sin(seed * 9301 + 49297) * 233280; return x - Math.floor(x); };
-  function mvoice(type, freq, t, dur, gain, { attack = .01, filter = 0, q = .8, vib = 0 } = {}) {
+  // music bus: voices -> soft lowpass -> out, plus a quiet echo send for a sense of room
+  let musBus = null;
+  function musicBus() {
+    if (musBus) return musBus;
+    const tone = ctx.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = 3800; tone.Q.value = .4;
+    const dl = ctx.createDelay(1), fb = ctx.createGain(), wet = ctx.createGain(), dlf = ctx.createBiquadFilter();
+    dl.delayTime.value = .36; fb.gain.value = .32; wet.gain.value = .28; dlf.type = 'lowpass'; dlf.frequency.value = 2200;
+    tone.connect(musicGain); tone.connect(dl); dl.connect(dlf); dlf.connect(fb); fb.connect(dl); dlf.connect(wet); wet.connect(musicGain);
+    return (musBus = tone);
+  }
+  function mvoice(type, freq, t, dur, gain, { attack = .01, vib = 0 } = {}) {
     const o = ctx.createOscillator(); o.type = type; o.frequency.setValueAtTime(freq, t);
     const g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gain, t + attack);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    let last = o;
-    if (filter) { const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.setValueAtTime(filter * 3, t); f.frequency.exponentialRampToValueAtTime(filter, t + Math.min(dur, .25)); f.Q.value = q; o.connect(f); last = f; }
-    if (vib) { const l = ctx.createOscillator(), lg = ctx.createGain(); l.frequency.value = 5.2; lg.gain.value = freq * vib; l.connect(lg); lg.connect(o.frequency); l.start(t); l.stop(t + dur + .05); }
-    last.connect(g); g.connect(musicGain); o.start(t); o.stop(t + dur + .05);
+    if (vib) { const l = ctx.createOscillator(), lg = ctx.createGain(); l.frequency.value = 5; lg.gain.value = freq * vib; l.connect(lg); lg.connect(o.frequency); l.start(t); l.stop(t + dur + .05); }
+    o.connect(g); g.connect(musicBus()); o.start(t); o.stop(t + dur + .05);
   }
-  function mnoise(t, dur, type, freq, gain, q = 1) {
-    const s = ctx.createBufferSource(); s.buffer = noiseBuf;
-    const f = ctx.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q;
-    const g = ctx.createGain(); g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    s.connect(f); f.connect(g); g.connect(musicGain); s.start(t, Math.random()); s.stop(t + dur + .05);
+  // a soft mallet/kalimba note: sine body plus a faint octave that fades faster
+  function bell(freq, t, dur, gain) { mvoice('sine', freq, t, dur, gain, { attack: .006 }); mvoice('sine', freq * 2, t, dur * .35, gain * .22, { attack: .004 }); }
+  // dhol/tabla made from pitched sine drops (no noise)
+  function drum(t, from, to, dur, gain) {
+    const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(from, t); o.frequency.exponentialRampToValueAtTime(to, t + dur * .7);
+    const g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gain, t + .004); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(musicBus()); o.start(t); o.stop(t + dur + .05);
   }
   function droneStart(m) {
     const t = ctx.currentTime;
-    for (const [n, lvl] of [[0, .022], [7, .016], [12, .012]]) {
-      const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = semi(m.root, n); o.detune.value = (Math.random() - .5) * 8;
-      const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = m.low ? 700 : 1100;
-      const g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(lvl, t + 2);
-      o.connect(f); f.connect(g); g.connect(musicGain); o.start(t); mus.drone.push({ o, g });
+    for (const [n, lvl] of [[0, .018], [7, .011]]) {
+      const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = semi(m.root, n);
+      const g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(lvl, t + 3);
+      o.connect(g); g.connect(musicBus()); o.start(t); mus.drone.push({ o, g });
     }
   }
   function droneStop() {
@@ -113,22 +125,20 @@ const Sfx = (() => {
   function mstep(m, i, t) {
     const s16 = i % 16, bar = Math.floor(i / 16) % 4, phrase = Math.floor(i / 64) % 2, sp = 60 / m.bpm / 4;
     const root = m.prog[bar];
-    if (s16 === 0) { // pad: the bar's chord, soft and wide
-      [0, 2, 4].forEach((k, j) => mvoice('triangle', semi(m.root, degree(m, root + k) + 12), t, sp * 16, .026 - j * .004, { attack: .5 }));
+    if (s16 === 0) { // pad: the bar's chord, slow swell, sine only
+      [0, 2, 4].forEach((k, j) => mvoice('sine', semi(m.root, degree(m, root + k)), t, sp * 18, .022 - j * .004, { attack: .8 }));
     }
     const pat = phrase ? m.alt : m.rhythm;
     if (pat[s16] === 'x') { // lead: a note from the chord or scale, the same every 4 bars, varied every 8
       const r = rnd(bar * 31 + s16 * 7 + phrase * 101 + m.bpm);
-      const d = root + [0, 2, 4, 1, 4, 2, 7, 5][Math.floor(r * 8)];
-      const f = semi(m.root, degree(m, d) + (m.low ? 12 : 24));
-      if (m.lead === 'flute') mvoice('sine', f, t, sp * 5, .06, { attack: .06, vib: .006 });
-      else mvoice('sawtooth', f, t, sp * 3, .045, { filter: 1400, q: 2 });
+      const d = root + [0, 2, 4, 1, 4, 2, 5, 3][Math.floor(r * 8)];
+      const f = semi(m.root, degree(m, d) + 12);
+      if (m.lead === 'flute') mvoice('sine', f, t, sp * 6, .05, { attack: .08, vib: .005 });
+      else bell(f, t, sp * 7, .05);
     }
     const dr = m.drums[s16];
-    if (dr === 'k') { mvoice('sine', 220, t, .22, .16); mnoise(t, .09, 'bandpass', 400, .06, 1.2); } // dhol bass, pitched for phone speakers
-    else if (dr === 's') mnoise(t, .08, 'bandpass', 1900, .07, 1.5);
-    else if (dr === 'c') { mnoise(t, .1, 'bandpass', 1500, .09, .8); mnoise(t + .012, .08, 'bandpass', 2200, .05, .8); }
-    if (m.shake[s16] === 'h') mnoise(t, .04, 'bandpass', 5200, .012, .9);
+    if (dr === 'k') drum(t, 220, 150, .3, .12);       // dhol: warm, pitched for phone speakers
+    else if (dr === 't') drum(t, 620, 480, .09, .045); // tabla tak
   }
   function mtick() {
     const m = MOODS[mus.mood]; if (!m || !ctx) return;
@@ -209,7 +219,8 @@ const Sfx = (() => {
     tick() { tone(1800 + Math.random() * 300, .025, { type: 'sine', gain: .014 }); },
     // deep cinematic hit for reveals
     boom() { tone(48, 2.2, { type: 'sine', gain: .7, attack: .005, slide: -18 }); noise(1.6, { type: 'lowpass', freq: 220, gain: .55, decay: 1.6, soft: true }); tone(96, 1.2, { type: 'triangle', gain: .12, slide: -40 }); },
-    // looping scene ambience: stall | maidan | room | rain | night | off
+    // scene ambience: stall | maidan | room | rain | night | off. Only sparse, quiet spot sounds (birds,
+    // crickets, drips): the constant noise beds that used to loop under every scene read as hiss on phones.
     ambience(kind) {
       if (!ctx) return;
       if (amb.kind === kind) return;
@@ -218,30 +229,17 @@ const Sfx = (() => {
       old.forEach(n => { try { n.g.gain.linearRampToValueAtTime(0, ctx.currentTime + 1.2); setTimeout(() => { try { n.s.stop(); } catch (e) {} }, 1400); } catch (e) {} });
       amb = { kind, nodes: [], timers: [] };
       if (!kind || kind === 'off') return;
-      const bed = (type, freq, q, level) => {
-        const s = ctx.createBufferSource(); s.buffer = softBuf; s.loop = true;
-        const f = ctx.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q;
-        const g = ctx.createGain(); g.gain.value = 0; g.gain.linearRampToValueAtTime(level, ctx.currentTime + 1.5);
-        s.connect(f); f.connect(g); g.connect(master); s.start(0, Math.random() * 3); amb.nodes.push({ s, g });
-      };
       const every = (ms, fn, chance = 1) => amb.timers.push(setInterval(() => { if (Math.random() < chance && !muted) fn(); }, ms));
       if (kind === 'stall') {
-        bed('bandpass', 750, .7, .1); bed('bandpass', 2400, 2, .02);
-        every(5200, () => noise(1.8, { type: 'bandpass', freq: 3000, q: 2, gain: .04, attack: .4, decay: 1.8, soft: true }), .5); // kettle hiss
-        every(9000, () => { tone(392, .5, { type: 'sawtooth', gain: .035 }); tone(494, .5, { type: 'sawtooth', gain: .03 }); tone(392, .35, { type: 'sawtooth', gain: .03, delay: .6 }); }, .45); // bus horn
+        every(9000, () => { tone(392, .5, { type: 'triangle', gain: .035 }); tone(494, .5, { type: 'triangle', gain: .03 }); tone(392, .35, { type: 'triangle', gain: .03, delay: .6 }); }, .45); // bus horn
         every(3700, () => tone(1300 + Math.random() * 500, .06, { type: 'triangle', gain: .02 }), .4); // glasses clink
       } else if (kind === 'maidan') {
-        bed('bandpass', 900, .6, .09);
         every(2300, () => { const f = 2600 + Math.random() * 1600; [0, .09, .18].forEach(d => tone(f + Math.random() * 300, .07, { type: 'sine', gain: .03, delay: d, slide: 400 })); }, .55); // birds
-        every(6000, () => noise(1.2, { type: 'bandpass', freq: 1100, q: .7, gain: .06, attack: .3, decay: 1.2, soft: true }), .4); // distant kids shout
       } else if (kind === 'room') {
-        bed('bandpass', 650, .7, .06);
-        every(900, () => { tone(4400, .03, { type: 'sine', gain: .05 }); tone(4400, .03, { type: 'sine', gain: .05, delay: .06 }); }, .6); // crickets
+        every(1800, () => { tone(4400, .03, { type: 'sine', gain: .02 }); tone(4400, .03, { type: 'sine', gain: .02, delay: .06 }); }, .5); // crickets
       } else if (kind === 'night') {
-        bed('bandpass', 700, .6, .065);
-        every(1100, () => { tone(4100, .03, { type: 'sine', gain: .05 }); tone(4100, .03, { type: 'sine', gain: .05, delay: .07 }); }, .5);
+        every(2000, () => { tone(4100, .03, { type: 'sine', gain: .02 }); tone(4100, .03, { type: 'sine', gain: .02, delay: .07 }); }, .5);
       } else if (kind === 'rain') {
-        bed('bandpass', 1600, .5, .11); bed('bandpass', 600, .6, .06); // steady rain, no fizz
         every(700, () => tone(2200 + Math.random() * 900, .03, { type: 'sine', gain: .02, slide: -600 }), .7); // drips on tin
         every(11000, () => { noise(3.2, { type: 'lowpass', freq: 140, gain: .5, attack: .2, decay: 3.2, soft: true }); }, .45); // thunder
       }
