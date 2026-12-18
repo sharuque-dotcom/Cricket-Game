@@ -1,0 +1,245 @@
+{
+ "id": "bn15",
+ "no": 15,
+ "book": "banned",
+ "title": "The Final",
+ "art": "bd_stadium_night",
+ "cast": {
+  "kavya": {
+   "name": "Kavya Bhatt",
+   "col": "#c084fc"
+  },
+  "vicky": {
+   "name": "Vicky Sehgal",
+   "col": "#2dd4bf"
+  },
+  "bapu": {
+   "name": "Bapu",
+   "col": "#f59e0b"
+  },
+  "golu": {
+   "name": "Golu",
+   "col": "#facc15"
+  },
+  "simmi": {
+   "name": "Simmi",
+   "col": "#f472b6"
+  },
+  "dhanraj": {
+   "name": "Dhanraj Bansal",
+   "col": "#eab308"
+  },
+  "saxena": {
+   "name": "R.K. Saxena",
+   "col": "#94a3b8"
+  }
+ },
+ "nodes": [
+  {
+   "bg": "bg_final_dressing"
+  },
+  {
+   "n": "The final. The Sultans' dressing room, ninety minutes before the toss. Black shirts with gold trim in every locker. On the bench next to your kit, somebody has left the mask, folded neatly. You don't touch it."
+  },
+  {
+   "n": "The door opens. Dhanraj Bansal walks in without knocking, in a black bandhgala, prayer beads in his hand. He's not supposed to be in the country."
+  },
+  {
+   "enter": "dhanraj",
+   "side": "right"
+  },
+  {
+   "s": "dhanraj",
+   "t": "Don't look so surprised. It's my team. I came back to watch my investment."
+  },
+  {
+   "s": "dhanraj",
+   "t": "Lose tonight, and I go quiet. Your father keeps his fields. The tape becomes... complicated. Lawyers can make anything complicated.",
+   "ex": "angry"
+  },
+  {
+   "s": "dhanraj",
+   "t": "Win, and I will spend every rupee I have making your life a courtroom.",
+   "ex": "angry"
+  },
+  {
+   "choice": [
+    {
+     "t": "\"Get out of my dressing room.\"",
+     "d": "Not his. Yours.",
+     "set": "threwOut"
+    },
+    {
+     "t": "\"Watch the first over, Sethji. I bowl it for my father.\"",
+     "d": "Calm. Very calm.",
+     "fx": {
+      "bapu": 1
+     },
+     "set": "calmDhanraj"
+    }
+   ]
+  },
+  {
+   "n": "The Sultans' captain stands up behind you. Then the wicketkeeper. Then all fifteen players, one after the other, until the owner of the team is the only man in the room sitting down."
+  },
+  {
+   "n": "He looks around. For the first time, he doesn't smile. He leaves."
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "bg": "bd_stadium_night"
+  },
+  {
+   "n": "The toss. The Kings bat first. Seventy thousand people. Your real name on the big screen for the first time, spelled wrong. You don't mind at all."
+  },
+  {
+   "n": "Vicky Sehgal walks out to open the batting, no armband now. The crowd doesn't know whether to cheer or boo him, so it does both."
+  },
+  {
+   "n": "For nineteen overs, he bats like the boy from the Rohtak nets: eighty-one off forty-nine. The Kings are 171 for 6 going into the last over. And your captain throws you the ball."
+  },
+  {
+   "th": "Vicky on strike. Me with the ball. Ten years since the first time."
+  },
+  {
+   "choice": [
+    {
+     "t": "Yorker, first ball.",
+     "d": "The ball he never could hit.",
+     "set": "fYorker"
+    },
+    {
+     "t": "Bouncer, first ball.",
+     "d": "He always hooked too early.",
+     "set": "fBouncer"
+    }
+   ]
+  },
+  {
+   "if": "fBouncer",
+   "go": "fb"
+  },
+  {
+   "n": "He digs it out, just. One run. He looks at you down the pitch and shakes his head: still the same ball. You nod: still the same ball."
+  },
+  {
+   "go": "mid"
+  },
+  {
+   "label": "fb"
+  },
+  {
+   "n": "He hooks, too early, exactly like he did when he was fifteen. It flies off the top edge for four over the keeper's head. He grins. Old times."
+  },
+  {
+   "label": "mid"
+  },
+  {
+   "n": "The next four balls: a single, a wicket, a dot, a two. Vicky is back on strike for the last ball."
+  },
+  {
+   "choice": [
+    {
+     "t": "The yorker. At his toes. The ball you bowled at sixteen.",
+     "d": "Finish it the way it started.",
+     "set": "lastYorker"
+    },
+    {
+     "t": "The slower ball. The one he's never seen from you.",
+     "d": "Something new.",
+     "set": "lastSlow"
+    }
+   ]
+  },
+  {
+   "if": "lastSlow",
+   "go": "slow"
+  },
+  {
+   "n": "He knows it's coming. You know he knows. It doesn't matter. The ball goes under his bat like a secret, and his middle stump goes cartwheeling into the night."
+  },
+  {
+   "set": "gotVicky"
+  },
+  {
+   "go": "innings"
+  },
+  {
+   "label": "slow"
+  },
+  {
+   "n": "He's set for pace. The ball floats. He's through his shot before it arrives, and it lands softly on the stumps, and the bails fall almost politely. He laughs out loud as he walks off."
+  },
+  {
+   "set": "gotVicky"
+  },
+  {
+   "label": "innings"
+  },
+  {
+   "n": "On his way off, Vicky stops in front of you and taps his chest with his bat, twice. The old signal from the Rohtak nets. Good ball, brother."
+  },
+  {
+   "n": "The Kings finish on 178. The Sultans need 179."
+  },
+  {
+   "n": "Your team's chase goes up and down like a kite in the wind. At the start of the last over: 170 for 7. Nine needed off six. You walk out at number nine. No mask. No borrowed name."
+  },
+  {
+   "n": "IN THE STANDS, BAPU IS STANDING ON HIS SEAT.",
+   "reveal": true
+  },
+  {
+   "moment": {
+    "kind": "chase",
+    "title": "9 off 6",
+    "desc": "The final. No mask. Your real name on the screen. Nine off the last over, with Bapu standing on his seat.",
+    "bowler": "Dev Rawal",
+    "balls": 6,
+    "need": 9,
+    "winCall": "CHAMPIONS!",
+    "winSub": "Seventy thousand people. One real name.",
+    "loseCall": "SO CLOSE",
+    "loseSub": "Seventy thousand people stand anyway."
+   },
+   "win": "finalWon",
+   "lose": "finalLost"
+  },
+  {
+   "label": "finalWon"
+  },
+  {
+   "set": "finalWon"
+  },
+  {
+   "n": "The last ball flies into the stands. Seventy thousand people come apart. Your teammates bury you so deep in the grass you can't breathe, and you don't care."
+  },
+  {
+   "n": "Through the bodies you see Golu sprinting across the outfield, being chased by three security guards, holding his phone up, filming everything, screaming your name."
+  },
+  {
+   "go": "box"
+  },
+  {
+   "label": "finalLost"
+  },
+  {
+   "n": "One run short. The Kings collapse in joy. You sit down on the pitch with your bat across your knees, and for a second, it's very quiet."
+  },
+  {
+   "n": "Then Vicky, of all people, walks across, sits down next to you, and puts his arm around your shoulders, and neither of you says a word."
+  },
+  {
+   "label": "box"
+  },
+  {
+   "n": "Up in the owner's box, behind the glass, Dhanraj Bansal is standing very still. Two men in plain clothes are standing in the doorway behind him. And one woman, holding up an ID card on a dark-blue lanyard."
+  },
+  {
+   "end": true,
+   "cliff": "The final is over. And Kavya is in Dhanraj's box with a warrant."
+  }
+ ]
+}

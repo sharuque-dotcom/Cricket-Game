@@ -38,6 +38,7 @@ import com.google.android.play.core.review.ReviewManager;
 import com.google.android.play.core.review.ReviewManagerFactory;
 
 import com.google.firebase.analytics.FirebaseAnalytics;
+import com.google.firebase.crashlytics.FirebaseCrashlytics;
 
 import org.json.JSONObject;
 import java.util.Iterator;
@@ -50,6 +51,7 @@ public class MainActivity extends Activity {
     private boolean adOpen = false;
     // null when the build has no google-services.json
     private FirebaseAnalytics analytics;
+    private FirebaseCrashlytics crashlytics;
 
     @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
     @Override
@@ -312,7 +314,29 @@ public class MainActivity extends Activity {
             boolean debuggable = (getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0;
             analytics.setAnalyticsCollectionEnabled(!debuggable);
         } catch (Exception e) { analytics = null; }
+        try {
+            crashlytics = FirebaseCrashlytics.getInstance();
+            crashlytics.setCrashlyticsCollectionEnabled(!debuggable());
+        } catch (Exception e) { crashlytics = null; } // no google-services.json: no crash reports
     }
+
+    private boolean debuggable() { return (getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0; }
+
+    // user property, e.g. app_language = manglish (Firebase: name <= 24 chars, value <= 36)
+    void setUserProp(String name, String value) {
+        if (name == null || !name.matches("[a-z][a-z0-9_]{0,23}")) return;
+        String v = value == null ? null : (value.length() > 36 ? value.substring(0, 36) : value);
+        if (analytics != null) analytics.setUserProperty(name, v);
+        if (crashlytics != null) crashlytics.setCustomKey(name, v == null ? "" : v);
+    }
+
+    // a JavaScript error from the game, sent to Crashlytics as a non-fatal report
+    void logError(String msg) {
+        if (crashlytics == null || msg == null) return;
+        crashlytics.recordException(new WebViewJsError(msg.length() > 1000 ? msg.substring(0, 1000) : msg));
+    }
+
+    static class WebViewJsError extends RuntimeException { WebViewJsError(String m) { super(m); } }
 
     void logEvent(String name, String paramsJson) {
         if (analytics == null || name == null || !name.matches("[a-z][a-z0-9_]{0,39}")) return;
@@ -354,6 +378,12 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void logEvent(String name, String paramsJson) { act.logEvent(name, paramsJson); }
+
+        @JavascriptInterface
+        public void setUserProp(String name, String value) { act.setUserProp(name, value); }
+
+        @JavascriptInterface
+        public void logError(String msg) { act.logError(msg); }
 
         @JavascriptInterface
         public void requestReview() { act.runOnUiThread(act::requestReview); }

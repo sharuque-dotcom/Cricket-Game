@@ -1,0 +1,318 @@
+{
+ "id": "bn5",
+ "no": 5,
+ "book": "banned",
+ "title": "Sher Singh",
+ "art": "bg_academy_nets",
+ "cast": {
+  "kavya": {
+   "name": "Kavya Bhatt",
+   "col": "#c084fc"
+  },
+  "vicky": {
+   "name": "Vicky Sehgal",
+   "col": "#2dd4bf"
+  },
+  "bapu": {
+   "name": "Bapu",
+   "col": "#f59e0b"
+  },
+  "golu": {
+   "name": "Golu",
+   "col": "#facc15"
+  },
+  "simmi": {
+   "name": "Simmi",
+   "col": "#f472b6"
+  },
+  "dhanraj": {
+   "name": "Dhanraj Bansal",
+   "col": "#eab308"
+  },
+  "saxena": {
+   "name": "R.K. Saxena",
+   "col": "#94a3b8"
+  }
+ },
+ "nodes": [
+  {
+   "bg": "bg_academy_nets"
+  },
+  {
+   "n": "Gurugram. The Sultans' training ground. Black and gold everywhere: black nets, gold flags, a black bus with gold windows. It looks like a very expensive wasp."
+  },
+  {
+   "n": "Thirty trialists. Cameras from the league's own channel. And one man in a black cloth mask, registered as \"Sher Singh, mystery bowler, age unknown\"."
+  },
+  {
+   "enter": "golu",
+   "side": "right"
+  },
+  {
+   "s": "golu",
+   "t": "I told them I'm your manager. They gave me a lanyard! Look! It says \"STAFF\". I've never been staff."
+  },
+  {
+   "s": "golu",
+   "t": "Also, very important news. Bad news. Look who's the guest mentor."
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "enter": "vicky",
+   "side": "right"
+  },
+  {
+   "n": "Vicky Sehgal steps off a golf cart in the national team's teal and orange, sunglasses on, two cameramen walking backwards in front of him."
+  },
+  {
+   "n": "India's captain. Face of a shampoo, a phone, a car and a cement company. Bansal Cement."
+  },
+  {
+   "s": "vicky",
+   "t": "Okay, Sultans! For the cameras, I'll face your mystery bowler. Three balls. If he gets me out, I'll buy everybody lunch."
+  },
+  {
+   "th": "He doesn't know. He can't know. Not yet."
+  },
+  {
+   "choice": [
+    {
+     "t": "Bowl at seventy percent. Don't show him anything.",
+     "d": "Stay hidden.",
+     "set": "hidePace"
+    },
+    {
+     "t": "Bowl the way you bowled to him at sixteen.",
+     "d": "Let him remember.",
+     "fx": {
+      "vicky": 1
+     },
+     "set": "showPace"
+    }
+   ]
+  },
+  {
+   "if": "showPace",
+   "go": "show"
+  },
+  {
+   "n": "First ball, gentle, outside off. He leaves it, grinning for the cameras. Second ball, a little quicker. He drives it beautifully. The trialists clap."
+  },
+  {
+   "n": "Third ball. Your arm doesn't listen. It never did when Vicky was batting."
+  },
+  {
+   "go": "third"
+  },
+  {
+   "label": "show"
+  },
+  {
+   "n": "First ball. Full, fast, swinging late, the ball you bowled to him a thousand times in the nets at Rohtak. He jams his bat down just in time."
+  },
+  {
+   "n": "He stops grinning. Second ball, same again. He gets an edge. It goes for four, but his hands are stinging. He takes his sunglasses off."
+  },
+  {
+   "label": "third"
+  },
+  {
+   "choice": [
+    {
+     "t": "The bouncer. At his helmet.",
+     "d": "Five years of anger in one ball.",
+     "set": "bouncedVicky"
+    },
+    {
+     "t": "The yorker. At his toes.",
+     "d": "Take his stumps.",
+     "set": "yorkedVicky"
+    },
+    {
+     "t": "Deliberately bowl a wide.",
+     "d": "Let him wonder.",
+     "set": "wideVicky"
+    }
+   ]
+  },
+  {
+   "if": "bouncedVicky",
+   "go": "bounce"
+  },
+  {
+   "if": "wideVicky",
+   "go": "wide"
+  },
+  {
+   "n": "The ball hits the base of middle stump before his bat gets there. The nets go silent. Thirty trialists suddenly find their shoelaces very interesting."
+  },
+  {
+   "go": "afterBall"
+  },
+  {
+   "label": "bounce"
+  },
+  {
+   "n": "The ball rears off a length and cracks into the grille of his helmet. He staggers back. The cameramen gasp. He holds up a hand: I'm fine."
+  },
+  {
+   "go": "afterBall"
+  },
+  {
+   "label": "wide"
+  },
+  {
+   "n": "The ball sails a metre outside off stump. Vicky watches it go. Then he looks back down the net at you, very slowly, with his head on one side."
+  },
+  {
+   "label": "afterBall"
+  },
+  {
+   "s": "vicky",
+   "t": "Lunch is on me, boys."
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "n": "From the stands, a woman in a charcoal blazer is watching through dark glasses, writing something down."
+  },
+  {
+   "enter": "kavya",
+   "side": "right"
+  },
+  {
+   "phone": "Kavya Bhatt",
+   "msgs": [
+    {
+     "t": "I'm in Row F. Don't look."
+    },
+    {
+     "t": "I'm here officially, \"monitoring the new league\". Unofficially, I'm watching you."
+    },
+    {
+     "t": "Your front foot is landing in the same place as five years ago. Anybody with a slow-motion video can see it. Be careful."
+    }
+   ]
+  },
+  {
+   "choice": [
+    {
+     "t": "Don't look at Row F.",
+     "d": "She said don't.",
+     "fx": {
+      "kavya": 1
+     },
+     "set": "noLook"
+    },
+    {
+     "t": "Look at Row F. Just once.",
+     "d": "You can't help it.",
+     "fx": {
+      "kavya": 2
+     },
+     "set": "looked"
+    },
+    {
+     "t": "Send Golu up with a cold drink for \"the lady in Row F\".",
+     "d": "A small thank-you.",
+     "cost": 15,
+     "fx": {
+      "kavya": 3
+     },
+     "set": "sentDrink"
+    }
+   ]
+  },
+  {
+   "if": "sentDrink",
+   "go": "drink"
+  },
+  {
+   "if": "looked",
+   "go": "look"
+  },
+  {
+   "n": "You keep your eyes on the pitch. Your phone buzzes one more time."
+  },
+  {
+   "phone": "Kavya Bhatt",
+   "msgs": [
+    {
+     "t": "Good."
+    }
+   ]
+  },
+  {
+   "go": "locker"
+  },
+  {
+   "label": "look"
+  },
+  {
+   "n": "She's already looking at you. She shakes her head, tiny. Then, even tinier, she smiles."
+  },
+  {
+   "go": "locker"
+  },
+  {
+   "label": "drink"
+  },
+  {
+   "n": "Golu climbs to Row F with a cold mango drink and a bow. Kavya accepts it with a perfectly straight face. She drinks the whole thing."
+  },
+  {
+   "phone": "Kavya Bhatt",
+   "msgs": [
+    {
+     "t": "Very unprofessional."
+    },
+    {
+     "t": "Thank you."
+    }
+   ]
+  },
+  {
+   "label": "locker"
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "bg": "bg_intl_dressing"
+  },
+  {
+   "n": "The changing room. You're alone, untying your spikes, the mask still on. The door opens and closes."
+  },
+  {
+   "enter": "vicky",
+   "side": "right"
+  },
+  {
+   "n": "Vicky. No cameras. No sunglasses. He leans on the lockers and looks at your feet. Not your face. Your feet."
+  },
+  {
+   "s": "vicky",
+   "t": "My mother still asks about you. Every Diwali.",
+   "mood": "soft"
+  },
+  {
+   "s": "vicky",
+   "t": "You always tie your left shoe twice. Since the under-16s. You think nobody noticed.",
+   "mood": "soft"
+  },
+  {
+   "n": "\"I KNOW IT'S YOU.\"",
+   "reveal": true
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "end": true,
+   "cliff": "India's captain knows who is behind the mask. And he's smiling."
+  }
+ ]
+}

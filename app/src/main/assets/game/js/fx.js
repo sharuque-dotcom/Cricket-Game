@@ -277,9 +277,20 @@ const Parallax = (() => {
 
 // ---------- Analytics (Firebase, via the Android bridge; does nothing in a browser) ----------
 // Event names: lower_snake_case, max 40 chars. Google Ads optimises for first_chapter_complete.
+// Firebase custom dimensions only take text, so ids such as `chapter` are sent as strings ("3"), never numbers.
 const Track = {
   ev(name, params) { try { if (window.AndroidBridge && AndroidBridge.logEvent) AndroidBridge.logEvent(name, JSON.stringify(params || {})); } catch (e) {} },
+  // user property (name max 24 chars, value max 36): sticks to the player and splits every report
+  prop(name, value) { try { if (window.AndroidBridge && AndroidBridge.setUserProp) AndroidBridge.setUserProp(name, String(value)); } catch (e) {} },
+  // JS errors go to Crashlytics as non-fatal reports (a WebView game rarely crashes the app itself)
+  err(msg) { try { if (window.AndroidBridge && AndroidBridge.logError) AndroidBridge.logError(String(msg).slice(0, 900)); } catch (e) {} },
 };
+(function () {
+  let sent = 0; // a broken loop could fire thousands of these: report the first few per session
+  const report = (m) => { if (sent++ < 5) Track.err(m); };
+  window.addEventListener('error', e => report(`${e.message || 'error'} @ ${(e.filename || '').split('/').pop()}:${e.lineno || 0}:${e.colno || 0}${e.error && e.error.stack ? '\n' + e.error.stack : ''}`));
+  window.addEventListener('unhandledrejection', e => { const r = e.reason; report('unhandled promise: ' + (r && (r.stack || r.message) || r)); });
+})();
 
 // ---------- Rewarded ads ----------
 // On the phone: real AdMob rewarded video via AndroidBridge. In a desktop browser: a labelled test stand-in.
