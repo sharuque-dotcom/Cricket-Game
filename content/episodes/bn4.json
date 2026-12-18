@@ -1,0 +1,358 @@
+{
+ "id": "bn4",
+ "no": 4,
+ "book": "banned",
+ "title": "Bapu",
+ "art": "bg_farmhouse",
+ "cast": {
+  "kavya": {
+   "name": "Kavya Bhatt",
+   "col": "#c084fc"
+  },
+  "vicky": {
+   "name": "Vicky Sehgal",
+   "col": "#2dd4bf"
+  },
+  "bapu": {
+   "name": "Bapu",
+   "col": "#f59e0b"
+  },
+  "golu": {
+   "name": "Golu",
+   "col": "#facc15"
+  },
+  "simmi": {
+   "name": "Simmi",
+   "col": "#f472b6"
+  },
+  "dhanraj": {
+   "name": "Dhanraj Bansal",
+   "col": "#eab308"
+  },
+  "saxena": {
+   "name": "R.K. Saxena",
+   "col": "#94a3b8"
+  }
+ },
+ "nodes": [
+  {
+   "bg": "bg_farmhouse"
+  },
+  {
+   "n": "Sunday. The farmhouse. The buffalo looks at you the way it always does, as if you owe it money."
+  },
+  {
+   "enter": "simmi",
+   "side": "right"
+  },
+  {
+   "n": "Your sister Simmi, twenty-two, final year of a teaching degree, is doing three things at once: studying, cooking and listening to the radio."
+  },
+  {
+   "s": "simmi",
+   "t": "There he is. Ranipur's most famous anonymous person. The whole college is talking about the Masked Man."
+  },
+  {
+   "s": "simmi",
+   "t": "I said, \"He's probably fifty and bald.\" They were very upset."
+  },
+  {
+   "choice": [
+    {
+     "t": "\"Fifty and bald. Thanks, Simmi.\"",
+     "d": "Laugh with her.",
+     "fx": {
+      "simmi": 2
+     },
+     "set": "laughedSimmi"
+    },
+    {
+     "t": "\"Keep your voice down. Bapu.\"",
+     "d": "He hears everything.",
+     "fx": {
+      "simmi": 1
+     },
+     "set": "hushSimmi"
+    }
+   ]
+  },
+  {
+   "n": "She stops smiling and looks at the house."
+  },
+  {
+   "s": "simmi",
+   "t": "Bapu went to the bank on Friday. He came back and sat with the buffalo for three hours. He doesn't do that.",
+   "mood": "soft"
+  },
+  {
+   "s": "simmi",
+   "t": "The loan on the land. Eight lakh. The moneylender sold it to some company in Gurugram. They want all of it in sixty days, or they take the fields.",
+   "mood": "soft"
+  },
+  {
+   "th": "A company in Gurugram. Of course it's a company in Gurugram."
+  },
+  {
+   "s": "simmi",
+   "t": "And Rohit's family called last week. The wedding is off. They said, \"a family with a banned son...\" They didn't finish the sentence. They didn't have to.",
+   "mood": "soft",
+   "ex": "tearful"
+  },
+  {
+   "choice": [
+    {
+     "t": "\"I'll talk to Rohit's family myself.\"",
+     "d": "Fight for her.",
+     "fx": {
+      "simmi": 1
+     },
+     "set": "fightRohit"
+    },
+    {
+     "t": "\"Simmi... I'm sorry. All of it is because of me.\"",
+     "d": "It's the truth.",
+     "fx": {
+      "simmi": 2
+     },
+     "set": "sorrySimmi"
+    },
+    {
+     "t": "Hug her.",
+     "d": "No words.",
+     "fx": {
+      "simmi": 2
+     },
+     "set": "huggedSimmi"
+    }
+   ]
+  },
+  {
+   "if": "fightRohit",
+   "go": "rohit"
+  },
+  {
+   "s": "simmi",
+   "t": "It's not your fault. It's the fault of whoever put that bag in your room. One day you'll find him, and I'll hold your coat.",
+   "mood": "soft"
+  },
+  {
+   "go": "bapu"
+  },
+  {
+   "label": "rohit"
+  },
+  {
+   "s": "simmi",
+   "t": "Don't you dare. If he needs his parents' permission to love me, he can marry his parents."
+  },
+  {
+   "label": "bapu"
+  },
+  {
+   "enter": "bapu",
+   "side": "left"
+  },
+  {
+   "n": "Bapu comes out of the house. He sees you. He stops. He picks up his stick and walks past you to the fields, as if you were the buffalo."
+  },
+  {
+   "choice": [
+    {
+     "t": "\"Bapu. I'll pay the loan. Give me sixty days.\"",
+     "d": "Speak to his back.",
+     "fx": {
+      "bapu": 1
+     },
+     "set": "promisedLoan"
+    },
+    {
+     "t": "Let him go.",
+     "d": "Five years of silence. One more day.",
+     "set": "letBapuGo"
+    }
+   ]
+  },
+  {
+   "if": "letBapuGo",
+   "go": "gone"
+  },
+  {
+   "n": "He doesn't turn. But he stops walking, for one second, before he carries on."
+  },
+  {
+   "label": "gone"
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "n": "Eight lakh. Sixty days. The kiln pays you nine thousand a month. You do the maths three times. It doesn't get better."
+  },
+  {
+   "phone": "Golu",
+   "msgs": [
+    {
+     "t": "Bhaiya!! Tape-ball match tonight at Sampla. Night league. Twenty thousand for the winners."
+    },
+    {
+     "t": "They need a batter. NOT a bowler. Nobody's looking for a batter."
+    },
+    {
+     "t": "I said you're my cousin from Rajasthan. You have a cousin from Rajasthan now."
+    }
+   ]
+  },
+  {
+   "th": "Five years at the kiln. Five years of village matches, batting at number three because there's nobody else. I'm not a bad batter any more."
+  },
+  {
+   "bg": "bg_tennis_night"
+  },
+  {
+   "n": "Sampla. A tape-ball ground under tube lights tied to bamboo poles. Motorbikes parked around the boundary with their headlights on. A man with a microphone who hasn't stopped talking since 1998."
+  },
+  {
+   "enter": "golu",
+   "side": "right"
+  },
+  {
+   "s": "golu",
+   "t": "Twelve off the last over. Their bowler is a truck driver. Very fast. Very angry. He thinks you looked at his sister."
+  },
+  {
+   "s": "golu",
+   "t": "Did you look at his sister?"
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "moment": {
+    "kind": "chase",
+    "title": "12 off 6",
+    "desc": "A tape-ball final in Sampla. Twenty thousand for the winners. Twelve off the last over, and the bowler is a very angry truck driver.",
+    "bowler": "Pappu Truckwala",
+    "balls": 6,
+    "need": 12,
+    "winCall": "SAMPLA WON!",
+    "winSub": "Twenty thousand rupees and a free dinner.",
+    "loseCall": "SO CLOSE",
+    "loseSub": "The truck driver hugs you anyway."
+   },
+   "win": "tapeWon",
+   "lose": "tapeLost"
+  },
+  {
+   "label": "tapeWon"
+  },
+  {
+   "set": "tapeWon"
+  },
+  {
+   "n": "The last ball goes over the motorbikes and into a sugarcane field. Eight men go in after it. Only six come out."
+  },
+  {
+   "s": "golu",
+   "t": "Twenty thousand! That's... that's two-and-a-half percent of the loan! We only need forty more finals!",
+   "mood": "shout"
+  },
+  {
+   "go": "envelope"
+  },
+  {
+   "label": "tapeLost"
+  },
+  {
+   "n": "Two short. The team splits the runners-up money: four hundred rupees each. Golu spends his on samosas for everyone."
+  },
+  {
+   "s": "golu",
+   "t": "Four hundred. So we only need... two thousand more finals. That's fine. That's only six years."
+  },
+  {
+   "label": "envelope"
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "bg": "bg_farmhouse"
+  },
+  {
+   "n": "Midnight. You open the envelope from Dhanraj's office. A contract for \"Sher Singh\". Forty lakh. And a second page."
+  },
+  {
+   "n": "It's a copy of the loan on Bapu's land, with the name of the new owner of the debt."
+  },
+  {
+   "n": "BANSAL INFRA PVT LTD.",
+   "reveal": true
+  },
+  {
+   "th": "He bought my father's loan. Then he offered me a job."
+  },
+  {
+   "choice": [
+    {
+     "t": "Sign it. You need the money, and you need to be close to him.",
+     "d": "Keep your enemy close.",
+     "set": "signedSultans"
+    },
+    {
+     "t": "Call Kavya first. Then sign.",
+     "d": "She said she couldn't protect you. Let her try.",
+     "fx": {
+      "kavya": 2
+     },
+     "set": "calledKavya"
+    }
+   ]
+  },
+  {
+   "if": "calledKavya",
+   "go": "kavya"
+  },
+  {
+   "n": "You sign \"Sher Singh\" in big, round letters. It doesn't look like your handwriting. That's the point."
+  },
+  {
+   "go": "door"
+  },
+  {
+   "label": "kavya"
+  },
+  {
+   "phone": "Kavya Bhatt",
+   "msgs": [
+    {
+     "t": "It's 12:14 AM."
+    },
+    {
+     "t": "...Bansal bought your father's loan? Send me a photo of that page."
+    },
+    {
+     "t": "Sign it. I mean it. Get inside. Find out what he wants with you. But you call me before every match."
+    },
+    {
+     "t": "And don't get caught. Please."
+    }
+   ]
+  },
+  {
+   "set": "signedSultans"
+  },
+  {
+   "n": "You sign \"Sher Singh\" in big, round letters. It doesn't look like your handwriting. That's the point."
+  },
+  {
+   "label": "door"
+  },
+  {
+   "n": "When you look up, Bapu's bedroom door is open one inch. It closes very quietly."
+  },
+  {
+   "end": true,
+   "cliff": "You signed with the man who owns your father's land. And Bapu saw."
+  }
+ ]
+}

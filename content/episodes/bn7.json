@@ -1,0 +1,271 @@
+{
+ "id": "bn7",
+ "no": 7,
+ "book": "banned",
+ "title": "The Price",
+ "art": "bd_stadium_night",
+ "cast": {
+  "kavya": {
+   "name": "Kavya Bhatt",
+   "col": "#c084fc"
+  },
+  "vicky": {
+   "name": "Vicky Sehgal",
+   "col": "#2dd4bf"
+  },
+  "bapu": {
+   "name": "Bapu",
+   "col": "#f59e0b"
+  },
+  "golu": {
+   "name": "Golu",
+   "col": "#facc15"
+  },
+  "simmi": {
+   "name": "Simmi",
+   "col": "#f472b6"
+  },
+  "dhanraj": {
+   "name": "Dhanraj Bansal",
+   "col": "#eab308"
+  },
+  "saxena": {
+   "name": "R.K. Saxena",
+   "col": "#94a3b8"
+  }
+ },
+ "nodes": [
+  {
+   "bg": "bd_stadium_night"
+  },
+  {
+   "n": "Match one of the Champions T20 League. Gurugram Sultans against the Capital Kings. Forty thousand people, and a big screen that says SHER SINGH every time you touch the ball."
+  },
+  {
+   "n": "The commentators love it. \"Who is he? A farmer? A soldier? A film star in disguise?\" One of them guesses a ghost."
+  },
+  {
+   "n": "Four overs, three wickets, eighteen runs. The fastest ball of the night is yours. The stadium starts chanting the name of a man who doesn't exist."
+  },
+  {
+   "n": "SHER! SHER! SHER!",
+   "reveal": true
+  },
+  {
+   "th": "I've dreamt this for five years. In my dream I wasn't wearing a mask."
+  },
+  {
+   "n": "Then the Sultans collapse with the bat. Seven down. Eighteen needed off the last two overs, and you walk out at number nine with a borrowed bat."
+  },
+  {
+   "n": "Ball one: the batter at the other end runs himself out. Now it's you, the number eleven, and a bowler who wants to make a ghost bleed."
+  },
+  {
+   "moment": {
+    "kind": "nets",
+    "goal": "survive",
+    "title": "Survive the Over",
+    "desc": "Match one. The number eleven at the other end can't bat. Survive four balls from their fastest bowler and the Sultans can still steal it.",
+    "bowler": "Dev Rawal",
+    "balls": 4,
+    "winCall": "STILL STANDING",
+    "winSub": "The ghost can bat too.",
+    "loseCall": "BOWLED",
+    "loseSub": "Forty thousand people groan."
+   },
+   "win": "m1Survived",
+   "lose": "m1Out"
+  },
+  {
+   "label": "m1Survived"
+  },
+  {
+   "set": "m1Survived"
+  },
+  {
+   "n": "You see him off. The next over, the number eleven closes his eyes and swings, and the ball flies over third man for four. Sultans win by one wicket."
+  },
+  {
+   "go": "box"
+  },
+  {
+   "label": "m1Out"
+  },
+  {
+   "n": "Your middle stump goes flying. The Sultans lose by nine runs. The crowd still chants your name on the way out. Not the real one."
+  },
+  {
+   "label": "box"
+  },
+  {
+   "bg": "bg_owner_box"
+  },
+  {
+   "n": "After the match. The owner's box: leather sofas, a buffet nobody touches, and a glass wall looking down at the empty, glowing ground."
+  },
+  {
+   "enter": "dhanraj",
+   "side": "right"
+  },
+  {
+   "s": "dhanraj",
+   "t": "Sher Singh! Sit, sit. You were wonderful. The league's channel had its best ratings ever. Everyone wants to know who you are."
+  },
+  {
+   "s": "dhanraj",
+   "t": "Now. A small favour."
+  },
+  {
+   "s": "dhanraj",
+   "t": "Match three. Against the Kings again. Your second over. When my coach takes off his cap and wipes his face with a towel, you bowl a no-ball. A big one. Front foot well over the line."
+  },
+  {
+   "s": "dhanraj",
+   "t": "That's all. One ball. Nobody loses the match because of one ball. Some friends of mine just like to know things before they happen."
+  },
+  {
+   "th": "One no-ball. That's how it starts. That's how it started for Vicky."
+  },
+  {
+   "choice": [
+    {
+     "t": "\"No.\"",
+     "d": "You've waited five years to say it to someone like him.",
+     "set": "refusedFix"
+    },
+    {
+     "t": "\"What if I say no?\"",
+     "d": "Make him show his hand.",
+     "set": "askedIfNo"
+    },
+    {
+     "t": "\"How much?\"",
+     "d": "Let him think you can be bought.",
+     "set": "askedHowMuch"
+    }
+   ]
+  },
+  {
+   "if": "askedHowMuch",
+   "go": "much"
+  },
+  {
+   "s": "dhanraj",
+   "t": "If you say no...",
+   "ex": "angry"
+  },
+  {
+   "s": "dhanraj",
+   "t": "Then I take the mask off you myself, live on my channel. A banned player in a recognised league. Police case. Jail. And your father's fields go to my cement plant.",
+   "ex": "angry"
+  },
+  {
+   "s": "dhanraj",
+   "t": "Your sister needs a husband, doesn't she? Who marries the sister of a man in jail?",
+   "ex": "angry"
+  },
+  {
+   "go": "out"
+  },
+  {
+   "label": "much"
+  },
+  {
+   "s": "dhanraj",
+   "t": "Ah. A businessman. Five lakh per no-ball. And your father's loan quietly goes away after the season."
+  },
+  {
+   "s": "dhanraj",
+   "t": "But don't think you can play games with me. If you change your mind, the mask comes off, live, and your father's fields become a cement plant.",
+   "ex": "angry"
+  },
+  {
+   "set": "playedAlong"
+  },
+  {
+   "label": "out"
+  },
+  {
+   "n": "He smiles again, the favourite-uncle smile, and pats your cheek through the mask."
+  },
+  {
+   "s": "dhanraj",
+   "t": "Go home. Sleep. Tell your father I said hello. We're neighbours now, after all."
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "bg": "bd_stadium_night"
+  },
+  {
+   "n": "The ground at 1 AM. The floodlights are going off one by one, clunk, clunk, clunk. You sit on the boundary rope in the dark."
+  },
+  {
+   "choice": [
+    {
+     "t": "Call Kavya.",
+     "d": "She said call before every match.",
+     "fx": {
+      "kavya": 2
+     },
+     "set": "toldKavyaFix"
+    },
+    {
+     "t": "Tell nobody. Handle this alone.",
+     "d": "Kavya works for Saxena. Saxena works for Dhanraj.",
+     "set": "aloneFix"
+    }
+   ]
+  },
+  {
+   "if": "aloneFix",
+   "go": "alone"
+  },
+  {
+   "phone": "Kavya Bhatt",
+   "msgs": [
+    {
+     "t": "Say it again. Slowly."
+    },
+    {
+     "t": "A no-ball on a signal. Match three. Coach, cap, towel."
+    },
+    {
+     "t": "Don't do anything yet. Don't refuse him to his face again. I need to think."
+    },
+    {
+     "t": "Tomorrow. Ranipur bus stand. 8 PM. I'll come in my own car."
+    }
+   ]
+  },
+  {
+   "end": true,
+   "cliff": "Dhanraj wants one no-ball. Kavya wants to meet you. Alone, at night."
+  },
+  {
+   "label": "alone"
+  },
+  {
+   "n": "You don't call anyone. You walk to the bus depot with the mask in your pocket and a feeling in your chest like a stone."
+  },
+  {
+   "phone": "Kavya Bhatt",
+   "msgs": [
+    {
+     "t": "I saw match one. Call me."
+    },
+    {
+     "t": "You're not answering. That means something happened."
+    },
+    {
+     "t": "Ranipur bus stand, tomorrow, 8 PM. I'll be there whether you come or not."
+    }
+   ]
+  },
+  {
+   "end": true,
+   "cliff": "Dhanraj wants one no-ball. Kavya will be waiting for you anyway."
+  }
+ ]
+}
