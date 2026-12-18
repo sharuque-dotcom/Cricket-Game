@@ -6,7 +6,11 @@ plugins {
 
 // Firebase Analytics: app/google-services.json is git-ignored (public repo). With it, builds send
 // analytics; without it they still build, and the app simply skips tracking.
-if (file("google-services.json").exists()) apply(plugin = "com.google.gms.google-services")
+// Crashlytics (crash reports) needs the same file, so it is applied alongside.
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
+    apply(plugin = "com.google.firebase.crashlytics")
+}
 
 // Release signing reads ../keystore.properties (git-ignored). Without it, release builds are unsigned.
 val keystoreProps = Properties().apply {
@@ -68,4 +72,6 @@ dependencies {
     // Firebase Analytics: which players finish chapters (Google Ads optimises for these, not bare installs)
     implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
     implementation("com.google.firebase:firebase-analytics")
+    // Crashlytics: app crashes plus game (JavaScript) errors, reported from release builds only
+    implementation("com.google.firebase:firebase-crashlytics")
 }
