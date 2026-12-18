@@ -1,0 +1,321 @@
+{
+ "id": "bn8",
+ "no": 8,
+ "book": "banned",
+ "title": "Rain",
+ "art": "ev_kavya_rain",
+ "cast": {
+  "kavya": {
+   "name": "Kavya Bhatt",
+   "col": "#c084fc"
+  },
+  "vicky": {
+   "name": "Vicky Sehgal",
+   "col": "#2dd4bf"
+  },
+  "bapu": {
+   "name": "Bapu",
+   "col": "#f59e0b"
+  },
+  "golu": {
+   "name": "Golu",
+   "col": "#facc15"
+  },
+  "simmi": {
+   "name": "Simmi",
+   "col": "#f472b6"
+  },
+  "dhanraj": {
+   "name": "Dhanraj Bansal",
+   "col": "#eab308"
+  },
+  "saxena": {
+   "name": "R.K. Saxena",
+   "col": "#94a3b8"
+  }
+ },
+ "nodes": [
+  {
+   "bg": "bg_farmhouse"
+  },
+  {
+   "n": "Ranipur. Evening. The sky over the wheat fields has gone the colour of a bruise. The buffalo is lying down. The buffalo knows things."
+  },
+  {
+   "enter": "simmi",
+   "side": "right"
+  },
+  {
+   "s": "simmi",
+   "t": "You're wearing your good shirt. You've ironed it. You've never ironed anything in your life."
+  },
+  {
+   "s": "simmi",
+   "t": "Who is she?"
+  },
+  {
+   "choice": [
+    {
+     "t": "\"Nobody. A work meeting.\"",
+     "d": "Simmi will never believe that.",
+     "set": "nobody"
+    },
+    {
+     "t": "\"The officer who banned me.\"",
+     "d": "The truth, which sounds like a lie.",
+     "fx": {
+      "simmi": 1
+     },
+     "set": "toldSimmi"
+    }
+   ]
+  },
+  {
+   "if": "toldSimmi",
+   "go": "told"
+  },
+  {
+   "s": "simmi",
+   "t": "A work meeting. In your good shirt. At the bus stand. At night. Okay."
+  },
+  {
+   "n": "She hands you an umbrella without a word."
+  },
+  {
+   "go": "stand"
+  },
+  {
+   "label": "told"
+  },
+  {
+   "s": "simmi",
+   "t": "The officer... the one who... and you ironed a shirt for her?",
+   "mood": "shout"
+  },
+  {
+   "n": "She stares at you. Then, slowly, she starts to laugh, and then she can't stop."
+  },
+  {
+   "s": "simmi",
+   "t": "Take the umbrella. It's going to rain. And if she hurts you again, I'll fail her children in maths."
+  },
+  {
+   "label": "stand"
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "bg": "ev_kavya_rain"
+  },
+  {
+   "n": "8 PM. Ranipur bus stand. One sodium lamp, one tin roof, one stray dog. And the rain arrives all at once, the way it does in December when it's angry."
+  },
+  {
+   "n": "Kavya runs from her car with a file held over her head. The umbrella turns inside out on the first gust. You both stand under the tin roof, soaked, laughing like idiots."
+  },
+  {
+   "s": "kavya",
+   "t": "This file has five years of my career in it, and it's now pulp."
+  },
+  {
+   "s": "kavya",
+   "t": "Okay. Listen. The letter that came to my desk. I found who sent it. Anil Pinto. He was the hotel's night security manager five years ago."
+  },
+  {
+   "s": "kavya",
+   "t": "He kept a copy of the full tape. The two minutes. He was too scared to come forward. He has a family. He'll only give it to you, in person, after the league final."
+  },
+  {
+   "s": "kavya",
+   "t": "And I've been told I'm being moved to Shillong next month. My boss signed it this morning."
+  },
+  {
+   "th": "Dhanraj knew that before she did."
+  },
+  {
+   "choice": [
+    {
+     "t": "\"Saxena. Vicky said his name.\"",
+     "d": "She has to know.",
+     "fx": {
+      "kavya": 1
+     },
+     "set": "toldSaxena"
+    },
+    {
+     "t": "\"Why are you doing this? Really?\"",
+     "d": "Ask her properly.",
+     "fx": {
+      "kavya": 1
+     },
+     "set": "askedReally"
+    }
+   ]
+  },
+  {
+   "if": "toldSaxena",
+   "go": "sax"
+  },
+  {
+   "n": "She doesn't answer for a while. The rain hammers the tin roof."
+  },
+  {
+   "s": "kavya",
+   "t": "Because every night for five years I've watched that video before I sleep. Looking for the thing I missed.",
+   "mood": "soft"
+  },
+  {
+   "s": "kavya",
+   "t": "It's not your face. I finally looked at your face. It's your hands. You open the bag like it's a stranger's. Like you're scared of it.",
+   "mood": "soft"
+  },
+  {
+   "go": "close"
+  },
+  {
+   "label": "sax"
+  },
+  {
+   "n": "She goes very still."
+  },
+  {
+   "s": "kavya",
+   "t": "Saxena sir. He hired me. He trained me. He gave me your case and said, \"It's an easy one, Kavya. Your first big win.\"",
+   "mood": "soft"
+  },
+  {
+   "s": "kavya",
+   "t": "It was easy. That's what I should have noticed.",
+   "mood": "soft"
+  },
+  {
+   "if": "tape1",
+   "go": "tapeK"
+  },
+  {
+   "go": "close"
+  },
+  {
+   "label": "tapeK"
+  },
+  {
+   "n": "You play her Golu's recording. \"Saxena-ji will take care of it.\" She listens three times with her eyes closed."
+  },
+  {
+   "s": "kavya",
+   "t": "It's not enough on its own. A voice in a dhaba. But it's not nothing. Send me a copy. Keep the phone safe."
+  },
+  {
+   "set": "kavyaHasTape"
+  },
+  {
+   "label": "close"
+  },
+  {
+   "n": "You're standing very close now, because the roof is very small. Her hair has come loose. She hasn't noticed. You have."
+  },
+  {
+   "choice": [
+    {
+     "t": "Hold your jacket over her head.",
+     "d": "The rain is coming in sideways.",
+     "fx": {
+      "kavya": 2
+     },
+     "set": "jacket"
+    },
+    {
+     "t": "\"You should go. Before someone sees us.\"",
+     "d": "A banned player and the officer who banned him.",
+     "set": "sentAway"
+    },
+    {
+     "t": "Kiss her.",
+     "d": "Five years of wanting to hate her. It didn't work.",
+     "cost": 25,
+     "fx": {
+      "kavya": 4
+     },
+     "set": "kissed"
+    }
+   ]
+  },
+  {
+   "if": "kissed",
+   "go": "kiss"
+  },
+  {
+   "if": "sentAway",
+   "go": "away"
+  },
+  {
+   "n": "She looks up at the jacket, and then at you, and laughs, a real laugh, with her eyes shut."
+  },
+  {
+   "s": "kavya",
+   "t": "This is very unprofessional.",
+   "mood": "soft",
+   "ex": "happy"
+  },
+  {
+   "s": "kavya",
+   "t": "Don't move.",
+   "mood": "soft",
+   "ex": "happy"
+  },
+  {
+   "go": "end"
+  },
+  {
+   "label": "away"
+  },
+  {
+   "s": "kavya",
+   "t": "You're right. You're always right at the worst times.",
+   "mood": "soft"
+  },
+  {
+   "n": "She runs to her car through the rain. Halfway there she stops, turns around, and runs back."
+  },
+  {
+   "s": "kavya",
+   "t": "Match three. Whatever he asks, don't do it alone. Promise me.",
+   "mood": "soft"
+  },
+  {
+   "go": "end"
+  },
+  {
+   "label": "kiss"
+  },
+  {
+   "n": "She kisses you back. The stray dog leaves in disgust. The rain doesn't stop, and neither of you notices."
+  },
+  {
+   "s": "kavya",
+   "t": "I banned you for life.",
+   "mood": "soft",
+   "ex": "happy"
+  },
+  {
+   "s": "kavya",
+   "t": "I'd like to take that back. All of it.",
+   "mood": "soft",
+   "ex": "happy"
+  },
+  {
+   "label": "end"
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "n": "Across the road, behind the closed tea stall, a car with no lights on starts its engine and pulls away."
+  },
+  {
+   "end": true,
+   "cliff": "A kiss in the rain, or nearly. And somebody was watching from the dark."
+  }
+ ]
+}

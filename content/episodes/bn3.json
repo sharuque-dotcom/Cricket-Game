@@ -1,0 +1,336 @@
+{
+ "id": "bn3",
+ "no": 3,
+ "book": "banned",
+ "title": "The Officer",
+ "art": "bg_brick_kiln",
+ "cast": {
+  "kavya": {
+   "name": "Kavya Bhatt",
+   "col": "#c084fc"
+  },
+  "vicky": {
+   "name": "Vicky Sehgal",
+   "col": "#2dd4bf"
+  },
+  "bapu": {
+   "name": "Bapu",
+   "col": "#f59e0b"
+  },
+  "golu": {
+   "name": "Golu",
+   "col": "#facc15"
+  },
+  "simmi": {
+   "name": "Simmi",
+   "col": "#f472b6"
+  },
+  "dhanraj": {
+   "name": "Dhanraj Bansal",
+   "col": "#eab308"
+  },
+  "saxena": {
+   "name": "R.K. Saxena",
+   "col": "#94a3b8"
+  }
+ },
+ "nodes": [
+  {
+   "bg": "bg_brick_kiln"
+  },
+  {
+   "enter": "kavya",
+   "side": "right"
+  },
+  {
+   "n": "She sits on a stack of bricks in her good blazer as if she sits on bricks every day. She opens the file."
+  },
+  {
+   "s": "kavya",
+   "t": "Three weeks ago, an envelope arrived at my desk. No name on it. One page inside."
+  },
+  {
+   "s": "kavya",
+   "t": "It said: \"The video was cut. There were two minutes before the part you showed. Ask the hotel for the full tape.\""
+  },
+  {
+   "s": "kavya",
+   "t": "I asked. The hotel says the full tape was deleted five years ago. By request. Of my own unit."
+  },
+  {
+   "th": "Five years. And now she gets a letter."
+  },
+  {
+   "choice": [
+    {
+     "t": "\"So you came to say sorry?\"",
+     "d": "Make her say it.",
+     "fx": {
+      "kavya": -1
+     },
+     "set": "madeSorry"
+    },
+    {
+     "t": "\"What was in the two minutes?\"",
+     "d": "Only the truth matters.",
+     "fx": {
+      "kavya": 2
+     },
+     "set": "askedTape"
+    },
+    {
+     "t": "Walk back to the kiln and start stacking bricks.",
+     "d": "You don't owe her anything.",
+     "set": "turnedAway"
+    }
+   ]
+  },
+  {
+   "if": "turnedAway",
+   "go": "away"
+  },
+  {
+   "if": "madeSorry",
+   "go": "sorry"
+  },
+  {
+   "s": "kavya",
+   "t": "I don't know. That's why I'm here. If somebody else opened that bag first, it's on those two minutes."
+  },
+  {
+   "go": "warn"
+  },
+  {
+   "label": "sorry"
+  },
+  {
+   "s": "kavya",
+   "t": "I'm not here to say sorry. Sorry is cheap. I'm here to find out if I owe you one."
+  },
+  {
+   "n": "She says it calmly, but her knuckles are white on the file."
+  },
+  {
+   "go": "warn"
+  },
+  {
+   "label": "away"
+  },
+  {
+   "n": "She follows you to the kiln. She picks up a brick, and then another. She's terrible at it. She keeps going."
+  },
+  {
+   "s": "kavya",
+   "t": "You can ignore me. Or you can help me find out who did this to you. You can't stop me looking."
+  },
+  {
+   "fx": {
+    "kavya": 1
+   }
+  },
+  {
+   "label": "warn"
+  },
+  {
+   "s": "kavya",
+   "t": "One more thing. And listen carefully, because this part is the law."
+  },
+  {
+   "s": "kavya",
+   "t": "A banned player who plays in any tournament the Board recognises can be prosecuted. Police case. Jail."
+  },
+  {
+   "s": "kavya",
+   "t": "The Ranipur Village Cup is not recognised. You're safe there. Anything bigger, and I can't protect you."
+  },
+  {
+   "choice": [
+    {
+     "t": "\"Why would you protect me?\"",
+     "d": "She's the one who banned you.",
+     "fx": {
+      "kavya": 1
+     },
+     "set": "askedWhy"
+    },
+    {
+     "t": "\"Golu, show her out.\"",
+     "d": "End this.",
+     "set": "showedOut"
+    }
+   ]
+  },
+  {
+   "if": "showedOut",
+   "go": "leave"
+  },
+  {
+   "n": "She looks at you for a long time, the way she didn't look at you in the hearing room."
+  },
+  {
+   "s": "kavya",
+   "t": "Because I never looked at your face. Not once. I read the file. I looked at the video. I was twenty-four and I wanted to be right.",
+   "mood": "soft"
+  },
+  {
+   "s": "kavya",
+   "t": "I've watched that last over of yours forty times since last night. Nobody who bowls like that sells a match.",
+   "mood": "soft"
+  },
+  {
+   "fx": {
+    "kavya": 1
+   }
+  },
+  {
+   "label": "leave"
+  },
+  {
+   "n": "She leaves a card on the brick stack. A mobile number, written by hand."
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "n": "The SUV bumps away. Golu climbs out from behind a brick stack where he's been hiding the whole time, filming."
+  },
+  {
+   "enter": "golu",
+   "side": "left"
+  },
+  {
+   "s": "golu",
+   "t": "Bhaiya. That was the officer? THE officer? She's... not what I expected. I expected horns."
+  },
+  {
+   "s": "golu",
+   "t": "Also, someone else wants you. A man has messaged me forty times. He says he's from a T20 team."
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "phone": "Unknown",
+   "msgs": [
+    {
+     "t": "Namaste. I represent Shri Dhanraj Bansal, owner of the Gurugram Sultans."
+    },
+    {
+     "t": "Sethji saw the Village Cup video. Sethji knows who you are."
+    },
+    {
+     "t": "Sethji would like to meet. Tonight. Gurugram. A car will come for you at 7."
+    }
+   ]
+  },
+  {
+   "th": "Sethji knows who I am. That sentence should scare me more than it does."
+  },
+  {
+   "bg": "bg_owner_office"
+  },
+  {
+   "n": "7 PM. Gurugram. A glass tower, the 31st floor. An office with gold taps in the bathroom and a painting of a horse that cost more than your village."
+  },
+  {
+   "enter": "dhanraj",
+   "side": "right"
+  },
+  {
+   "n": "Dhanraj Bansal. Real estate, cement, two hotels, and since last year, a team in the new Champions T20 League. He is counting prayer beads and smiling like your favourite uncle."
+  },
+  {
+   "s": "dhanraj",
+   "t": "Sit, sit. Tea? Coconut water? You've lost weight, son. Brick kilns are hard work."
+  },
+  {
+   "s": "dhanraj",
+   "t": "Let me be simple. My team needs a fast bowler. The league allows one \"mystery player\" per team, registered under a stage name. A gimmick. Fans love it."
+  },
+  {
+   "s": "dhanraj",
+   "t": "You bowl in your mask. You're registered as \"Sher Singh\". Nobody asks. Forty lakh for the season."
+  },
+  {
+   "th": "Forty lakh. Almost exactly what was in the bag."
+  },
+  {
+   "s": "dhanraj",
+   "t": "And if you win us the title, I'll get your ban reviewed. I know people. I know everybody."
+  },
+  {
+   "choice": [
+    {
+     "t": "\"The Champions League is recognised by the Board. If I'm caught, I go to jail.\"",
+     "d": "Kavya told you.",
+     "set": "knewLaw"
+    },
+    {
+     "t": "\"Why me?\"",
+     "d": "There are a hundred fast bowlers.",
+     "set": "askedDhanraj"
+    },
+    {
+     "t": "Pay the driver to take you home. Now.",
+     "d": "Something smells wrong.",
+     "cost": 15,
+     "fx": {
+      "kavya": 1
+     },
+     "set": "leftEarly"
+    }
+   ]
+  },
+  {
+   "if": "leftEarly",
+   "go": "early"
+  },
+  {
+   "if": "askedDhanraj",
+   "go": "why"
+  },
+  {
+   "s": "dhanraj",
+   "t": "Only if you're caught. And who would catch a man in a mask? Kavya Bhatt? She's being transferred to Shillong next month. I hear."
+  },
+  {
+   "n": "He knows her name. He knows where she's going. You never said either."
+  },
+  {
+   "go": "photo"
+  },
+  {
+   "label": "why"
+  },
+  {
+   "s": "dhanraj",
+   "t": "Because a hundred fast bowlers can't bowl at a hundred and forty-five with a story behind them. You're a story, son. Stories sell tickets."
+  },
+  {
+   "go": "photo"
+  },
+  {
+   "label": "early"
+  },
+  {
+   "n": "You tell the driver you feel sick. You give him a thousand rupees to take you home the long way. On the way out, Dhanraj's assistant hands you an envelope anyway."
+  },
+  {
+   "label": "photo"
+  },
+  {
+   "n": "On his desk, half under a file, is a photo in a silver frame. Dhanraj, laughing, his arm around a younger man in the national team's teal and orange. India's captain."
+  },
+  {
+   "n": "VICKY SEHGAL. DATED YESTERDAY.",
+   "reveal": true
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "end": true,
+   "cliff": "The man who wants you masked is friends with the man who let you fall."
+  }
+ ]
+}

@@ -58,14 +58,22 @@
     {
       "id": "banned",
       "title": "Banned",
-      "genre": "Revenge",
-      "blurb": "Banned for a fix he never did. Five years later, a masked bowler is coming for them.",
+      "genre": "Revenge · Romance",
+      "blurb": "Banned for life for a fix he never did. Five years later, a masked bowler is coming for them.",
       "tags": [
         "cricket",
-        "revenge"
+        "revenge",
+        "romance"
       ],
       "art": "cover_banned",
-      "live": false
+      "live": true,
+      "rel": {
+        "kavya": "Kavya",
+        "bapu": "Bapu",
+        "simmi": "Simmi",
+        "golu": "Golu",
+        "vicky": "Vicky"
+      }
     },
     {
       "id": "groundsman",
@@ -518,6 +526,102 @@
       "no": 16,
       "file": "episodes/dr16.json",
       "rev": 2
+    },
+    {
+      "id": "bn1",
+      "no": 1,
+      "file": "episodes/bn1.json",
+      "rev": 1
+    },
+    {
+      "id": "bn2",
+      "no": 2,
+      "file": "episodes/bn2.json",
+      "rev": 1
+    },
+    {
+      "id": "bn3",
+      "no": 3,
+      "file": "episodes/bn3.json",
+      "rev": 1
+    },
+    {
+      "id": "bn4",
+      "no": 4,
+      "file": "episodes/bn4.json",
+      "rev": 1
+    },
+    {
+      "id": "bn5",
+      "no": 5,
+      "file": "episodes/bn5.json",
+      "rev": 1
+    },
+    {
+      "id": "bn6",
+      "no": 6,
+      "file": "episodes/bn6.json",
+      "rev": 1
+    },
+    {
+      "id": "bn7",
+      "no": 7,
+      "file": "episodes/bn7.json",
+      "rev": 1
+    },
+    {
+      "id": "bn8",
+      "no": 8,
+      "file": "episodes/bn8.json",
+      "rev": 1
+    },
+    {
+      "id": "bn9",
+      "no": 9,
+      "file": "episodes/bn9.json",
+      "rev": 1
+    },
+    {
+      "id": "bn10",
+      "no": 10,
+      "file": "episodes/bn10.json",
+      "rev": 1
+    },
+    {
+      "id": "bn11",
+      "no": 11,
+      "file": "episodes/bn11.json",
+      "rev": 1
+    },
+    {
+      "id": "bn12",
+      "no": 12,
+      "file": "episodes/bn12.json",
+      "rev": 1
+    },
+    {
+      "id": "bn13",
+      "no": 13,
+      "file": "episodes/bn13.json",
+      "rev": 1
+    },
+    {
+      "id": "bn14",
+      "no": 14,
+      "file": "episodes/bn14.json",
+      "rev": 1
+    },
+    {
+      "id": "bn15",
+      "no": 15,
+      "file": "episodes/bn15.json",
+      "rev": 1
+    },
+    {
+      "id": "bn16",
+      "no": 16,
+      "file": "episodes/bn16.json",
+      "rev": 1
     }
   ],
   "fallback": {
@@ -573,7 +677,17 @@
     "ev_collar_six": "bd_stadium_night",
     "bg_kuttanad_storm": "bg_street_dusk",
     "ev_snake_boat_race": "bd_maidan",
-    "bg_lakshmi_new": "bg_home"
+    "bg_lakshmi_new": "bg_home",
+    "bg_village_ground": "bd_maidan",
+    "bg_brick_kiln": "bg_street_dusk",
+    "bg_farmhouse": "bg_home",
+    "bg_highway_dhaba": "bg_mandi_night",
+    "bg_lockup": "bg_hostel",
+    "bg_final_dressing": "bg_dressing_room",
+    "ev_sting": "bg_hotel_lobby",
+    "ev_kavya_rain": "bg_street_dusk",
+    "ev_haystack_fire": "bg_burnt_stall",
+    "ev_unmask": "bd_stadium_night"
   },
   "fx": {
     "ev_the_call": "dust",
@@ -625,7 +739,17 @@
     "ev_collar_six": "bokeh",
     "bg_kuttanad_storm": "rain",
     "ev_snake_boat_race": "dust",
-    "bg_lakshmi_new": "bokeh"
+    "bg_lakshmi_new": "bokeh",
+    "bg_village_ground": "embers+bokeh",
+    "bg_brick_kiln": "dust",
+    "bg_farmhouse": "dust",
+    "bg_highway_dhaba": "bokeh",
+    "bg_lockup": "dust",
+    "bg_final_dressing": "dust",
+    "ev_sting": "dust",
+    "ev_kavya_rain": "rain",
+    "ev_haystack_fire": "embers",
+    "ev_unmask": "bokeh"
   },
   "day": [
     "bg_academy_nets",
@@ -638,7 +762,9 @@
     "bg_girls_ground",
     "bg_marine_drive",
     "ev_snake_boat_race",
-    "bg_lakshmi_new"
+    "bg_lakshmi_new",
+    "bg_brick_kiln",
+    "bg_farmhouse"
   ],
   "amb": {
     "ev_the_call": "stall",
@@ -690,7 +816,17 @@
     "ev_collar_six": "night",
     "bg_kuttanad_storm": "rain",
     "ev_snake_boat_race": "maidan",
-    "bg_lakshmi_new": "maidan"
+    "bg_lakshmi_new": "maidan",
+    "bg_village_ground": "maidan",
+    "bg_brick_kiln": "maidan",
+    "bg_farmhouse": "maidan",
+    "bg_highway_dhaba": "night",
+    "bg_lockup": "room",
+    "bg_final_dressing": "room",
+    "ev_sting": "room",
+    "ev_kavya_rain": "rain",
+    "ev_haystack_fire": "night",
+    "ev_unmask": "night"
   },
   "art": {
     "bg_academy_nets": "img/bg_academy_nets.webp",
@@ -748,7 +884,17 @@
     "ev_runaway_bride": "img/ev_runaway_bride.webp",
     "ev_snake_boat_race": "img/ev_snake_boat_race.webp",
     "ev_the_call": "img/ev_the_call.webp",
-    "ev_viral": "img/ev_viral.webp"
+    "ev_viral": "img/ev_viral.webp",
+    "bg_village_ground": "img/bg_village_ground.webp",
+    "bg_brick_kiln": "img/bg_brick_kiln.webp",
+    "bg_farmhouse": "img/bg_farmhouse.webp",
+    "bg_highway_dhaba": "img/bg_highway_dhaba.webp",
+    "bg_lockup": "img/bg_lockup.webp",
+    "bg_final_dressing": "img/bg_final_dressing.webp",
+    "ev_sting": "img/ev_sting.webp",
+    "ev_kavya_rain": "img/ev_kavya_rain.webp",
+    "ev_haystack_fire": "img/ev_haystack_fire.webp",
+    "ev_unmask": "img/ev_unmask.webp"
   },
   "chars": {
     "imran": "img/char_imran.webp",
@@ -814,7 +960,22 @@
     "aryan_sad": "img/char_aryan_sad.webp",
     "aryan_hood": "img/char_aryan_sad.webp",
     "shibu_sad": "img/char_shibu_sad.webp",
-    "faisal_angry": "img/char_faisal_angry.webp"
+    "faisal_angry": "img/char_faisal_angry.webp",
+    "kavya": "img/char_kavya.webp",
+    "kavya_happy": "img/char_kavya_happy.webp",
+    "kavya_angry": "img/char_kavya_angry.webp",
+    "vicky": "img/char_vicky.webp",
+    "vicky_cold": "img/char_vicky_cold.webp",
+    "vicky_broken": "img/char_vicky_broken.webp",
+    "bapu": "img/char_bapu.webp",
+    "bapu_angry": "img/char_bapu_angry.webp",
+    "bapu_tearful": "img/char_bapu_tearful.webp",
+    "golu": "img/char_golu.webp",
+    "simmi": "img/char_simmi.webp",
+    "simmi_tearful": "img/char_simmi_tearful.webp",
+    "dhanraj": "img/char_dhanraj.webp",
+    "dhanraj_angry": "img/char_dhanraj_angry.webp",
+    "saxena": "img/char_saxena.webp"
   },
   "i18n": {
     "hinglish": [
@@ -1217,6 +1378,86 @@
         "ep": "dr16",
         "file": "i18n/hinglish/dr16.json",
         "rev": 2
+      },
+      {
+        "ep": "bn1",
+        "file": "i18n/hinglish/bn1.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn2",
+        "file": "i18n/hinglish/bn2.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn3",
+        "file": "i18n/hinglish/bn3.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn4",
+        "file": "i18n/hinglish/bn4.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn5",
+        "file": "i18n/hinglish/bn5.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn6",
+        "file": "i18n/hinglish/bn6.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn7",
+        "file": "i18n/hinglish/bn7.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn8",
+        "file": "i18n/hinglish/bn8.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn9",
+        "file": "i18n/hinglish/bn9.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn10",
+        "file": "i18n/hinglish/bn10.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn11",
+        "file": "i18n/hinglish/bn11.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn12",
+        "file": "i18n/hinglish/bn12.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn13",
+        "file": "i18n/hinglish/bn13.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn14",
+        "file": "i18n/hinglish/bn14.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn15",
+        "file": "i18n/hinglish/bn15.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn16",
+        "file": "i18n/hinglish/bn16.json",
+        "rev": 1
       }
     ],
     "manglish": [
@@ -1619,6 +1860,86 @@
         "ep": "dr16",
         "file": "i18n/manglish/dr16.json",
         "rev": 2
+      },
+      {
+        "ep": "bn1",
+        "file": "i18n/manglish/bn1.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn2",
+        "file": "i18n/manglish/bn2.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn3",
+        "file": "i18n/manglish/bn3.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn4",
+        "file": "i18n/manglish/bn4.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn5",
+        "file": "i18n/manglish/bn5.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn6",
+        "file": "i18n/manglish/bn6.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn7",
+        "file": "i18n/manglish/bn7.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn8",
+        "file": "i18n/manglish/bn8.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn9",
+        "file": "i18n/manglish/bn9.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn10",
+        "file": "i18n/manglish/bn10.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn11",
+        "file": "i18n/manglish/bn11.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn12",
+        "file": "i18n/manglish/bn12.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn13",
+        "file": "i18n/manglish/bn13.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn14",
+        "file": "i18n/manglish/bn14.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn15",
+        "file": "i18n/manglish/bn15.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn16",
+        "file": "i18n/manglish/bn16.json",
+        "rev": 1
       }
     ],
     "banglish": [
@@ -2021,6 +2342,86 @@
         "ep": "dr16",
         "file": "i18n/banglish/dr16.json",
         "rev": 2
+      },
+      {
+        "ep": "bn1",
+        "file": "i18n/banglish/bn1.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn2",
+        "file": "i18n/banglish/bn2.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn3",
+        "file": "i18n/banglish/bn3.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn4",
+        "file": "i18n/banglish/bn4.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn5",
+        "file": "i18n/banglish/bn5.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn6",
+        "file": "i18n/banglish/bn6.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn7",
+        "file": "i18n/banglish/bn7.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn8",
+        "file": "i18n/banglish/bn8.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn9",
+        "file": "i18n/banglish/bn9.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn10",
+        "file": "i18n/banglish/bn10.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn11",
+        "file": "i18n/banglish/bn11.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn12",
+        "file": "i18n/banglish/bn12.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn13",
+        "file": "i18n/banglish/bn13.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn14",
+        "file": "i18n/banglish/bn14.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn15",
+        "file": "i18n/banglish/bn15.json",
+        "rev": 1
+      },
+      {
+        "ep": "bn16",
+        "file": "i18n/banglish/bn16.json",
+        "rev": 1
       }
     ]
   },
@@ -2079,13 +2480,24 @@
     "ev_collar_six": "stadium",
     "bg_kuttanad_storm": "tense",
     "ev_snake_boat_race": "festive",
-    "bg_lakshmi_new": "festive"
+    "bg_lakshmi_new": "festive",
+    "bg_village_ground": "festive",
+    "bg_brick_kiln": "calm",
+    "bg_farmhouse": "calm",
+    "bg_highway_dhaba": "tense",
+    "bg_lockup": "tense",
+    "bg_final_dressing": "stadium",
+    "ev_sting": "tense",
+    "ev_kavya_rain": "romance",
+    "ev_haystack_fire": "tense",
+    "ev_unmask": "stadium"
   },
   "shelf": {
     "name": "bluecap_first",
     "hero": "bluecap",
     "order": [
       "bluecap",
+      "banned",
       "b1",
       "b2",
       "b3",
