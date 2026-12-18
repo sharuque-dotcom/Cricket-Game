@@ -228,5 +228,16 @@
  "This version of Gully to Glory is too old for the newest chapters. Update to keep reading.": "Gully to Glory-r ei version notun chapter-er jonno khub purono. Pora chaliye jete update koro.",
  "Update Gully to Glory for the latest fixes and new features. Your progress stays safe.": "Notun fix aar feature-er jonno Gully to Glory update koro. Tomar progress safe thakbe.",
  "Update now": "Ekhon update koro",
- "Later": "Pore"
+ "Later": "Pore",
+ "Free today": "Aaj free",
+ "Free chapter for today. Come back tomorrow for another.": "Aajker free chapter. Kal abar esho, arekta pabe.",
+ "Free today: Chapter {n} of {book}": "Aaj free: {book}, Chapter {n}",
+ "Chapter {n} of {book} is waiting": "{book}, Chapter {n} tomar opekkhay",
+ "Start a new story today": "Aaj notun golpo shuru koro",
+ "Your story is waiting. The first chapters are free.": "Tomar golpo opekkha korchhe. Prothom chapter-gulo free.",
+ "We'll remind you when your free chapter is ready and when your keys refill. No spam.": "Free chapter ready hole ar chabi bhorle mone koriye debo. Kono spam na.",
+ "One chapter is free every day. Come back tomorrow for the next one.": "Protidin ekta chapter free. Porerta-r jonno kal esho.",
+ "A free chapter every day": "Protidin ekta free chapter",
+ "One new chapter is free every day, on top of your keys.": "Chabi chhara-o, protidin ekta notun chapter free.",
+ "Your next story is waiting.": "Tomar porer golpo opekkha korchhe."
 }

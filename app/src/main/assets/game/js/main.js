@@ -68,7 +68,7 @@ function closeSheet(instant) {
 // ---------- Android lifecycle hooks ----------
 window.GG = {
   onPause() { Sfx.suspend(); try { Story.scheduleReminders(); } catch (e) {} },
-  onResume() { Sfx.resume(); Ads.collect(); setTimeout(() => Ads.collect(), 2000); try { Content.refresh().then(Content.announce); } catch (e) {} },
+  onResume() { Sfx.resume(); try { Story.notifyOpened(); } catch (e) {} Ads.collect(); setTimeout(() => Ads.collect(), 2000); try { Content.refresh().then(Content.announce); } catch (e) {} },
   onBack() {
     if (UI.sheet) { closeSheet(); return 'handled'; }
     // back walks up: chapter -> pause menu, book -> home, home -> press twice to exit
@@ -95,5 +95,6 @@ window.GG = {
   try { await Promise.race([Promise.all([document.fonts.ready, Art.load(), Promise.race([check, sleep(2500)])]), sleep(4000)]); } catch (e) {}
   Art.applyFallbacks();
   titleScreen();
+  try { Story.notifyOpened(); } catch (e) {}
   check.then(() => Content.announce(fresh)); // slow network: new chapters appear once they arrive
 })();

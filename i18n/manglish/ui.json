@@ -228,5 +228,16 @@
  "This version of Gully to Glory is too old for the newest chapters. Update to keep reading.": "Gully to Glory-yude ee version puthiya chapters-inu valare pazhayathanu. Vaayana thudaran update cheyyu.",
  "Update Gully to Glory for the latest fixes and new features. Your progress stays safe.": "Puthiya fixes-um features-um kittan Gully to Glory update cheyyu. Ninte progress safe aayirikkum.",
  "Update now": "Ippo update cheyyu",
- "Later": "Pinne"
+ "Later": "Pinne",
+ "Free today": "Innu free",
+ "Free chapter for today. Come back tomorrow for another.": "Innathe free chapter. Naale veendum vaa, onnu koodi kittum.",
+ "Free today: Chapter {n} of {book}": "Innu free: {book}, Chapter {n}",
+ "Chapter {n} of {book} is waiting": "{book}, Chapter {n} ninne kaathirikkunnu",
+ "Start a new story today": "Innu oru puthiya katha thudangu",
+ "Your story is waiting. The first chapters are free.": "Ninte katha kaathirikkunnu. Aadyathe chapters free aanu.",
+ "We'll remind you when your free chapter is ready and when your keys refill. No spam.": "Free chapter ready aavumbozhum keys nirayumbozhum njangal orma pedutham. Spam illa.",
+ "One chapter is free every day. Come back tomorrow for the next one.": "Ellaa divasavum oru chapter free aanu. Adutha chapter-inu naale vaa.",
+ "A free chapter every day": "Ellaa divasavum oru free chapter",
+ "One new chapter is free every day, on top of your keys.": "Keys-nu purame, ellaa divasavum oru puthiya chapter free.",
+ "Your next story is waiting.": "Ninte adutha katha kaathirikkunnu."
 }

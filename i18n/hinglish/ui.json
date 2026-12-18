@@ -228,5 +228,16 @@
  "This version of Gully to Glory is too old for the newest chapters. Update to keep reading.": "Gully to Glory ka yeh version naye chapters ke liye bahut purana hai. Padhte rehne ke liye update karo.",
  "Update Gully to Glory for the latest fixes and new features. Your progress stays safe.": "Naye fixes aur features ke liye Gully to Glory update karo. Tumhari progress safe rahegi.",
  "Update now": "Abhi update karo",
- "Later": "Baad mein"
+ "Later": "Baad mein",
+ "Free today": "Aaj free",
+ "Free chapter for today. Come back tomorrow for another.": "Aaj ka free chapter. Kal phir aana, ek aur milega.",
+ "Free today: Chapter {n} of {book}": "Aaj free: {book}, Chapter {n}",
+ "Chapter {n} of {book} is waiting": "{book}, Chapter {n} tumhara wait kar raha hai",
+ "Start a new story today": "Aaj ek nayi kahani shuru karo",
+ "Your story is waiting. The first chapters are free.": "Tumhari kahani wait kar rahi hai. Pehle chapters free hain.",
+ "We'll remind you when your free chapter is ready and when your keys refill. No spam.": "Free chapter ready hote hi aur chaabiyan bharte hi yaad dilayenge. Koi spam nahi.",
+ "One chapter is free every day. Come back tomorrow for the next one.": "Roz ek chapter free hai. Agle ke liye kal aana.",
+ "A free chapter every day": "Roz ek free chapter",
+ "One new chapter is free every day, on top of your keys.": "Chaabiyon ke alawa, roz ek naya chapter free.",
+ "Your next story is waiting.": "Tumhari agli kahani wait kar rahi hai."
 }
