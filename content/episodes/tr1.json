@@ -1,0 +1,259 @@
+{
+ "id": "tr1",
+ "no": 1,
+ "book": "trade",
+ "title": "Forty Thousand Boos",
+ "art": "ev_boo",
+ "cast": {
+  "anjali": {
+   "name": "Anjali Rao",
+   "col": "#fb7185"
+  },
+  "raja": {
+   "name": "Raja Rao",
+   "col": "#fbbf24"
+  },
+  "malini": {
+   "name": "Malini Oberoi",
+   "col": "#c4b5fd"
+  },
+  "rudra": {
+   "name": "Rudra Malhan",
+   "col": "#38bdf8"
+  },
+  "bunty": {
+   "name": "Bunty",
+   "col": "#a3e635"
+  },
+  "savitri": {
+   "name": "Savitri Aunty",
+   "col": "#f59e0b"
+  },
+  "monty": {
+   "name": "Monty Khurana",
+   "col": "#e879f9"
+  }
+ },
+ "nodes": [
+  {
+   "bg": "bg_harbour_stadium"
+  },
+  {
+   "n": "Vizag. The first home match of the season. Forty thousand people in blue and gold, a warm wind off the sea, and a stadium that has been waiting four years to tell you something."
+  },
+  {
+   "n": "You stand at the mouth of the tunnel with a gold band on your arm. It's still stiff. It still smells of somebody else's sweat."
+  },
+  {
+   "th": "Captain of the Vizag Mariners. I dreamt about this every night when I was nineteen. In the dream, they were cheering."
+  },
+  {
+   "bg": "bg_announcer_booth"
+  },
+  {
+   "n": "High above the ground, in a glass booth, a woman with a silver microphone reads the next line on her card. She reads it twice. She puts the card down."
+  },
+  {
+   "enter": "anjali",
+   "side": "right"
+  },
+  {
+   "s": "anjali",
+   "t": "Ladies and gentlemen. For the toss. Your captain..."
+  },
+  {
+   "n": "Four seconds of silence. On a stadium speaker, four seconds is a very long time."
+  },
+  {
+   "s": "anjali",
+   "t": "...{first}.",
+   "mood": "soft"
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "bg": "ev_boo"
+  },
+  {
+   "n": "BOOOOOOOO.",
+   "reveal": true
+  },
+  {
+   "n": "It isn't a sound. It's weather. It comes down from every side at once, and it has your name in it."
+  },
+  {
+   "n": "Paper cups. Paper planes. A bedsheet from the top tier, painted in big careful letters: ONE KING. NOT YOU."
+  },
+  {
+   "th": "Her voice. Four years, and it still goes straight through me. She said my name like she was returning a library book."
+  },
+  {
+   "choice": [
+    {
+     "t": "Look up at the booth.",
+     "d": "Forty thousand people hate you. You only want to see one.",
+     "fx": {
+      "anjali": 1
+     },
+     "set": "lookedUp"
+    },
+    {
+     "t": "Look at the crowd, and touch your heart.",
+     "d": "Let them see you heard it.",
+     "set": "touchedHeart"
+    },
+    {
+     "t": "Look at nobody. Win the toss.",
+     "d": "Give them nothing.",
+     "set": "gaveNothing"
+    }
+   ]
+  },
+  {
+   "if": "lookedUp",
+   "go": "booth"
+  },
+  {
+   "if": "touchedHeart",
+   "go": "heart"
+  },
+  {
+   "n": "You stare at the coin. The booing gets louder, because nothing makes a crowd angrier than a man who won't bleed."
+  },
+  {
+   "go": "toss"
+  },
+  {
+   "label": "booth"
+  },
+  {
+   "n": "The lights are too bright. All you can see is a small dark shape behind glass. The shape steps back from the window."
+  },
+  {
+   "go": "toss"
+  },
+  {
+   "label": "heart"
+  },
+  {
+   "n": "You put your palm flat on your chest. For half a second the noise wobbles. Then somebody throws a slipper, and everyone feels better."
+  },
+  {
+   "label": "toss"
+  },
+  {
+   "n": "You win the toss. They boo the coin."
+  },
+  {
+   "bg": "bg_stadium_tunnel"
+  },
+  {
+   "n": "Rain sweeps in off the sea before a ball is bowled. Start delayed by an hour. You walk back up the tunnel alone, and a man is leaning on the wall with his arms folded."
+  },
+  {
+   "n": "Raja Rao. Thirty-eight. Nine seasons, four trophies. The city painted his face on the side of the fish market. Until ten days ago, the band on your arm was his."
+  },
+  {
+   "enter": "raja",
+   "side": "right"
+  },
+  {
+   "s": "raja",
+   "t": "The band goes higher. Above the muscle. It slips when you dive."
+  },
+  {
+   "th": "He taught me to hold a bat. He taught me to shave. He hasn't looked at me since I landed."
+  },
+  {
+   "choice": [
+    {
+     "t": "\"Raja bhai. I didn't ask for this.\"",
+     "d": "The truth. A small piece of it.",
+     "fx": {
+      "raja": 1
+     },
+     "set": "didntAsk"
+    },
+    {
+     "t": "\"I need you out there with me.\"",
+     "d": "Captain to captain.",
+     "fx": {
+      "raja": 1
+     },
+     "set": "needYou"
+    },
+    {
+     "t": "\"You had nine years. It's my turn.\"",
+     "d": "Play the villain. They've already cast you.",
+     "fx": {
+      "raja": -2
+     },
+     "set": "myTurn"
+    }
+   ]
+  },
+  {
+   "if": "myTurn",
+   "go": "turn"
+  },
+  {
+   "if": "needYou",
+   "go": "need"
+  },
+  {
+   "s": "raja",
+   "t": "Nobody ever asks for it. They just forget to say no."
+  },
+  {
+   "go": "last"
+  },
+  {
+   "label": "need"
+  },
+  {
+   "s": "raja",
+   "t": "I'll field where you put me. I'll bat where you put me. That's my job. Don't mistake it for anything else."
+  },
+  {
+   "go": "last"
+  },
+  {
+   "label": "turn"
+  },
+  {
+   "s": "raja",
+   "t": "There he is. I was wondering when I'd meet him. The boy who left.",
+   "ex": "angry"
+  },
+  {
+   "label": "last"
+  },
+  {
+   "n": "He pushes himself off the wall. He's limping, very slightly. He sees you see it, and stops limping."
+  },
+  {
+   "s": "raja",
+   "t": "They boo you because you went for money. I don't care about money. Players go. I've waved off forty of them."
+  },
+  {
+   "s": "raja",
+   "t": "But you never said goodbye to my sister.",
+   "mood": "soft"
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "end": true,
+   "cliff": "The legend you replaced is the brother of the girl you left. And she has to say your name every single match."
+  }
+ ],
+ "rel": {
+  "anjali": "Anjali",
+  "raja": "Raja",
+  "savitri": "Savitri Aunty",
+  "bunty": "Bunty",
+  "rudra": "Rudra"
+ }
+}

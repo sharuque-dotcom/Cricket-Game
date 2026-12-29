@@ -1,0 +1,259 @@
+{
+ "id": "tr15",
+ "no": 15,
+ "book": "trade",
+ "title": "Two Captains",
+ "art": "ev_armband",
+ "cast": {
+  "anjali": {
+   "name": "Anjali Rao",
+   "col": "#fb7185"
+  },
+  "raja": {
+   "name": "Raja Rao",
+   "col": "#fbbf24"
+  },
+  "malini": {
+   "name": "Malini Oberoi",
+   "col": "#c4b5fd"
+  },
+  "rudra": {
+   "name": "Rudra Malhan",
+   "col": "#38bdf8"
+  },
+  "bunty": {
+   "name": "Bunty",
+   "col": "#a3e635"
+  },
+  "savitri": {
+   "name": "Savitri Aunty",
+   "col": "#f59e0b"
+  },
+  "monty": {
+   "name": "Monty Khurana",
+   "col": "#e879f9"
+  }
+ },
+ "nodes": [
+  {
+   "bg": "bg_mariners_dressing"
+  },
+  {
+   "n": "The final. Vizag Mariners against the Pune Panthers. Your old city against your other old city. The harbour is empty tonight. Every boat is tied up."
+  },
+  {
+   "n": "Raja's knee has so much tape on it that it looks like a small building. He's playing. He's match number ten. He just has to walk out there."
+  },
+  {
+   "enter": "raja",
+   "side": "right"
+  },
+  {
+   "s": "raja",
+   "t": "If I fall over, step on me and keep running."
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "bg": "bg_announcer_booth"
+  },
+  {
+   "n": "In the glass booth, a technician called Prakash looks at the button that plays the recording. He looks at the door. He takes out his lunch, walks to the far end of the corridor, and leaves the door open."
+  },
+  {
+   "enter": "anjali",
+   "side": "right"
+  },
+  {
+   "n": "Anjali Rao sits down in her chair. She hangs a string of jasmine on the lamp. She bends the silver microphone towards her."
+  },
+  {
+   "s": "anjali",
+   "t": "Good evening, Vizag. Did you miss me?",
+   "ex": "happy"
+  },
+  {
+   "n": "YOU CAN HEAR THE ANSWER IN THE NEXT DISTRICT.",
+   "reveal": true
+  },
+  {
+   "s": "anjali",
+   "t": "Four years ago, a boy left this city. We were told he did it for money. I was told that too. I believed it. I was wrong."
+  },
+  {
+   "s": "anjali",
+   "t": "The nine crore paid for my brother's knee. He was told never to tell us. So he let us hate him. All of us. Every match.",
+   "mood": "soft",
+   "ex": "tearful"
+  },
+  {
+   "s": "anjali",
+   "t": "So I'd like to do this properly. Ladies and gentlemen. Your captain...",
+   "mood": "soft",
+   "ex": "tearful"
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "bg": "bg_harbour_stadium"
+  },
+  {
+   "n": "Four seconds of silence."
+  },
+  {
+   "n": "And then forty thousand people say it for her."
+  },
+  {
+   "n": "{first}! {first}! {first}!",
+   "reveal": true
+  },
+  {
+   "th": "I've been hated by experts. I know what to do with that. I don't know what to do with this."
+  },
+  {
+   "n": "In the front row, the man with the TRAITOR sign has turned it over. On the back, in fresh paint: SORRY. The S is a bit too big, and he ran out of space."
+  },
+  {
+   "n": "The Panthers make 189. It's too many. Everybody knows it's too many. Then Rudra Malhan bats like a man paying off a debt: seventy-four, with a split lip. When he's out, he points his bat at Raja, and bows."
+  },
+  {
+   "n": "Twenty-six needed off twelve balls. Raja limps out to join you."
+  },
+  {
+   "choice": [
+    {
+     "t": "Take off the gold armband, and hold it out to him.",
+     "d": "It's his tenth match. It should be his team.",
+     "fx": {
+      "raja": 4
+     },
+     "set": "gaveArmband"
+    },
+    {
+     "t": "\"One arm each?\"",
+     "d": "Two captains. Why choose?",
+     "fx": {
+      "raja": 3
+     },
+     "set": "sharedArmband"
+    }
+   ]
+  },
+  {
+   "bg": "ev_armband"
+  },
+  {
+   "if": "sharedArmband",
+   "go": "share"
+  },
+  {
+   "n": "He looks at it lying in your palm. He closes both his hands around it, and around yours. \"Above the muscle,\" you tell him. \"It slips when you dive.\""
+  },
+  {
+   "s": "raja",
+   "t": "I'm not diving anywhere. I'm thirty-eight.",
+   "mood": "soft",
+   "ex": "smile"
+  },
+  {
+   "go": "over"
+  },
+  {
+   "label": "share"
+  },
+  {
+   "n": "He laughs so hard he has to hold on to your shoulder. Then he closes both his hands around the band, and around yours, and for a moment nobody is captain, and nobody needs to be."
+  },
+  {
+   "s": "raja",
+   "t": "You always did talk too much at the crease.",
+   "mood": "soft",
+   "ex": "smile"
+  },
+  {
+   "label": "over"
+  },
+  {
+   "bg": "bg_harbour_stadium"
+  },
+  {
+   "n": "Raja can't run. So he doesn't. He stands on one leg like a temple stork, and hits three fours in the nineteenth over, all along the ground, all in the same place, as if he's posting letters."
+  },
+  {
+   "n": "Last over. Eleven needed. You're on strike. High in the glass booth, somebody has forgotten to switch off the microphone. The whole stadium can hear her breathing."
+  },
+  {
+   "moment": {
+    "kind": "chase",
+    "title": "11 off 6",
+    "desc": "The final. Raja at the other end on one leg. Eleven off the last over, and for the first time in your life, all of Vizag is on your side.",
+    "bowler": "Kyle Brandt",
+    "balls": 6,
+    "need": 11,
+    "winCall": "CHAMPIONS!",
+    "winSub": "Forty thousand people. One name. Yours.",
+    "loseCall": "SO CLOSE",
+    "loseSub": "Nobody leaves. Nobody boos."
+   },
+   "win": "finalWon",
+   "lose": "finalLost"
+  },
+  {
+   "label": "finalWon"
+  },
+  {
+   "set": "finalWon"
+  },
+  {
+   "n": "You don't see where it lands. You're looking at Raja. He's thrown his bat in the air, he's forgotten he can't run, and he's running."
+  },
+  {
+   "s": "anjali",
+   "t": "HE'S DONE IT! THEY'VE DONE IT! THAT'S MY BROTHER! THAT'S MY... LADIES AND GENTLEMEN, THAT'S MY BOYFRIEND!",
+   "mood": "shout",
+   "ex": "happy"
+  },
+  {
+   "go": "fin"
+  },
+  {
+   "label": "finalLost"
+  },
+  {
+   "set": "finalLost"
+  },
+  {
+   "n": "It's short. It falls into the last pair of hands on the rope, and the Panthers go mad. You kneel down on the pitch. You wait for the sound you know so well."
+  },
+  {
+   "n": "It doesn't come. Forty thousand people stand up, one stand after another, and sing. They're singing for the losing side. It goes on for twenty minutes."
+  },
+  {
+   "s": "anjali",
+   "t": "Your captain, ladies and gentlemen. Your captain.",
+   "mood": "soft",
+   "ex": "tearful"
+  },
+  {
+   "label": "fin"
+  },
+  {
+   "n": "Raja puts his arm around your neck, mostly to stay upright. He looks at the scoreboard. He isn't looking at the score."
+  },
+  {
+   "s": "raja",
+   "t": "Ten.",
+   "mood": "soft",
+   "ex": "smile"
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "end": true,
+   "cliff": "Match ten is done. Now there are some debts to settle: hers, his, and yours."
+  }
+ ]
+}

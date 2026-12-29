@@ -1,0 +1,277 @@
+{
+ "id": "tr5",
+ "no": 5,
+ "book": "trade",
+ "title": "The Leak",
+ "art": "bg_tv_studio",
+ "cast": {
+  "anjali": {
+   "name": "Anjali Rao",
+   "col": "#fb7185"
+  },
+  "raja": {
+   "name": "Raja Rao",
+   "col": "#fbbf24"
+  },
+  "malini": {
+   "name": "Malini Oberoi",
+   "col": "#c4b5fd"
+  },
+  "rudra": {
+   "name": "Rudra Malhan",
+   "col": "#38bdf8"
+  },
+  "bunty": {
+   "name": "Bunty",
+   "col": "#a3e635"
+  },
+  "savitri": {
+   "name": "Savitri Aunty",
+   "col": "#f59e0b"
+  },
+  "monty": {
+   "name": "Monty Khurana",
+   "col": "#e879f9"
+  }
+ },
+ "nodes": [
+  {
+   "bg": "bg_mariners_dressing"
+  },
+  {
+   "n": "Match four. You've won one, lost two. Before the toss you shut the dressing room door and say what you've been carrying around for a week."
+  },
+  {
+   "choice": [
+    {
+     "t": "\"You don't have to like me. I need you to trust the plan.\"",
+     "d": "Honest. Practical.",
+     "set": "talkPlan"
+    },
+    {
+     "t": "\"I left you once. I won't do it again.\"",
+     "d": "More honest than you meant to be.",
+     "fx": {
+      "raja": 1,
+      "rudra": 1
+     },
+     "set": "talkLeft"
+    }
+   ]
+  },
+  {
+   "n": "Nobody claps. But nobody looks at their shoes. And in the corner, very slowly, Raja nods. It isn't for you. It's for the plan. You'll take it."
+  },
+  {
+   "n": "You lose by four runs, but it's a different kind of losing. On the bus somebody even offers you a biscuit."
+  },
+  {
+   "bg": "bg_hotel_suite"
+  },
+  {
+   "n": "Nine that night. You turn on the television."
+  },
+  {
+   "bg": "bg_tv_studio"
+  },
+  {
+   "enter": "monty",
+   "side": "right"
+  },
+  {
+   "s": "monty",
+   "t": "Good evening, India! I'm Monty Khurana, and this is THE THIRD UMPIRE! Tonight, a secret recording, from INSIDE the Mariners' dressing room!",
+   "mood": "shout"
+  },
+  {
+   "if": "talkLeft",
+   "go": "tl"
+  },
+  {
+   "s": "monty",
+   "t": "\"You don't have to like me!\" he says! Well, captain, good news! We don't!"
+  },
+  {
+   "go": "mon"
+  },
+  {
+   "label": "tl"
+  },
+  {
+   "s": "monty",
+   "t": "\"I left you once,\" he says! \"I won't do it again!\" That's what they all say, ladies! That's what they ALL say!"
+  },
+  {
+   "label": "mon"
+  },
+  {
+   "s": "monty",
+   "t": "Call now! Press one if you want Raja back! Press two if you want this fellow on the next flight to Pune! There is no three!"
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "n": "It's your voice. Your exact words. Someone in that room, one of fifteen men, had a phone running in his pocket."
+  },
+  {
+   "n": "SOMEBODY IN YOUR TEAM WANTS YOU TO FAIL.",
+   "reveal": true
+  },
+  {
+   "bg": "bg_academy_nets"
+  },
+  {
+   "n": "Next morning. Raja is waiting for you at the nets with the newspaper folded very small."
+  },
+  {
+   "enter": "raja",
+   "side": "right"
+  },
+  {
+   "s": "raja",
+   "t": "If you think it was me, say it now. To my face."
+  },
+  {
+   "choice": [
+    {
+     "t": "\"It wasn't you. You'd have booed me in person.\"",
+     "d": "You know this man.",
+     "fx": {
+      "raja": 2
+     },
+     "set": "trustedRaja"
+    },
+    {
+     "t": "\"Everyone in that room is a suspect.\"",
+     "d": "You're the captain. You can't have favourites.",
+     "fx": {
+      "raja": -1
+     },
+     "set": "suspectRaja"
+    }
+   ]
+  },
+  {
+   "if": "suspectRaja",
+   "go": "sus"
+  },
+  {
+   "n": "The corner of his mouth moves. It would be a smile on anyone else."
+  },
+  {
+   "s": "raja",
+   "t": "True. I'd have used a loudspeaker."
+  },
+  {
+   "go": "trap"
+  },
+  {
+   "label": "sus"
+  },
+  {
+   "s": "raja",
+   "t": "Good. That's the right answer. I hate it, but it's the right answer."
+  },
+  {
+   "label": "trap"
+  },
+  {
+   "s": "raja",
+   "t": "In my third season we had a leak. I told every man a different lie, and waited to see which one came out on the news."
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "n": "So you do it. Fifteen quiet chats. You tell the spinner you're changing the batting order. You tell the keeper you've hurt your wrist. You tell Rudra you're thinking of resigning."
+  },
+  {
+   "n": "At the edge of the nets, a boy with impossible hair is bowling in borrowed shoes two sizes too big. He hits your off stump four times in an hour. He says boo each time, politely."
+  },
+  {
+   "bg": "bg_tv_studio"
+  },
+  {
+   "enter": "monty",
+   "side": "right"
+  },
+  {
+   "s": "monty",
+   "t": "BREAKING! My sources tell me the captain is about to RESIGN! Get the sweets ready, Vizag!",
+   "mood": "shout"
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "bg": "bg_mariners_dressing"
+  },
+  {
+   "enter": "rudra",
+   "side": "right"
+  },
+  {
+   "n": "Rudra is alone in the dressing room, oiling a bat. He sees your face, and the cloth stops moving."
+  },
+  {
+   "choice": [
+    {
+     "t": "\"How much does Monty pay you?\"",
+     "d": "Straight at the stumps.",
+     "fx": {
+      "rudra": -1
+     },
+     "set": "accusedRudra"
+    },
+    {
+     "t": "Say nothing. Let him know that you know.",
+     "d": "A leak you know about is a pipe you can use.",
+     "set": "watchRudra"
+    }
+   ]
+  },
+  {
+   "if": "watchRudra",
+   "go": "watch"
+  },
+  {
+   "s": "rudra",
+   "t": "Monty? Nothing. Not one rupee. You really don't know who you're working for, do you?"
+  },
+  {
+   "s": "rudra",
+   "t": "I was promised that armband. In writing. And you should ask yourself who promised it."
+  },
+  {
+   "go": "end"
+  },
+  {
+   "label": "watch"
+  },
+  {
+   "s": "rudra",
+   "t": "Bad luck about the news, captain. These people make up anything."
+  },
+  {
+   "n": "He smiles. But his hands have started again too quickly, and there's oil all over the grip."
+  },
+  {
+   "s": "rudra",
+   "t": "If you do go, though. No hard feelings. She'll look after you. She looks after everybody."
+  },
+  {
+   "label": "end"
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "th": "She. Not the owners. Not the club. She."
+  },
+  {
+   "end": true,
+   "cliff": "Your vice-captain is the leak. And he isn't working for the TV channel. He's working for Malini."
+  }
+ ]
+}

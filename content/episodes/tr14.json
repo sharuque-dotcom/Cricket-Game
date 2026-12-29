@@ -1,0 +1,284 @@
+{
+ "id": "tr14",
+ "no": 14,
+ "book": "trade",
+ "title": "Page Nineteen",
+ "art": "bg_board_room",
+ "cast": {
+  "anjali": {
+   "name": "Anjali Rao",
+   "col": "#fb7185"
+  },
+  "raja": {
+   "name": "Raja Rao",
+   "col": "#fbbf24"
+  },
+  "malini": {
+   "name": "Malini Oberoi",
+   "col": "#c4b5fd"
+  },
+  "rudra": {
+   "name": "Rudra Malhan",
+   "col": "#38bdf8"
+  },
+  "bunty": {
+   "name": "Bunty",
+   "col": "#a3e635"
+  },
+  "savitri": {
+   "name": "Savitri Aunty",
+   "col": "#f59e0b"
+  },
+  "monty": {
+   "name": "Monty Khurana",
+   "col": "#e879f9"
+  }
+ },
+ "nodes": [
+  {
+   "bg": "bg_rao_house"
+  },
+  {
+   "n": "Saturday. The night before the final. Fish curry at the Rao house: Savitri Aunty, Raja with his leg on a stool, Anjali, Bunty, and you. Five plates. She's laid five plates, and nobody says anything about it."
+  },
+  {
+   "n": "At 11:52 PM, every phone in the room buzzes at once."
+  },
+  {
+   "phone": "Champions T20 League",
+   "msgs": [
+    {
+     "t": "OFFICIAL: Raja Rao (Vizag Mariners) traded to Jaipur Falcons, effective immediately."
+    },
+    {
+     "t": "Trade approved by: Club. Trade approved by: Captain."
+    }
+   ]
+  },
+  {
+   "n": "TRADED. EIGHT MINUTES BEFORE MIDNIGHT.",
+   "reveal": true
+  },
+  {
+   "n": "Nobody moves. The Falcons are already out of the league. They have no matches left. Raja is on nine. He'll never play his tenth."
+  },
+  {
+   "th": "A trade in the middle of a season needs the captain's signature. That's why she wanted me. Not to win. Not even to be hated. She needed a captain who'd sign what was put in front of him."
+  },
+  {
+   "if": "sawBlank",
+   "go": "blank"
+  },
+  {
+   "n": "You see it all at once: the green tea, the yellow stickers, thirty pages at eleven at night. You signed it, in your own handwriting, on the first day."
+  },
+  {
+   "go": "tell"
+  },
+  {
+   "label": "blank"
+  },
+  {
+   "n": "Page nineteen. The one with nothing on it. \"The printer,\" she said. You knew something was wrong, and you signed it anyway."
+  },
+  {
+   "label": "tell"
+  },
+  {
+   "enter": "raja",
+   "side": "right"
+  },
+  {
+   "s": "raja",
+   "t": "Your name's on it.",
+   "mood": "soft"
+  },
+  {
+   "choice": [
+    {
+     "t": "\"She gave me a blank page on my first day. I signed it. It's my fault.\"",
+     "d": "Tell him right now. Never again in silence.",
+     "fx": {
+      "raja": 2,
+      "anjali": 1
+     },
+     "set": "ownedPage"
+    },
+    {
+     "t": "\"Get your crutches. We're going to her office.\"",
+     "d": "Explain on the way.",
+     "fx": {
+      "raja": 1
+     },
+     "set": "getCrutches"
+    }
+   ]
+  },
+  {
+   "s": "raja",
+   "t": "Four years ago you'd have got on a plane.",
+   "ex": "smile"
+  },
+  {
+   "s": "raja",
+   "t": "Come on, then. Maa, keep my plate warm."
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "bg": "bg_board_room"
+  },
+  {
+   "n": "Half past midnight. The board room. Malini has already opened the good tea. On the speakerphone: the league commissioner, in a hotel room, in a bad mood."
+  },
+  {
+   "enter": "malini",
+   "side": "right"
+  },
+  {
+   "s": "malini",
+   "t": "It's perfectly legal. The window closes at midnight. It was filed at eight minutes to. The captain signed. I do love a tidy file."
+  },
+  {
+   "s": "malini",
+   "t": "Be sensible, everyone. Raja gets a rest. You get a final. And I get my five per cent back.",
+   "ex": "cold"
+  },
+  {
+   "n": "Then the door opens, and it keeps opening. The keeper. The spinner. The opening bowler, in pyjamas. Fourteen Mariners file in and stand along the wall. The last one in is Rudra."
+  },
+  {
+   "enter": "rudra",
+   "side": "left"
+  },
+  {
+   "s": "rudra",
+   "t": "We've had a team meeting. You can listen to the recording later, if you like."
+  },
+  {
+   "s": "rudra",
+   "t": "If Raja bhai doesn't play tomorrow, nobody plays."
+  },
+  {
+   "n": "THE WHOLE TEAM WALKS, OR THE WHOLE TEAM PLAYS.",
+   "reveal": true
+  },
+  {
+   "s": "malini",
+   "t": "You're all under contract! I'll field the reserves! I'll field that fisherman!",
+   "mood": "shout",
+   "ex": "cold"
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "enter": "bunty",
+   "side": "left"
+  },
+  {
+   "s": "bunty",
+   "t": "Boo."
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "n": "\"Mrs. Oberoi,\" says the speakerphone, \"a final with no team costs this league two hundred crore. Is there any other problem with this paper?\""
+  },
+  {
+   "choice": [
+    {
+     "t": "\"Yes. It was blank when I signed it. Ask her what day page nineteen was printed.\"",
+     "d": "Dates don't lie.",
+     "set": "askedDate"
+    },
+    {
+     "t": "\"Rudra. Play the recording.\"",
+     "d": "Let her say it in her own voice.",
+     "fx": {
+      "rudra": 2
+     },
+     "set": "playedTape"
+    }
+   ]
+  },
+  {
+   "enter": "malini",
+   "side": "right"
+  },
+  {
+   "if": "playedTape",
+   "go": "tape"
+  },
+  {
+   "n": "There's a long rustling. \"The form was created,\" the commissioner says slowly, \"this Tuesday. The captain's signature is dated eight weeks ago. Mrs. Oberoi, how did he sign a page that didn't exist?\""
+  },
+  {
+   "go": "fall"
+  },
+  {
+   "label": "tape"
+  },
+  {
+   "n": "Rudra holds up his phone. Malini's voice, clear as a bell: \"He signed a blank page, darling. He was half asleep. He'd sign a parking ticket. They're all the same, these boys. You just need good tea.\""
+  },
+  {
+   "label": "fall"
+  },
+  {
+   "n": "For the first time since you've known her, Malini Oberoi has nothing to pour."
+  },
+  {
+   "s": "malini",
+   "t": "Do you know what I've made of this club? It was worth nothing. NOTHING. And he gets a piece of it for... turning up?",
+   "ex": "cold"
+  },
+  {
+   "enter": "raja",
+   "side": "left"
+  },
+  {
+   "s": "raja",
+   "t": "Yes. For ten years. That's what it's called, madam. Turning up."
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "n": "\"Trade cancelled,\" says the speakerphone. \"I'll see you all at the toss. Somebody please let me sleep.\""
+  },
+  {
+   "bg": "bg_stadium_tunnel"
+  },
+  {
+   "n": "Two in the morning. The players go home in ones and twos. Raja is last, on his crutches. He stops at the old team photo with the square hole in it."
+  },
+  {
+   "enter": "raja",
+   "side": "right"
+  },
+  {
+   "s": "raja",
+   "t": "I cut it out myself, you know. With Maa's kitchen scissors.",
+   "mood": "soft"
+  },
+  {
+   "n": "He opens his wallet. Behind his licence, folded once, is a small square of photograph. A boy of twenty-two, laughing at something outside the frame."
+  },
+  {
+   "s": "raja",
+   "t": "I never threw it away.",
+   "mood": "soft",
+   "ex": "smile"
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "end": true,
+   "cliff": "One match. One good leg. One armband, and two captains. The final is tomorrow."
+  }
+ ]
+}

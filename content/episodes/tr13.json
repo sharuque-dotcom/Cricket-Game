@@ -1,0 +1,243 @@
+{
+ "id": "tr13",
+ "no": 13,
+ "book": "trade",
+ "title": "The Qualifier",
+ "art": "bg_mariners_dressing",
+ "cast": {
+  "anjali": {
+   "name": "Anjali Rao",
+   "col": "#fb7185"
+  },
+  "raja": {
+   "name": "Raja Rao",
+   "col": "#fbbf24"
+  },
+  "malini": {
+   "name": "Malini Oberoi",
+   "col": "#c4b5fd"
+  },
+  "rudra": {
+   "name": "Rudra Malhan",
+   "col": "#38bdf8"
+  },
+  "bunty": {
+   "name": "Bunty",
+   "col": "#a3e635"
+  },
+  "savitri": {
+   "name": "Savitri Aunty",
+   "col": "#f59e0b"
+  },
+  "monty": {
+   "name": "Monty Khurana",
+   "col": "#e879f9"
+  }
+ },
+ "nodes": [
+  {
+   "bg": "bg_mariners_dressing"
+  },
+  {
+   "n": "The qualifier. Win tonight, and you're in the final. Lose, and you get one more chance in three days. Raja tapes his fingers. Match nine."
+  },
+  {
+   "n": "You walk in, and somebody has moved your bag. It isn't by the toilets, and it isn't under the lamp. There are two hooks in the big locker now. The new one is crooked. Raja put it up himself."
+  },
+  {
+   "if": "talkLeft",
+   "go": "tl"
+  },
+  {
+   "n": "You give the shortest team talk of your life. \"There's a man in this room who leaks what I say. Tonight, please leak this. We're going to win.\""
+  },
+  {
+   "go": "laugh"
+  },
+  {
+   "label": "tl"
+  },
+  {
+   "n": "You give the shortest team talk of your life. \"I left you once. I'm still here. Somebody please leak that.\""
+  },
+  {
+   "label": "laugh"
+  },
+  {
+   "n": "There's a silence. Then the keeper snorts. Then all of them are laughing, helplessly, all except one. Rudra Malhan is looking at the floor."
+  },
+  {
+   "bg": "bg_harbour_stadium"
+  },
+  {
+   "n": "A strange voice on the speakers tonight. A recording. It says your name like a train announcement."
+  },
+  {
+   "n": "And the crowd doesn't boo. Forty thousand people look up at the dark glass booth. Then, from the harbour stand, someone shouts, \"THAT'S NOT HER!\" And they start to boo the recording."
+  },
+  {
+   "n": "Bunty takes three wickets in shoes that fit. You need 177. And then it's you and Raja, batting together for the first time in four years. You don't even have to call. You just look, and run."
+  },
+  {
+   "n": "Last over but one. He turns for a second run. You hear it from the other end. It's a small sound, like a twig."
+  },
+  {
+   "n": "RAJA IS DOWN.",
+   "reveal": true
+  },
+  {
+   "enter": "raja",
+   "side": "right"
+  },
+  {
+   "s": "raja",
+   "t": "Don't you dare walk me off. I finished the run. Did I finish the run?"
+  },
+  {
+   "choice": [
+    {
+     "t": "\"You finished it. By a mile.\"",
+     "d": "By an inch.",
+     "fx": {
+      "raja": 1
+     },
+     "set": "byMile"
+    },
+    {
+     "t": "\"You taught me to turn blind. You forgot to do it yourself.\"",
+     "d": "Make him laugh.",
+     "fx": {
+      "raja": 2
+     },
+     "set": "turnBlind"
+    }
+   ]
+  },
+  {
+   "n": "They carry him off, and the whole stadium stands. As he passes you, he grabs your shirt. \"Twelve off the last. The left-hander bowls it short when he's frightened. Frighten him.\""
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "moment": {
+    "kind": "chase",
+    "title": "12 off 6",
+    "desc": "The qualifier. Raja is hurt. Twelve off the last over for a place in the final.",
+    "bowler": "Cedric Pinto",
+    "balls": 6,
+    "need": 12,
+    "winCall": "INTO THE FINAL!",
+    "winSub": "For once, nobody remembers to stop cheering.",
+    "loseCall": "SO CLOSE",
+    "loseSub": "One more chance, in three days."
+   },
+   "win": "semiWon",
+   "lose": "semiLost"
+  },
+  {
+   "label": "semiWon"
+  },
+  {
+   "set": "semiWon"
+  },
+  {
+   "n": "The ball goes over the harbour stand, over the wall, and into the sea. And they cheer. They start, and they remember who it is, and this time they don't stop."
+  },
+  {
+   "go": "rud"
+  },
+  {
+   "label": "semiLost"
+  },
+  {
+   "set": "semiLost"
+  },
+  {
+   "n": "Three days later, in the second qualifier, Bunty bowls a last over that people in Vizag will describe to their grandchildren. Four runs. Two wickets. One lost shoe. You're in the final the hard way."
+  },
+  {
+   "label": "rud"
+  },
+  {
+   "bg": "bg_physio_room"
+  },
+  {
+   "n": "The physio room. Raja's knee is the size of a coconut. \"One more match on it,\" the doctor says, \"and he'll never play again.\" Raja says, \"One more is all I need.\""
+  },
+  {
+   "n": "Outside, in the corridor, somebody is waiting for you, with his bat hanging from his hand."
+  },
+  {
+   "enter": "rudra",
+   "side": "right"
+  },
+  {
+   "s": "rudra",
+   "t": "It was me. The recordings. You knew. You've known for weeks, and you kept picking me.",
+   "ex": "broken"
+  },
+  {
+   "s": "rudra",
+   "t": "She said the armband was mine if you failed. So I helped you fail. And then I saw him go down tonight. And I thought: I did a bit of that.",
+   "mood": "soft",
+   "ex": "broken"
+  },
+  {
+   "choice": [
+    {
+     "t": "\"You're a good batter and a terrible spy. Be a batter on Sunday.\"",
+     "d": "Forgive him. You know what Malini can do to a man.",
+     "fx": {
+      "rudra": 4
+     },
+     "set": "forgaveRudra"
+    },
+    {
+     "t": "\"You play on Sunday because we need you. After that, we're finished.\"",
+     "d": "Not everything has to be forgiven.",
+     "fx": {
+      "rudra": 1
+     },
+     "set": "coldRudra"
+    }
+   ]
+  },
+  {
+   "if": "coldRudra",
+   "go": "cold"
+  },
+  {
+   "n": "He laughs, and it turns into something else halfway. He wipes his nose on a glove worth nine thousand rupees."
+  },
+  {
+   "go": "rec"
+  },
+  {
+   "label": "cold"
+  },
+  {
+   "s": "rudra",
+   "t": "That's fair. That's more than fair.",
+   "ex": "broken"
+  },
+  {
+   "label": "rec"
+  },
+  {
+   "s": "rudra",
+   "t": "There's something you should know. I recorded everyone. It's a habit now. I recorded HER, too."
+  },
+  {
+   "s": "rudra",
+   "t": "She's going to do something on Saturday night. Just before midnight. I don't know what. She kept saying, \"He's already signed it.\""
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "end": true,
+   "cliff": "\"He's already signed it.\" The final is on Sunday. What did you sign?"
+  }
+ ]
+}

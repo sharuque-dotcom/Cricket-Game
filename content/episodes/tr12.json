@@ -1,0 +1,280 @@
+{
+ "id": "tr12",
+ "no": 12,
+ "book": "trade",
+ "title": "Off the Air",
+ "art": "bg_announcer_booth",
+ "cast": {
+  "anjali": {
+   "name": "Anjali Rao",
+   "col": "#fb7185"
+  },
+  "raja": {
+   "name": "Raja Rao",
+   "col": "#fbbf24"
+  },
+  "malini": {
+   "name": "Malini Oberoi",
+   "col": "#c4b5fd"
+  },
+  "rudra": {
+   "name": "Rudra Malhan",
+   "col": "#38bdf8"
+  },
+  "bunty": {
+   "name": "Bunty",
+   "col": "#a3e635"
+  },
+  "savitri": {
+   "name": "Savitri Aunty",
+   "col": "#f59e0b"
+  },
+  "monty": {
+   "name": "Monty Khurana",
+   "col": "#e879f9"
+  }
+ },
+ "nodes": [
+  {
+   "bg": "bg_tv_studio"
+  },
+  {
+   "enter": "monty",
+   "side": "right"
+  },
+  {
+   "s": "monty",
+   "t": "Look at this! The lighthouse! The moonlight! And whose hand is that on the captain's chest? The voice of the stadium! RAJA RAO'S OWN SISTER!",
+   "mood": "shout"
+  },
+  {
+   "s": "monty",
+   "t": "He took the brother's armband! He took the sister! What's next, Vizag? The mother's fish curry?",
+   "mood": "shout"
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "n": "By ten it's the number one story in the country. By eleven, strangers are arguing about Anjali's character on four channels. Nobody argues about yours. You notice that. So does she."
+  },
+  {
+   "bg": "bg_press_room"
+  },
+  {
+   "n": "The next morning. A press conference about the qualifier. There are sixty cameras, and not one question about cricket."
+  },
+  {
+   "n": "\"Captain! Is she the reason you came back?\" \"Captain! Did you two plan this?\" \"Captain! Is it true or not?\""
+  },
+  {
+   "choice": [
+    {
+     "t": "\"I've loved her since I was twenty. Next question.\"",
+     "d": "No hiding. Not again.",
+     "fx": {
+      "anjali": 3,
+      "raja": 1
+     },
+     "set": "ownedLove"
+    },
+    {
+     "t": "\"She's the best announcer in India. Talk about her work, or don't talk about her.\"",
+     "d": "Protect her name before your own.",
+     "fx": {
+      "anjali": 2
+     },
+     "set": "defendedWork"
+    },
+    {
+     "t": "\"No comment.\"",
+     "d": "The club lawyer has written it on a card for you.",
+     "fx": {
+      "anjali": -2
+     },
+     "set": "noComment"
+    }
+   ]
+  },
+  {
+   "if": "noComment",
+   "go": "none"
+  },
+  {
+   "n": "For a moment there's only the sound of shutters. At the back, an old reporter with a hearing aid starts to clap, realises he's the only one, and carries on anyway."
+  },
+  {
+   "go": "booth"
+  },
+  {
+   "label": "none"
+  },
+  {
+   "n": "You hear yourself say it, and you know. It's the airport again. It's the SIM card. You're leaving without a word, and this time you're standing right here."
+  },
+  {
+   "label": "booth"
+  },
+  {
+   "bg": "bg_announcer_booth"
+  },
+  {
+   "n": "The glass booth. A man from human resources is holding a cardboard box. In it: a steel cup, a string of jasmine, and a card with all fifteen players' names spelt out by sound."
+  },
+  {
+   "enter": "malini",
+   "side": "left"
+  },
+  {
+   "s": "malini",
+   "t": "It's a conflict of interest, dear. The voice of the club can't be in love with it. You understand. Hand in your headset."
+  },
+  {
+   "enter": "anjali",
+   "side": "right"
+  },
+  {
+   "s": "anjali",
+   "t": "You took the photos.",
+   "ex": "angry"
+  },
+  {
+   "s": "malini",
+   "t": "I bought the photos. There's a difference. It's called a budget.",
+   "ex": "cold"
+  },
+  {
+   "s": "anjali",
+   "t": "Six years I've said every name in this ground. The players. The groundsmen, on their birthdays. Nine thousand people in a cyclone. You've never once asked me how I say yours.",
+   "ex": "angry"
+  },
+  {
+   "s": "anjali",
+   "t": "I'll tell you. I practise it with a full stop after it.",
+   "ex": "angry"
+  },
+  {
+   "n": "She takes the headset off her neck. She puts it on the desk, very gently, like something asleep."
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "n": "ANJALI RAO IS OFF THE AIR.",
+   "reveal": true
+  },
+  {
+   "bg": "bg_stadium_tunnel"
+  },
+  {
+   "n": "You find her sitting on the steps of the tunnel, with the cardboard box on her knees."
+  },
+  {
+   "enter": "anjali",
+   "side": "right"
+  },
+  {
+   "if": "noComment",
+   "go": "hurt"
+  },
+  {
+   "s": "anjali",
+   "t": "I saw the press conference. In the lift. On that woman's phone, over her shoulder.",
+   "mood": "soft",
+   "ex": "tearful"
+  },
+  {
+   "s": "anjali",
+   "t": "It's a strange feeling. I've lost my job, everybody in India hates my hair, and I think I'm happy.",
+   "mood": "soft",
+   "ex": "happy"
+  },
+  {
+   "go": "plan"
+  },
+  {
+   "label": "hurt"
+  },
+  {
+   "s": "anjali",
+   "t": "\"No comment.\" I announce for a living. I know exactly what a silence means.",
+   "ex": "tearful"
+  },
+  {
+   "choice": [
+    {
+     "t": "Take out your phone. Post the lighthouse photo yourself: \"Yes. Since I was twenty.\"",
+     "d": "Fix it. Now. In front of everybody.",
+     "fx": {
+      "anjali": 3
+     },
+     "set": "ownedLove"
+    },
+    {
+     "t": "\"I was scared. I did it again. I'm sorry.\"",
+     "d": "Say sorry with the reason in it, this time.",
+     "fx": {
+      "anjali": 2
+     },
+     "set": "saidScared"
+    }
+   ]
+  },
+  {
+   "n": "She doesn't smile. But she moves the box, and makes room for you on the step."
+  },
+  {
+   "label": "plan"
+  },
+  {
+   "enter": "raja",
+   "side": "left"
+  },
+  {
+   "s": "raja",
+   "t": "I'm still deciding whether to hit you."
+  },
+  {
+   "s": "raja",
+   "t": "But first. She's sacked my sister, she's bought a photographer, and she had our team talk on television. That isn't a woman running a club. That's a woman in a hurry. Why?"
+  },
+  {
+   "th": "Because of the clause. Because of two matches. Because of something with a date on it."
+  },
+  {
+   "if": "sawBlank",
+   "go": "page"
+  },
+  {
+   "s": "anjali",
+   "t": "She kept looking at her watch. The whole time she was sacking me."
+  },
+  {
+   "go": "fin"
+  },
+  {
+   "label": "page"
+  },
+  {
+   "n": "And then, from nowhere, you remember a yellow sticker, and a page with nothing on it. Page nineteen."
+  },
+  {
+   "phone": "You, to yourself",
+   "msgs": [
+    {
+     "t": "PAGE 19. WHAT DID I SIGN?"
+    }
+   ]
+  },
+  {
+   "label": "fin"
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "end": true,
+   "cliff": "Two matches left. Anjali has lost her microphone. And Malini is in a hurry."
+  }
+ ]
+}

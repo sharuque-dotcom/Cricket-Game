@@ -1,0 +1,253 @@
+{
+ "id": "tr9",
+ "no": 9,
+ "book": "trade",
+ "title": "The Stump Mic",
+ "art": "bg_harbour_stadium",
+ "cast": {
+  "anjali": {
+   "name": "Anjali Rao",
+   "col": "#fb7185"
+  },
+  "raja": {
+   "name": "Raja Rao",
+   "col": "#fbbf24"
+  },
+  "malini": {
+   "name": "Malini Oberoi",
+   "col": "#c4b5fd"
+  },
+  "rudra": {
+   "name": "Rudra Malhan",
+   "col": "#38bdf8"
+  },
+  "bunty": {
+   "name": "Bunty",
+   "col": "#a3e635"
+  },
+  "savitri": {
+   "name": "Savitri Aunty",
+   "col": "#f59e0b"
+  },
+  "monty": {
+   "name": "Monty Khurana",
+   "col": "#e879f9"
+  }
+ },
+ "nodes": [
+  {
+   "bg": "bg_mariners_dressing"
+  },
+  {
+   "n": "Friday. The team sheet is one page with eleven empty lines. You've written ten names. The pen has been standing on the eleventh line for so long that it's made a small blue lake."
+  },
+  {
+   "n": "Your phone lights up. Malini. She has sent a photograph of flowers."
+  },
+  {
+   "choice": [
+    {
+     "t": "Write: RAJA RAO.",
+     "d": "Let her make her phone call.",
+     "fx": {
+      "raja": 1
+     },
+     "set": "playedRaja"
+    },
+    {
+     "t": "Leave him out. Just today. He has one match to spare.",
+     "d": "Keep the secret safe, and keep Malini quiet until you have a plan.",
+     "fx": {
+      "raja": -2
+     },
+     "set": "benchedRaja"
+    }
+   ]
+  },
+  {
+   "if": "benchedRaja",
+   "go": "bench"
+  },
+  {
+   "n": "You write it so hard the pen goes through the paper. On the way to the umpires, you pass the lift. Malini is standing in it. She looks at the sheet, and then at you, and the doors close on her smile."
+  },
+  {
+   "enter": "rudra",
+   "side": "left"
+  },
+  {
+   "s": "rudra",
+   "t": "Raja bhai. Before you go out. Did our captain tell you about his new contract? Five years. Fourteen crore. All he has to do is get rid of you. I've seen the papers."
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "go": "field"
+  },
+  {
+   "label": "bench"
+  },
+  {
+   "n": "Eleven names go up on the big screen. There's a silence, and then a sound like a building falling down. Forty thousand people have just read the list twice."
+  },
+  {
+   "n": "Raja carries the drinks. He does it properly, with a towel on his shoulder. It's the most terrible thing you've ever seen."
+  },
+  {
+   "label": "field"
+  },
+  {
+   "bg": "bg_harbour_stadium"
+  },
+  {
+   "n": "Tenth over. The wind is wrong. It's coming from the land and the sea at the same time, and the flags don't know which way to point. In the drinks break, Raja walks straight to you, in the middle of the pitch."
+  },
+  {
+   "enter": "raja",
+   "side": "right"
+  },
+  {
+   "if": "benchedRaja",
+   "go": "rb"
+  },
+  {
+   "s": "raja",
+   "t": "Fourteen crore. Is that my price? You could have told me. I'd have carried your bags to the bank.",
+   "ex": "angry"
+  },
+  {
+   "go": "fight"
+  },
+  {
+   "label": "rb"
+  },
+  {
+   "s": "raja",
+   "t": "You sat in that room, with my leg in a bucket, and you let me tell you about the taps. How much did you get for it?",
+   "ex": "angry"
+  },
+  {
+   "label": "fight"
+  },
+  {
+   "choice": [
+    {
+     "t": "\"I haven't signed anything! She wants you gone. I'm trying to stop her!\"",
+     "d": "As much of the truth as you dare.",
+     "fx": {
+      "raja": 1
+     },
+     "set": "shoutedTruth"
+    },
+    {
+     "t": "\"You think I wanted to come back here and be hated?\"",
+     "d": "It's been building up for four years.",
+     "set": "shoutedHurt"
+    }
+   ]
+  },
+  {
+   "s": "raja",
+   "t": "I gave you my bat! I gave you my mother's kitchen! I told that whole city, \"This boy is my brother!\"",
+   "mood": "shout",
+   "ex": "angry"
+  },
+  {
+   "s": "raja",
+   "t": "And you couldn't even wake me up to say you were going!",
+   "mood": "shout",
+   "ex": "angry"
+  },
+  {
+   "n": "It echoes. That's strange. Fields don't echo."
+  },
+  {
+   "n": "Then you both look down at the stumps, at the little black microphone, and up at the speakers."
+  },
+  {
+   "n": "FORTY THOUSAND PEOPLE HEARD EVERY WORD.",
+   "reveal": true
+  },
+  {
+   "n": "Nobody boos. Nobody makes a sound. In the front row, a man slowly lowers a sign that says TRAITOR, and folds it in half."
+  },
+  {
+   "choice": [
+    {
+     "t": "Say it into the microphone: \"I'm sorry I didn't wake you.\"",
+     "d": "Let everyone hear that too.",
+     "fx": {
+      "raja": 3,
+      "anjali": 1
+     },
+     "set": "micSorry"
+    },
+    {
+     "t": "Pull the plug out of the microphone.",
+     "d": "This was never for them.",
+     "fx": {
+      "raja": 1
+     },
+     "set": "pulledPlug"
+    }
+   ]
+  },
+  {
+   "if": "pulledPlug",
+   "go": "plug"
+  },
+  {
+   "n": "Raja's face does something complicated. He turns away and wipes his eyes with the drinks towel, and pretends it's sweat."
+  },
+  {
+   "go": "siren"
+  },
+  {
+   "label": "plug"
+  },
+  {
+   "n": "The speakers go pop. In the silence, Raja says, very quietly, only to you: \"You snored. The night before you left. I nearly came in and turned you over.\""
+  },
+  {
+   "label": "siren"
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "n": "That's when the siren starts. It isn't the stadium's. It's the harbour's."
+  },
+  {
+   "bg": "bg_announcer_booth"
+  },
+  {
+   "enter": "anjali",
+   "side": "right"
+  },
+  {
+   "s": "anjali",
+   "t": "Ladies and gentlemen, this is not a drill. The cyclone has turned. It's coming here, and it's coming tonight. The match is abandoned. Please listen to my voice, and do exactly what I say."
+  },
+  {
+   "n": "Forty thousand people listen to her voice. Nobody runs. She tells them which gate, which stairs, who to let through first. She doesn't stumble once."
+  },
+  {
+   "s": "anjali",
+   "t": "Families from the harbour, don't go home. Come here. Gate four is open. This is the strongest roof in Vizag, and tonight it's yours."
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "bg": "bg_harbour_stadium"
+  },
+  {
+   "n": "An abandoned match doesn't count. Not for the table, and not for Raja. He's still on eight. But right now he's running for the harbour on one good leg, and so are you."
+  },
+  {
+   "end": true,
+   "cliff": "The storm has turned towards the city. And Bunty's father's boat is still out there."
+  }
+ ]
+}

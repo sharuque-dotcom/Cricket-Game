@@ -1,0 +1,444 @@
+{
+ "id": "tr16",
+ "no": 16,
+ "book": "trade",
+ "title": "Home Ground",
+ "art": "bg_fishing_harbour",
+ "cast": {
+  "anjali": {
+   "name": "Anjali Rao",
+   "col": "#fb7185"
+  },
+  "raja": {
+   "name": "Raja Rao",
+   "col": "#fbbf24"
+  },
+  "malini": {
+   "name": "Malini Oberoi",
+   "col": "#c4b5fd"
+  },
+  "rudra": {
+   "name": "Rudra Malhan",
+   "col": "#38bdf8"
+  },
+  "bunty": {
+   "name": "Bunty",
+   "col": "#a3e635"
+  },
+  "savitri": {
+   "name": "Savitri Aunty",
+   "col": "#f59e0b"
+  },
+  "monty": {
+   "name": "Monty Khurana",
+   "col": "#e879f9"
+  }
+ },
+ "nodes": [
+  {
+   "bg": "bg_board_room"
+  },
+  {
+   "n": "Monday. The company that owns the Mariners has finally watched some cricket. Then it listened to a recording. Then it changed the locks on the top floor."
+  },
+  {
+   "enter": "malini",
+   "side": "right"
+  },
+  {
+   "s": "malini",
+   "t": "You'll miss me. They'll cheer you for a season, and then they'll be bored. I gave you something better than love, darling. I gave you attention.",
+   "ex": "cold"
+  },
+  {
+   "choice": [
+    {
+     "t": "Pour her a cup of green tea.",
+     "d": "One last signature, on the yellow sticker, please.",
+     "set": "pouredTea"
+    },
+    {
+     "t": "\"Goodbye, Malini.\"",
+     "d": "You've learned to say it.",
+     "set": "saidGoodbye"
+    }
+   ]
+  },
+  {
+   "if": "saidGoodbye",
+   "go": "bye"
+  },
+  {
+   "n": "Her resignation letter is thirty pages long. You've put a sticker on page nineteen. She reads every single word before she signs."
+  },
+  {
+   "go": "rudra"
+  },
+  {
+   "label": "bye"
+  },
+  {
+   "n": "It's a very small word. It's taken you four years. She walks out past the cleaners, and nobody boos. Nobody even looks up."
+  },
+  {
+   "label": "rudra"
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "enter": "rudra",
+   "side": "left"
+  },
+  {
+   "if": "forgaveRudra",
+   "go": "rfriend"
+  },
+  {
+   "s": "rudra",
+   "t": "I've asked for a trade. A real one. With words on the page. I need to be somewhere I haven't recorded.",
+   "mood": "soft"
+  },
+  {
+   "s": "rudra",
+   "t": "You kept picking me. I won't forget that."
+  },
+  {
+   "go": "monty"
+  },
+  {
+   "label": "rfriend"
+  },
+  {
+   "s": "rudra",
+   "t": "So. Vice-captain. Still me? I've deleted the app. I've deleted all the apps. I've got a phone with buttons now."
+  },
+  {
+   "n": "You throw him the armband box. It's empty. He laughs. He's got a better laugh than you'd ever noticed."
+  },
+  {
+   "label": "monty"
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "bg": "bg_tv_studio"
+  },
+  {
+   "enter": "monty",
+   "side": "right"
+  },
+  {
+   "s": "monty",
+   "t": "Good evening, India! I always said it! Did I not always say it? The greatest captain Vizag ever had! Press one if you agree! There is no two!",
+   "mood": "shout"
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "bg": "bg_fishing_harbour"
+  },
+  {
+   "n": "Four months later. Sunrise. There's grass where there was wet sand. Real nets. A school bus, blue and gold, with a painted eye on the front. And at the corner, exactly where the label said, a row of shining taps."
+  },
+  {
+   "enter": "bunty",
+   "side": "left"
+  },
+  {
+   "s": "bunty",
+   "t": "Two hundred and eleven kids! On the first day! Forty of them already have shoes!",
+   "mood": "shout",
+   "ex": "happy"
+  },
+  {
+   "if": "calledBunty",
+   "go": "bcall"
+  },
+  {
+   "s": "bunty",
+   "t": "And I got the letter. National camp. Fast bowlers. My father read it out to the fish.",
+   "ex": "happy"
+  },
+  {
+   "go": "btail"
+  },
+  {
+   "label": "bcall"
+  },
+  {
+   "s": "bunty",
+   "t": "And I got the letter. National camp. Fast bowlers. Because somebody told me to come to the main nets when I was still booing him.",
+   "ex": "happy"
+  },
+  {
+   "label": "btail"
+  },
+  {
+   "s": "bunty",
+   "t": "I'll still boo you if we play against each other. It's tradition now."
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "enter": "raja",
+   "side": "right"
+  },
+  {
+   "n": "Raja has a whistle, a walking stick, and the happiest frown you've ever seen. He's retired. He mentions it every ten minutes. He's been here since four in the morning."
+  },
+  {
+   "s": "raja",
+   "t": "Look at that boy's elbow. Terrible. I love him.",
+   "ex": "smile"
+  },
+  {
+   "s": "raja",
+   "t": "The club wants a new team photo for the tunnel. I told them I've already got one. It only needed a bit of tape.",
+   "ex": "smile"
+  },
+  {
+   "if": "sharedArmband",
+   "go": "rshare"
+  },
+  {
+   "n": "He digs in his pocket and gives you the gold armband. It's been washed. Badly. By him."
+  },
+  {
+   "s": "raja",
+   "t": "Tenth match is over. It's yours. I'm giving it to you this time. Nobody's trading anything.",
+   "mood": "soft",
+   "ex": "smile"
+  },
+  {
+   "go": "house"
+  },
+  {
+   "label": "rshare"
+  },
+  {
+   "n": "He digs in his pocket and takes out half a gold armband, neatly cut and stitched. Savitri Aunty's work. The other half has been on your key ring since the final."
+  },
+  {
+   "s": "raja",
+   "t": "One arm each. I'm keeping mine. Go and get your own ten seasons.",
+   "mood": "soft",
+   "ex": "smile"
+  },
+  {
+   "label": "house"
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "bg": "bg_rao_house"
+  },
+  {
+   "n": "That evening. The sky-blue house has a new roof. You're standing outside it, in a blue shirt. With buttons. You've been standing here for eleven minutes."
+  },
+  {
+   "enter": "savitri",
+   "side": "right"
+  },
+  {
+   "s": "savitri",
+   "t": "Are you going to knock, or shall I bring the door out to you?"
+  },
+  {
+   "choice": [
+    {
+     "t": "\"Aunty, I've come to ask about your daughter.\"",
+     "d": "Properly. Out loud. In front of the neighbours.",
+     "fx": {
+      "savitri": 2,
+      "anjali": 2
+     },
+     "set": "askedAunty"
+    },
+    {
+     "t": "Take off your shoes. Wash your hands. Sit down.",
+     "d": "You know the order of everything.",
+     "fx": {
+      "savitri": 3
+     },
+     "set": "cameHome"
+    }
+   ]
+  },
+  {
+   "if": "cameHome",
+   "go": "home"
+  },
+  {
+   "s": "savitri",
+   "t": "Four years and four months late. Come in. The fish is getting cold.",
+   "mood": "soft"
+  },
+  {
+   "go": "light"
+  },
+  {
+   "label": "home"
+  },
+  {
+   "n": "She watches you do it: shoes, hands, chair. She puts a plate in front of you, and then a second helping. She turns away to the stove for rather a long time."
+  },
+  {
+   "s": "savitri",
+   "t": "It's the onions.",
+   "mood": "soft"
+  },
+  {
+   "label": "light"
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "bg": "bg_lighthouse"
+  },
+  {
+   "n": "Sunday. A hundred and sixty-two steps. A paper cone of roasted peanuts. The new season starts in a week, and every seat is already sold."
+  },
+  {
+   "enter": "anjali",
+   "side": "right"
+  },
+  {
+   "if": {
+    "any": [
+     "kissed",
+     "ownedLove"
+    ]
+   },
+   "go": "love"
+  },
+  {
+   "if": {
+    "rel": "anjali",
+    "min": 12
+   },
+   "go": "love"
+  },
+  {
+   "s": "anjali",
+   "t": "I've got my booth back. I've got a bigger lamp. Prakash cried.",
+   "ex": "happy"
+  },
+  {
+   "s": "anjali",
+   "t": "As for us, I'm still collecting instalments. Four years is two hundred and eight Sundays. You've done... six.",
+   "mood": "soft",
+   "ex": "happy"
+  },
+  {
+   "n": "She holds out the peanuts. She's left you half this time. That's how you know."
+  },
+  {
+   "go": "last"
+  },
+  {
+   "label": "love"
+  },
+  {
+   "s": "anjali",
+   "t": "I've been practising something new. For the booth. Do you want to hear it?",
+   "mood": "soft",
+   "ex": "happy"
+  },
+  {
+   "n": "She leans on the railing, cups her hands, and says a name to the whole bay. It's her own first name. With your last one after it. It sounds as if it's always been there."
+  },
+  {
+   "choice": [
+    {
+     "t": "Take the small ring box out of your buttoned blue shirt.",
+     "d": "You had a speech. It had jokes in it.",
+     "fx": {
+      "anjali": 3
+     },
+     "set": "proposed"
+    },
+    {
+     "t": "\"Say it again.\"",
+     "d": "You could listen to it all night.",
+     "fx": {
+      "anjali": 2
+     },
+     "set": "sayItAgain"
+    }
+   ]
+  },
+  {
+   "if": "sayItAgain",
+   "go": "again"
+  },
+  {
+   "s": "anjali",
+   "t": "Ladies and gentlemen. She said yes.",
+   "mood": "soft",
+   "ex": "tearful"
+  },
+  {
+   "n": "Behind you, the old keeper comes up the stairs with two glasses of tea. He sees the ring. \"Oh,\" he says. And this time, he stays."
+  },
+  {
+   "go": "last"
+  },
+  {
+   "label": "again"
+  },
+  {
+   "n": "She says it again. And again. The lamp comes on behind you both and goes out over the water, round and round, like something looking for a boat and finding it every time."
+  },
+  {
+   "label": "last"
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "bg": "bg_harbour_stadium"
+  },
+  {
+   "n": "Opening night. The mouth of the tunnel. On the wall, a team photo from years ago, with one small square taped back into place."
+  },
+  {
+   "n": "Above you, a microphone clicks. She doesn't pause."
+  },
+  {
+   "n": "TRADED. HATED. HOME.",
+   "reveal": true
+  },
+  {
+   "if": "finalWon",
+   "go": "endChamp"
+  },
+  {
+   "end": true,
+   "cliff": "The Trade complete: runners-up, and the city sang anyway. Replay to change who stands with you."
+  },
+  {
+   "label": "endChamp"
+  },
+  {
+   "if": "gaveArmband",
+   "go": "endGave"
+  },
+  {
+   "end": true,
+   "cliff": "The Trade complete: champions, with one armband and two captains. Replay to change who stands with you."
+  },
+  {
+   "label": "endGave"
+  },
+  {
+   "end": true,
+   "cliff": "The Trade complete: champions, and you gave Raja his team back. Replay to change who stands with you."
+  }
+ ]
+}

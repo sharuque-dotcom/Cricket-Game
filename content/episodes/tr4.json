@@ -1,0 +1,278 @@
+{
+ "id": "tr4",
+ "no": 4,
+ "book": "trade",
+ "title": "The Boy at the Harbour",
+ "art": "bg_fishing_harbour",
+ "cast": {
+  "anjali": {
+   "name": "Anjali Rao",
+   "col": "#fb7185"
+  },
+  "raja": {
+   "name": "Raja Rao",
+   "col": "#fbbf24"
+  },
+  "malini": {
+   "name": "Malini Oberoi",
+   "col": "#c4b5fd"
+  },
+  "rudra": {
+   "name": "Rudra Malhan",
+   "col": "#38bdf8"
+  },
+  "bunty": {
+   "name": "Bunty",
+   "col": "#a3e635"
+  },
+  "savitri": {
+   "name": "Savitri Aunty",
+   "col": "#f59e0b"
+  },
+  "monty": {
+   "name": "Monty Khurana",
+   "col": "#e879f9"
+  }
+ },
+ "nodes": [
+  {
+   "bg": "bg_rao_house"
+  },
+  {
+   "n": "Your day off. You buy white jasmine and the sweets she likes, and you stand outside a sky-blue house for eleven minutes before you knock."
+  },
+  {
+   "enter": "savitri",
+   "side": "right"
+  },
+  {
+   "n": "Savitri Aunty has got smaller. Or you've got taller. She's holding a ladle. She looks at the flowers, and the sweets, and last of all at you."
+  },
+  {
+   "choice": [
+    {
+     "t": "Take off your shoes.",
+     "d": "In this house, that is the order of everything.",
+     "fx": {
+      "savitri": 2
+     },
+     "set": "shoesOff"
+    },
+    {
+     "t": "\"Aunty. I'm sorry.\"",
+     "d": "You've been practising it for four years.",
+     "fx": {
+      "savitri": 1
+     },
+     "set": "saidSorry"
+    }
+   ]
+  },
+  {
+   "if": "saidSorry",
+   "go": "sorry"
+  },
+  {
+   "n": "Her eyes drop to your bare feet on her red floor. Something in her face moves, and she catches it, the way you'd catch a glass falling off a shelf."
+  },
+  {
+   "go": "door"
+  },
+  {
+   "label": "sorry"
+  },
+  {
+   "s": "savitri",
+   "t": "Sorry is for when you step on someone's foot."
+  },
+  {
+   "label": "door"
+  },
+  {
+   "s": "savitri",
+   "t": "For two weeks I cooked for five. I told people the newspapers were lying. I told the fish seller. I told the priest."
+  },
+  {
+   "s": "savitri",
+   "t": "My daughter stopped doing her voices. Did you know that? A whole year. This house was so quiet I could hear the clock.",
+   "mood": "soft"
+  },
+  {
+   "n": "She takes the jasmine. She doesn't take the sweets. She closes the door, not hard. It would have been easier if it was hard."
+  },
+  {
+   "fx": {
+    "savitri": 1
+   }
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "bg": "bg_fishing_harbour"
+  },
+  {
+   "n": "You walk down to the harbour, because your feet know the way. Raja used to bring you here at sunrise. Three sticks in wet sand. A ball that swings like a drunk uncle."
+  },
+  {
+   "n": "The sticks are still here. So is a boy with impossible hair and a very old ball. He sees you, and his mouth falls open. Then he remembers something, and shuts it."
+  },
+  {
+   "enter": "bunty",
+   "side": "left"
+  },
+  {
+   "s": "bunty",
+   "t": "Boo."
+  },
+  {
+   "s": "bunty",
+   "t": "I was at the match. I booed for three hours. I've lost my voice. This is all I've got left. Boo."
+  },
+  {
+   "choice": [
+    {
+     "t": "\"That's a good boo. Can you bowl?\"",
+     "d": "Respect where it's due.",
+     "fx": {
+      "bunty": 2
+     },
+     "set": "goodBoo"
+    },
+    {
+     "t": "Pick up the plank lying by the boats and take guard.",
+     "d": "Say it with cricket.",
+     "fx": {
+      "bunty": 1
+     },
+     "set": "tookGuard"
+    }
+   ]
+  },
+  {
+   "n": "He walks back twenty steps, past a sleeping dog, past his father's nets. He runs in barefoot. There's a sound like a bee, and the middle stick is lying on its back."
+  },
+  {
+   "n": "YOU DIDN'T EVEN SEE IT.",
+   "reveal": true
+  },
+  {
+   "s": "bunty",
+   "t": "Oh no. I've broken the captain. Wait. Good! Good, I'm happy about it!",
+   "mood": "shout"
+  },
+  {
+   "n": "He's nineteen. His name is Bunty. He mends nets in the morning and bowls to the Mariners' reserves in the afternoon, for two hundred rupees and a banana."
+  },
+  {
+   "s": "bunty",
+   "t": "Raja sir taught me the grip. He comes here every Sunday. He says one day there'll be a proper academy, right here. Free. For harbour kids. He's already picked where the taps will go."
+  },
+  {
+   "s": "bunty",
+   "t": "He said it just needs him to finish this season. I don't know why. He did a wink."
+  },
+  {
+   "th": "Finish this season. Why would an academy need him to finish a season?"
+  },
+  {
+   "choice": [
+    {
+     "t": "\"Come to the main nets tomorrow. Bowl at me.\"",
+     "d": "He's better than half your team.",
+     "fx": {
+      "bunty": 2,
+      "raja": 1
+     },
+     "set": "calledBunty"
+    },
+    {
+     "t": "\"Does Raja's knee hurt him?\"",
+     "d": "You saw the limp.",
+     "set": "askedKnee"
+    }
+   ]
+  },
+  {
+   "if": "askedKnee",
+   "go": "knee"
+  },
+  {
+   "s": "bunty",
+   "t": "The main nets? With shoes?",
+   "ex": "happy"
+  },
+  {
+   "s": "bunty",
+   "t": "I'm still going to boo you. I want that to be clear."
+  },
+  {
+   "go": "ann"
+  },
+  {
+   "label": "knee"
+  },
+  {
+   "s": "bunty",
+   "t": "He told me not to tell anybody. So I can't tell you that he puts it in a bucket of ice for an hour every night and says bad words. I can't tell you that at all."
+  },
+  {
+   "s": "bunty",
+   "t": "Also, can I bowl at you tomorrow? In the main nets? I'd still boo."
+  },
+  {
+   "set": "calledBunty"
+  },
+  {
+   "label": "ann"
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "n": "Behind you, somebody laughs. It's a short laugh, as if it got out by accident. You would know it anywhere."
+  },
+  {
+   "enter": "anjali",
+   "side": "right"
+  },
+  {
+   "s": "anjali",
+   "t": "Bowled by a boy with no shoes. I'd have paid to announce that."
+  },
+  {
+   "s": "anjali",
+   "t": "Rules. We work in the same building. You don't come to the booth. You don't come to my mother's house. You don't look up.",
+   "ex": "angry"
+  },
+  {
+   "if": "lookedUp",
+   "go": "looked"
+  },
+  {
+   "s": "anjali",
+   "t": "And if you ever bring her jasmine again, I will announce your batting average every time you walk in."
+  },
+  {
+   "go": "fin"
+  },
+  {
+   "label": "looked"
+  },
+  {
+   "s": "anjali",
+   "t": "You looked up. At the toss. In front of everyone. Don't do that again. I had to sit down.",
+   "mood": "soft"
+  },
+  {
+   "label": "fin"
+  },
+  {
+   "n": "She walks away along the boats. She's wearing small gold hoops. You bought them for her at a temple fair, for ninety rupees, when you were twenty."
+  },
+  {
+   "end": true,
+   "cliff": "She told you never to look up. She's still wearing your earrings."
+  }
+ ]
+}

@@ -1,0 +1,288 @@
+{
+ "id": "tr11",
+ "no": 11,
+ "book": "trade",
+ "title": "Nine Crore",
+ "art": "bg_rao_house",
+ "cast": {
+  "anjali": {
+   "name": "Anjali Rao",
+   "col": "#fb7185"
+  },
+  "raja": {
+   "name": "Raja Rao",
+   "col": "#fbbf24"
+  },
+  "malini": {
+   "name": "Malini Oberoi",
+   "col": "#c4b5fd"
+  },
+  "rudra": {
+   "name": "Rudra Malhan",
+   "col": "#38bdf8"
+  },
+  "bunty": {
+   "name": "Bunty",
+   "col": "#a3e635"
+  },
+  "savitri": {
+   "name": "Savitri Aunty",
+   "col": "#f59e0b"
+  },
+  "monty": {
+   "name": "Monty Khurana",
+   "col": "#e879f9"
+  }
+ },
+ "nodes": [
+  {
+   "bg": "bg_rao_house"
+  },
+  {
+   "n": "Ten o'clock. The sky-blue house has lost half its roof tiles. Every piece of paper the family owns is drying on the veranda under stones, spoons and one iron."
+  },
+  {
+   "enter": "savitri",
+   "side": "right"
+  },
+  {
+   "s": "savitri",
+   "t": "Shoes. Hands. Sit."
+  },
+  {
+   "n": "She puts a hospital bill in front of you. Raja's knee, four years ago. At the bottom it says PAID IN FULL, VIZAG MARINERS. Stapled behind it, by some tired clerk who never knew, is another page."
+  },
+  {
+   "n": "Source of funds: transfer fee. Pune Panthers. And your name."
+  },
+  {
+   "n": "YOU PAID FOR HIS KNEE.",
+   "reveal": true
+  },
+  {
+   "s": "savitri",
+   "t": "I sent that woman a box of sweets. I closed my door on you, and I sent her sweets.",
+   "mood": "soft"
+  },
+  {
+   "choice": [
+    {
+     "t": "\"Please don't tell him, Aunty.\"",
+     "d": "Two more matches. That's all he needs.",
+     "set": "beggedAunty"
+    },
+    {
+     "t": "Say nothing. Hold her hand.",
+     "d": "There's nothing left to hide.",
+     "fx": {
+      "savitri": 2
+     },
+     "set": "heldHand"
+    }
+   ]
+  },
+  {
+   "n": "The swing on the veranda creaks. There's no wind today."
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "enter": "raja",
+   "side": "right"
+  },
+  {
+   "n": "Raja is standing in the doorway with a hammer and a mouthful of roofing nails. He takes the nails out, one at a time, and puts them in his pocket."
+  },
+  {
+   "s": "raja",
+   "t": "Read it again, Maa. The bottom line.",
+   "mood": "soft"
+  },
+  {
+   "n": "She reads it again."
+  },
+  {
+   "s": "raja",
+   "t": "They told me the doctors had changed their minds. That the board had faith in me. I made a speech. I thanked the board. You were on a plane, and I thanked the BOARD.",
+   "ex": "angry"
+  },
+  {
+   "choice": [
+    {
+     "t": "\"You'd have quit. You'd never have let me do it.\"",
+     "d": "Tell him why.",
+     "fx": {
+      "raja": 1
+     },
+     "set": "youdQuit"
+    },
+    {
+     "t": "\"You gave me a room. I gave you a knee. We're even.\"",
+     "d": "Try to make it small.",
+     "fx": {
+      "raja": 1
+     },
+     "set": "evenJoke"
+    }
+   ]
+  },
+  {
+   "if": "evenJoke",
+   "go": "even"
+  },
+  {
+   "s": "raja",
+   "t": "Of course I'd have quit! That was MINE to decide! Not yours! Not hers!",
+   "mood": "shout",
+   "ex": "angry"
+  },
+  {
+   "go": "four"
+  },
+  {
+   "label": "even"
+  },
+  {
+   "s": "raja",
+   "t": "Don't. Don't you dare be funny.",
+   "mood": "shout",
+   "ex": "angry"
+  },
+  {
+   "label": "four"
+  },
+  {
+   "s": "raja",
+   "t": "Four years. I took your name off my wall. I told children not to bat like you. And you let me.",
+   "ex": "angry"
+  },
+  {
+   "s": "raja",
+   "t": "You let me hate you.",
+   "mood": "soft"
+  },
+  {
+   "n": "He crosses the veranda in three uneven steps. You think he's going to hit you. You decide to let him do it once."
+  },
+  {
+   "n": "He puts both arms around you instead, hammer and all. He smells of sawdust and sea. He's crying the way big men cry, without any practice."
+  },
+  {
+   "s": "raja",
+   "t": "Idiot. Stupid, stupid boy. My stupid boy.",
+   "mood": "soft",
+   "ex": "smile"
+  },
+  {
+   "fx": {
+    "raja": 5
+   }
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "enter": "anjali",
+   "side": "left"
+  },
+  {
+   "if": "toldAnjali",
+   "go": "knew"
+  },
+  {
+   "s": "anjali",
+   "t": "So that was it. That was the secret. I had eleven theories. One of them had a twin brother in it.",
+   "mood": "soft",
+   "ex": "tearful"
+  },
+  {
+   "go": "quit"
+  },
+  {
+   "label": "knew"
+  },
+  {
+   "s": "anjali",
+   "t": "I've known for weeks. It was killing me. I nearly said it over the stadium speakers twice.",
+   "ex": "happy"
+  },
+  {
+   "label": "quit"
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "enter": "raja",
+   "side": "right"
+  },
+  {
+   "s": "raja",
+   "t": "I should resign. Today. I've been playing on somebody else's life."
+  },
+  {
+   "choice": [
+    {
+     "t": "\"Then I left for nothing. Finish it, Raja bhai. Ten matches. For the harbour.\"",
+     "d": "Give him a reason he can't argue with.",
+     "fx": {
+      "raja": 1,
+      "bunty": 1
+     },
+     "set": "forHarbour"
+    },
+    {
+     "t": "\"If you resign, she wins twice.\"",
+     "d": "Make him angry again. It suits him.",
+     "fx": {
+      "raja": 1
+     },
+     "set": "winsTwice"
+    }
+   ]
+  },
+  {
+   "n": "He looks at the bill. He looks at his knee. He looks out at the harbour, where a boy in odd shoes is already pushing three new sticks into the sand."
+  },
+  {
+   "s": "raja",
+   "t": "Two matches. Then I sleep for a year.",
+   "ex": "smile"
+  },
+  {
+   "s": "raja",
+   "t": "And you and I bat together. The way I taught you. Let her try to stop that.",
+   "ex": "smile"
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "enter": "savitri",
+   "side": "left"
+  },
+  {
+   "s": "savitri",
+   "t": "Good. That's settled. Now somebody explain to me why my daughter came home at six in the morning smelling of lighthouse."
+  },
+  {
+   "n": "Raja's head turns towards you, very slowly, like a tank."
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "phone": "Monty Khurana LIVE",
+   "msgs": [
+    {
+     "t": "TONIGHT at 9: THE PHOTOS! The captain! The legend's SISTER! Was she the REAL trade?"
+    }
+   ]
+  },
+  {
+   "end": true,
+   "cliff": "Raja has forgiven you. Malini has just run out of secrets, so she's started selling photographs."
+  }
+ ]
+}

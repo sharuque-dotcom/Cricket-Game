@@ -1,0 +1,248 @@
+{
+ "id": "tr2",
+ "no": 2,
+ "book": "trade",
+ "title": "The Spare Room",
+ "art": "bg_rao_house",
+ "cast": {
+  "anjali": {
+   "name": "Anjali Rao",
+   "col": "#fb7185"
+  },
+  "raja": {
+   "name": "Raja Rao",
+   "col": "#fbbf24"
+  },
+  "malini": {
+   "name": "Malini Oberoi",
+   "col": "#c4b5fd"
+  },
+  "rudra": {
+   "name": "Rudra Malhan",
+   "col": "#38bdf8"
+  },
+  "bunty": {
+   "name": "Bunty",
+   "col": "#a3e635"
+  },
+  "savitri": {
+   "name": "Savitri Aunty",
+   "col": "#f59e0b"
+  },
+  "monty": {
+   "name": "Monty Khurana",
+   "col": "#e879f9"
+  }
+ },
+ "nodes": [
+  {
+   "bg": "bg_rao_house"
+  },
+  {
+   "n": "Eight years ago. You're nineteen. One bag, one bat, and an address written on the back of a bus ticket."
+  },
+  {
+   "n": "The Mariners have signed you for the smallest amount the rules allow. It doesn't cover rent. So the captain says: my mother has a spare room."
+  },
+  {
+   "enter": "savitri",
+   "side": "right"
+  },
+  {
+   "s": "savitri",
+   "t": "This is him? He's thin. Raja, you said a batter. This is a bat."
+  },
+  {
+   "s": "savitri",
+   "t": "Shoes off. Hands. Then food. In this house, that is the order of everything."
+  },
+  {
+   "n": "Lemon rice, fried fish, and a second helping you didn't ask for. Then a third. It's the first time in a year that you've been full."
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "enter": "anjali",
+   "side": "left"
+  },
+  {
+   "n": "A girl your age is sitting on the swing, reading yesterday's newspaper out loud in the voice of a cricket commentator."
+  },
+  {
+   "s": "anjali",
+   "t": "And the price of onions goes up, up, it's in the air, will anybody catch it, no! Dropped by the government!",
+   "mood": "shout",
+   "ex": "happy"
+  },
+  {
+   "s": "anjali",
+   "t": "Hello. You're in my study room. I hope you fail at everything."
+  },
+  {
+   "choice": [
+    {
+     "t": "\"Do the weather report.\"",
+     "d": "You want to hear more.",
+     "fx": {
+      "anjali": 2
+     },
+     "set": "weather"
+    },
+    {
+     "t": "\"I can sleep on the veranda.\"",
+     "d": "You were raised properly.",
+     "fx": {
+      "savitri": 1,
+      "anjali": 1
+     },
+     "set": "veranda"
+    }
+   ]
+  },
+  {
+   "if": "veranda",
+   "go": "ver"
+  },
+  {
+   "s": "anjali",
+   "t": "Cloudy, with a ninety per cent chance of a boy eating all our fish.",
+   "ex": "happy"
+  },
+  {
+   "go": "years"
+  },
+  {
+   "label": "ver"
+  },
+  {
+   "s": "anjali",
+   "t": "Oh no. He's nice. Maa, he's nice, it's a disaster, I had a whole plan.",
+   "ex": "happy"
+  },
+  {
+   "label": "years"
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "n": "Four years go by like that. Raja throws you two hundred balls every morning. Savitri Aunty puts oil in your hair when you score a duck. They never once call you a guest."
+  },
+  {
+   "bg": "bg_lighthouse"
+  },
+  {
+   "n": "And every Sunday, a hundred and sixty-two steps. The old lighthouse on the hill. The keeper is half deaf and thinks you're both there for the view."
+  },
+  {
+   "enter": "anjali",
+   "side": "right"
+  },
+  {
+   "s": "anjali",
+   "t": "One day I'll be up there. See the stadium? That glass box. I'll say all the names. Raja's. Yours. Forty thousand people will go quiet so they can hear me."
+  },
+  {
+   "s": "anjali",
+   "t": "I've been practising yours. Do you want to hear it?",
+   "mood": "soft"
+  },
+  {
+   "n": "She leans on the railing, cups her hands, and says your name to the whole bay. It has never sounded like that before. It has never sounded like that since."
+  },
+  {
+   "choice": [
+    {
+     "t": "Kiss her.",
+     "d": "You're twenty-three. The sun is going down. Come on.",
+     "fx": {
+      "anjali": 2
+     },
+     "set": "kissedThen"
+    },
+    {
+     "t": "\"Say it again.\"",
+     "d": "You could listen to it all night.",
+     "fx": {
+      "anjali": 1
+     },
+     "set": "sayAgain"
+    }
+   ]
+  },
+  {
+   "if": "sayAgain",
+   "go": "again"
+  },
+  {
+   "n": "It's clumsy and it tastes of roasted peanuts. She laughs in the middle of it. Neither of you hears the keeper come up, say \"Oh,\" and go back down."
+  },
+  {
+   "go": "promise"
+  },
+  {
+   "label": "again"
+  },
+  {
+   "n": "She says it again. And again, softer, until it isn't an announcement any more. Her head is on your shoulder. Neither of you moves until the lamp comes on."
+  },
+  {
+   "label": "promise"
+  },
+  {
+   "s": "anjali",
+   "t": "Next Sunday I'm telling Maa. About us. Wear a shirt with buttons.",
+   "ex": "happy"
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "n": "THERE WAS NO NEXT SUNDAY.",
+   "reveal": true
+  },
+  {
+   "bg": "bg_airport_gate"
+  },
+  {
+   "n": "Thursday. 1:40 AM. The airport, nearly empty. A Pune Panthers contract in your bag, and a phone with nineteen missed calls."
+  },
+  {
+   "n": "By sunrise it's everywhere. MARINERS' GOLDEN BOY WALKS OUT FOR NINE CRORE. By noon, somebody has thrown paint at the poster of you outside the fish market."
+  },
+  {
+   "phone": "Anjali",
+   "msgs": [
+    {
+     "t": "Tell me it isn't true."
+    },
+    {
+     "t": "Tell me it's true but there's a reason. I'll take a reason."
+    },
+    {
+     "t": "Maa has made your lunch. She doesn't believe the news. What do I tell her?"
+    }
+   ]
+  },
+  {
+   "th": "There was a reason. I gave my word I would never say it. I typed \"I'm sorry\" eleven times and never sent it."
+  },
+  {
+   "n": "You take the SIM card out. You get on the plane."
+  },
+  {
+   "bg": "bg_stadium_tunnel"
+  },
+  {
+   "n": "Now. The rain has stopped. Forty thousand people are waiting to boo you again."
+  },
+  {
+   "n": "On the wall of the tunnel is a team photo from five years ago. Raja in the middle. And beside him, a neat square hole where somebody has cut you out with a blade."
+  },
+  {
+   "end": true,
+   "cliff": "You left without a word, and let a whole city believe it was for money. It wasn't."
+  }
+ ]
+}

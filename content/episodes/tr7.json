@@ -1,0 +1,261 @@
+{
+ "id": "tr7",
+ "no": 7,
+ "book": "trade",
+ "title": "One Reason",
+ "art": "bg_lighthouse",
+ "cast": {
+  "anjali": {
+   "name": "Anjali Rao",
+   "col": "#fb7185"
+  },
+  "raja": {
+   "name": "Raja Rao",
+   "col": "#fbbf24"
+  },
+  "malini": {
+   "name": "Malini Oberoi",
+   "col": "#c4b5fd"
+  },
+  "rudra": {
+   "name": "Rudra Malhan",
+   "col": "#38bdf8"
+  },
+  "bunty": {
+   "name": "Bunty",
+   "col": "#a3e635"
+  },
+  "savitri": {
+   "name": "Savitri Aunty",
+   "col": "#f59e0b"
+  },
+  "monty": {
+   "name": "Monty Khurana",
+   "col": "#e879f9"
+  }
+ },
+ "nodes": [
+  {
+   "bg": "bg_lighthouse"
+  },
+  {
+   "n": "A hundred and sixty-two steps. You count them again. The keeper is fully deaf now. He looks at you, looks at his watch, and holds up four fingers. Four years. You're late."
+  },
+  {
+   "enter": "anjali",
+   "side": "right"
+  },
+  {
+   "n": "She's at the railing in the orange kurta, with a paper cone of roasted peanuts. She's eaten most of them. That's how you know she's nervous."
+  },
+  {
+   "s": "anjali",
+   "t": "I had a speech. I've been writing it for four years. It had jokes in it."
+  },
+  {
+   "s": "anjali",
+   "t": "Did you know I sat here that Sunday? In case it was a mistake. I wore the blue dress. The keeper brought me tea. He didn't know what to say, so he told me about whales.",
+   "mood": "soft",
+   "ex": "tearful"
+  },
+  {
+   "s": "anjali",
+   "t": "So. One reason. Was it the money?"
+  },
+  {
+   "th": "Four years ago. Malini's office. \"Raja's knee is finished. The board wants him gone. No pension, no farewell. Unless you go instead. Pune will pay nine crore for you, and that pays for his operation and three more seasons.\""
+  },
+  {
+   "th": "\"But he must never know. You know what he's like. If he hears it, he'll resign the same day.\" She was right about that. That's the thing about Malini. She's always right about one thing."
+  },
+  {
+   "choice": [
+    {
+     "t": "Tell her everything.",
+     "d": "She waited in a blue dress. She's owed.",
+     "fx": {
+      "anjali": 3
+     },
+     "set": "toldAnjali"
+    },
+    {
+     "t": "\"It wasn't the money. I can't tell you the rest.\"",
+     "d": "Protect Raja. Even from her.",
+     "fx": {
+      "anjali": 1
+     },
+     "set": "keptSecret"
+    }
+   ]
+  },
+  {
+   "if": "keptSecret",
+   "go": "kept"
+  },
+  {
+   "n": "So you tell her. The tea. The knee. The nine crore. You tell it badly, in the wrong order. When you get to the airport, your voice does something embarrassing."
+  },
+  {
+   "n": "She doesn't say anything for so long that the lamp comes on behind her."
+  },
+  {
+   "s": "anjali",
+   "t": "He had that operation. We thought the club was being kind. Maa sent Malini a box of sweets.",
+   "ex": "tearful"
+  },
+  {
+   "s": "anjali",
+   "t": "You let us hate you. For four years you let me hate you, and you never even...",
+   "ex": "angry"
+  },
+  {
+   "choice": [
+    {
+     "t": "\"If you'd known, he'd have known. You can't keep a straight face.\"",
+     "d": "It's true. She can't.",
+     "fx": {
+      "anjali": 1
+     },
+     "set": "straightFace"
+    },
+    {
+     "t": "\"I thought about telling you every single day.\"",
+     "d": "Also true.",
+     "fx": {
+      "anjali": 1
+     },
+     "set": "everyDay"
+    }
+   ]
+  },
+  {
+   "s": "anjali",
+   "t": "You stupid, stupid, noble idiot.",
+   "mood": "soft",
+   "ex": "tearful"
+  },
+  {
+   "s": "anjali",
+   "t": "He can't find out now. He'd walk away from cricket tomorrow. We have to wait till the season's over. Promise me."
+  },
+  {
+   "go": "near"
+  },
+  {
+   "label": "kept"
+  },
+  {
+   "n": "She looks at you the way she used to look at a crossword."
+  },
+  {
+   "s": "anjali",
+   "t": "It wasn't the money. And you can't tell me. So it's somebody else's secret."
+  },
+  {
+   "s": "anjali",
+   "t": "You were always a terrible liar. You go red here.",
+   "mood": "soft"
+  },
+  {
+   "n": "She touches the side of your neck with one finger. You're fairly sure you go red everywhere."
+  },
+  {
+   "s": "anjali",
+   "t": "Fine. I'll work it out myself. I'm very good at reading out things people don't want read out."
+  },
+  {
+   "label": "near"
+  },
+  {
+   "bg": "ev_lighthouse_kiss"
+  },
+  {
+   "n": "The wind comes up off the bay. Her hair is in your face. She has one hand flat on your chest, as if she's checking that there's somebody in there."
+  },
+  {
+   "choice": [
+    {
+     "t": "Kiss her.",
+     "d": "Four years late. A hundred and sixty-two steps. Now.",
+     "cost": 25,
+     "fx": {
+      "anjali": 4
+     },
+     "set": "kissed"
+    },
+    {
+     "t": "Rest your forehead on hers.",
+     "d": "This is already more than you deserve.",
+     "fx": {
+      "anjali": 2
+     },
+     "set": "foreheads"
+    },
+    {
+     "t": "Step back. \"Your brother would kill me.\"",
+     "d": "He would.",
+     "set": "steppedBack"
+    }
+   ]
+  },
+  {
+   "if": "kissed",
+   "go": "kiss"
+  },
+  {
+   "if": "steppedBack",
+   "go": "back"
+  },
+  {
+   "n": "You stand like that until the lamp has gone round nineteen times. You know, because she's counting under her breath."
+  },
+  {
+   "s": "anjali",
+   "t": "This doesn't mean anything. I'm just cold.",
+   "mood": "soft",
+   "ex": "happy"
+  },
+  {
+   "go": "fin"
+  },
+  {
+   "label": "back"
+  },
+  {
+   "s": "anjali",
+   "t": "He'd need to get in line. My mother has a ladle.",
+   "ex": "happy"
+  },
+  {
+   "n": "But she doesn't move away. For a while you both look at the stadium, small and bright by the water, like something you could pick up and put in your pocket."
+  },
+  {
+   "go": "fin"
+  },
+  {
+   "label": "kiss"
+  },
+  {
+   "n": "This time neither of you is clumsy. It still tastes of peanuts. Down in the bay, a ship sounds its horn, and she laughs against your mouth."
+  },
+  {
+   "s": "anjali",
+   "t": "That was for the reason. I'm still angry about the four years. You'll be paying that off in instalments.",
+   "mood": "soft",
+   "ex": "happy"
+  },
+  {
+   "label": "fin"
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "n": "Neither of you looks down. If you did, you'd see a motorbike parked by the gate, and a man with a long lens, changing his film card."
+  },
+  {
+   "end": true,
+   "cliff": "You finally have her back. And somebody just took a photograph of it."
+  }
+ ]
+}

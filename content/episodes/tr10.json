@@ -1,0 +1,275 @@
+{
+ "id": "tr10",
+ "no": 10,
+ "book": "trade",
+ "title": "Landfall",
+ "art": "ev_cyclone",
+ "cast": {
+  "anjali": {
+   "name": "Anjali Rao",
+   "col": "#fb7185"
+  },
+  "raja": {
+   "name": "Raja Rao",
+   "col": "#fbbf24"
+  },
+  "malini": {
+   "name": "Malini Oberoi",
+   "col": "#c4b5fd"
+  },
+  "rudra": {
+   "name": "Rudra Malhan",
+   "col": "#38bdf8"
+  },
+  "bunty": {
+   "name": "Bunty",
+   "col": "#a3e635"
+  },
+  "savitri": {
+   "name": "Savitri Aunty",
+   "col": "#f59e0b"
+  },
+  "monty": {
+   "name": "Monty Khurana",
+   "col": "#e879f9"
+  }
+ },
+ "nodes": [
+  {
+   "bg": "bg_fishing_harbour"
+  },
+  {
+   "n": "Nine at night. The sea has come up over the steps. The rope rectangle, the three sticks and the paper label that said TAPS are all gone."
+  },
+  {
+   "n": "Fifty boats are in. One isn't. It's a yellow one, with a painted eye on the front. Bunty took it out to look for his father. His father came home by road an hour ago."
+  },
+  {
+   "enter": "raja",
+   "side": "right"
+  },
+  {
+   "s": "raja",
+   "t": "There. Past the wall. I can see his torch.",
+   "mood": "shout"
+  },
+  {
+   "s": "raja",
+   "t": "If we get a rope on her we can pull. I need two people. I've got one leg. So let's say one and a half."
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "choice": [
+    {
+     "t": "Tie the rope round your own waist and go in.",
+     "d": "You can swim. He can't, not with that knee.",
+     "fx": {
+      "bunty": 3,
+      "raja": 2
+     },
+     "set": "wentIn"
+    },
+    {
+     "t": "Get the fishermen into one long line. Everybody on the rope.",
+     "d": "Be a captain.",
+     "fx": {
+      "bunty": 2,
+      "raja": 1
+     },
+     "set": "madeLine"
+    }
+   ]
+  },
+  {
+   "bg": "ev_cyclone"
+  },
+  {
+   "if": "madeLine",
+   "go": "line"
+  },
+  {
+   "n": "The water is black and very loud and tastes of diesel. You go under twice. The third time your hand hits wood, and a face with impossible hair looks over the side at you."
+  },
+  {
+   "s": "bunty",
+   "t": "CAPTAIN? What are YOU doing here? Boo! I mean, help!",
+   "mood": "shout"
+  },
+  {
+   "go": "pull"
+  },
+  {
+   "label": "line"
+  },
+  {
+   "n": "You shout, and they come. Thirty fishermen who have booed you all season put their hands on the rope behind yours. The best thrower in the village throws. The third time, the boy catches it."
+  },
+  {
+   "s": "bunty",
+   "t": "I CAUGHT IT! CAPTAIN! DID YOU SEE? ONE HAND!",
+   "mood": "shout"
+  },
+  {
+   "label": "pull"
+  },
+  {
+   "n": "Then you pull. Raja is in front of you. You can see his bad leg shaking. Neither of you lets go. He starts counting, the way he used to at six in the morning. \"Two hundred balls. Come on. One. Two.\""
+  },
+  {
+   "n": "AT A HUNDRED AND FORTY, THE BOAT HITS SAND.",
+   "reveal": true
+  },
+  {
+   "n": "Bunty falls out of it into both your arms. All three of you go down in the shallow water in one heap. Somebody is laughing. It might be Raja."
+  },
+  {
+   "bg": "bg_harbour_stadium"
+  },
+  {
+   "n": "The stadium, midnight. Nine thousand people are sleeping in the corridors. There are babies in the scoreboard room, and goats in the visitors' dressing room, which everyone agrees is fair."
+  },
+  {
+   "enter": "savitri",
+   "side": "left"
+  },
+  {
+   "n": "Savitri Aunty has taken over the kitchen on the ground floor. She has been cooking for six hours. She sees you, soaked and shivering, at the end of the line with a steel plate."
+  },
+  {
+   "s": "savitri",
+   "t": "Hands."
+  },
+  {
+   "n": "You show her your hands. The rope has taken the skin off both palms. She looks at them for a long time. Then she puts down the ladle, sits you on a rice sack, and feeds you herself, like you're nineteen."
+  },
+  {
+   "s": "savitri",
+   "t": "You've got thin again. What do they give you in Pune? Air?",
+   "mood": "soft"
+  },
+  {
+   "fx": {
+    "savitri": 3
+   }
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "bg": "bg_lighthouse"
+  },
+  {
+   "n": "Five in the morning. The wind has gone. Anjali has been on the microphone for eleven hours, and her voice is a thread. She points at the hill. You climb a hundred and sixty-two steps without speaking."
+  },
+  {
+   "enter": "anjali",
+   "side": "right"
+  },
+  {
+   "s": "anjali",
+   "t": "Somebody told me you were in the water. I was reading out a list of missing children. I had to keep going. I read out forty names, and all I could hear was yours.",
+   "mood": "soft",
+   "ex": "tearful"
+  },
+  {
+   "s": "anjali",
+   "t": "So here's the weather report. I love you. It's very inconvenient. It's likely to continue.",
+   "mood": "soft",
+   "ex": "tearful"
+  },
+  {
+   "bg": "ev_lighthouse_kiss"
+  },
+  {
+   "choice": [
+    {
+     "t": "\"I never stopped. Not for one Sunday.\"",
+     "d": "Say it. Then hold on to her.",
+     "fx": {
+      "anjali": 3
+     },
+     "set": "saidLove"
+    },
+    {
+     "t": "Kiss her until the sun comes up.",
+     "d": "She's lost her voice anyway.",
+     "cost": 25,
+     "fx": {
+      "anjali": 5
+     },
+     "set": "kissed"
+    },
+    {
+     "t": "\"When this season's over, I'm knocking on your mother's door. Properly.\"",
+     "d": "With a shirt with buttons.",
+     "fx": {
+      "anjali": 3,
+      "savitri": 1
+     },
+     "set": "promisedDoor"
+    }
+   ]
+  },
+  {
+   "if": "kissed",
+   "go": "sun"
+  },
+  {
+   "if": "promisedDoor",
+   "go": "door"
+  },
+  {
+   "s": "anjali",
+   "t": "Two hundred and eight Sundays. I counted too.",
+   "mood": "soft",
+   "ex": "tearful"
+  },
+  {
+   "go": "fin"
+  },
+  {
+   "label": "door"
+  },
+  {
+   "s": "anjali",
+   "t": "Wear the blue one. She likes blue. Raja will want to hit you. Let him do it once.",
+   "mood": "soft",
+   "ex": "happy"
+  },
+  {
+   "go": "fin"
+  },
+  {
+   "label": "sun"
+  },
+  {
+   "n": "The sun comes up. The old keeper comes up too, with two glasses of tea, sees you both, says \"Oh,\" and goes back down. Four years later, his timing is still perfect."
+  },
+  {
+   "label": "fin"
+  },
+  {
+   "exit": "all"
+  },
+  {
+   "n": "Below you, the whole bay is gold and broken. Roofs in the road. Boats in the trees. And a long line of people is already walking down the hill with brooms."
+  },
+  {
+   "phone": "Savitri Aunty",
+   "msgs": [
+    {
+     "t": "Come to the house at ten. Alone."
+    },
+    {
+     "t": "My cupboard got wet in the storm. I've found something in Raja's hospital papers."
+    }
+   ]
+  },
+  {
+   "end": true,
+   "cliff": "The storm opened an old cupboard. Your secret was in it."
+  }
+ ]
+}
