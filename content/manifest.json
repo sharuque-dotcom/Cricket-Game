@@ -106,14 +106,22 @@
     {
       "id": "trade",
       "title": "The Trade",
-      "genre": "Rivalry",
-      "blurb": "Traded back as captain over a legend. Every stadium boos.",
+      "genre": "Rivalry · Romance",
+      "blurb": "Traded back as captain over a legend. Forty thousand people boo. The voice that says your name is the girl you left.",
       "tags": [
         "cricket",
-        "rivalry"
+        "rivalry",
+        "romance"
       ],
       "art": "cover_trade",
-      "live": false
+      "live": false,
+      "rel": {
+        "anjali": "Anjali",
+        "raja": "Raja",
+        "savitri": "Savitri Aunty",
+        "bunty": "Bunty",
+        "rudra": "Rudra"
+      }
     }
   ],
   "episodes": [
@@ -620,6 +628,102 @@
       "no": 16,
       "file": "episodes/bn16.json",
       "rev": 1
+    },
+    {
+      "id": "tr1",
+      "no": 1,
+      "file": "episodes/tr1.json",
+      "rev": 1
+    },
+    {
+      "id": "tr2",
+      "no": 2,
+      "file": "episodes/tr2.json",
+      "rev": 1
+    },
+    {
+      "id": "tr3",
+      "no": 3,
+      "file": "episodes/tr3.json",
+      "rev": 1
+    },
+    {
+      "id": "tr4",
+      "no": 4,
+      "file": "episodes/tr4.json",
+      "rev": 1
+    },
+    {
+      "id": "tr5",
+      "no": 5,
+      "file": "episodes/tr5.json",
+      "rev": 1
+    },
+    {
+      "id": "tr6",
+      "no": 6,
+      "file": "episodes/tr6.json",
+      "rev": 1
+    },
+    {
+      "id": "tr7",
+      "no": 7,
+      "file": "episodes/tr7.json",
+      "rev": 1
+    },
+    {
+      "id": "tr8",
+      "no": 8,
+      "file": "episodes/tr8.json",
+      "rev": 1
+    },
+    {
+      "id": "tr9",
+      "no": 9,
+      "file": "episodes/tr9.json",
+      "rev": 1
+    },
+    {
+      "id": "tr10",
+      "no": 10,
+      "file": "episodes/tr10.json",
+      "rev": 1
+    },
+    {
+      "id": "tr11",
+      "no": 11,
+      "file": "episodes/tr11.json",
+      "rev": 1
+    },
+    {
+      "id": "tr12",
+      "no": 12,
+      "file": "episodes/tr12.json",
+      "rev": 1
+    },
+    {
+      "id": "tr13",
+      "no": 13,
+      "file": "episodes/tr13.json",
+      "rev": 1
+    },
+    {
+      "id": "tr14",
+      "no": 14,
+      "file": "episodes/tr14.json",
+      "rev": 1
+    },
+    {
+      "id": "tr15",
+      "no": 15,
+      "file": "episodes/tr15.json",
+      "rev": 1
+    },
+    {
+      "id": "tr16",
+      "no": 16,
+      "file": "episodes/tr16.json",
+      "rev": 1
     }
   ],
   "fallback": {
@@ -685,7 +789,17 @@
     "ev_sting": "bg_hotel_lobby",
     "ev_kavya_rain": "bg_street_dusk",
     "ev_haystack_fire": "bg_burnt_stall",
-    "ev_unmask": "bd_stadium_night"
+    "ev_unmask": "bd_stadium_night",
+    "bg_harbour_stadium": "bd_stadium_night",
+    "bg_lighthouse": "bg_street_dusk",
+    "bg_rao_house": "bg_home",
+    "bg_mariners_dressing": "bg_dressing_room",
+    "bg_announcer_booth": "bg_newsroom",
+    "bg_fishing_harbour": "bd_maidan",
+    "ev_boo": "bd_stadium_night",
+    "ev_lighthouse_kiss": "bg_street_dusk",
+    "ev_cyclone": "bg_street_dusk",
+    "ev_armband": "bd_stadium_night"
   },
   "fx": {
     "ev_the_call": "dust",
@@ -747,7 +861,17 @@
     "ev_sting": "dust",
     "ev_kavya_rain": "rain",
     "ev_haystack_fire": "embers",
-    "ev_unmask": "bokeh"
+    "ev_unmask": "bokeh",
+    "bg_harbour_stadium": "bokeh",
+    "bg_lighthouse": "bokeh",
+    "bg_rao_house": "dust",
+    "bg_mariners_dressing": "dust",
+    "bg_announcer_booth": "bokeh",
+    "bg_fishing_harbour": "dust",
+    "ev_boo": "bokeh",
+    "ev_lighthouse_kiss": "bokeh",
+    "ev_cyclone": "rain",
+    "ev_armband": "bokeh"
   },
   "day": [
     "bg_academy_nets",
@@ -762,7 +886,8 @@
     "ev_snake_boat_race",
     "bg_lakshmi_new",
     "bg_brick_kiln",
-    "bg_farmhouse"
+    "bg_farmhouse",
+    "bg_fishing_harbour"
   ],
   "amb": {
     "ev_the_call": "stall",
@@ -824,7 +949,17 @@
     "ev_sting": "room",
     "ev_kavya_rain": "rain",
     "ev_haystack_fire": "night",
-    "ev_unmask": "night"
+    "ev_unmask": "night",
+    "bg_harbour_stadium": "night",
+    "bg_lighthouse": "night",
+    "bg_rao_house": "room",
+    "bg_mariners_dressing": "room",
+    "bg_announcer_booth": "room",
+    "bg_fishing_harbour": "maidan",
+    "ev_boo": "night",
+    "ev_lighthouse_kiss": "night",
+    "ev_cyclone": "rain",
+    "ev_armband": "night"
   },
   "art": {
     "bg_academy_nets": "img/bg_academy_nets.webp",
@@ -2488,6 +2623,16 @@
     "ev_sting": "tense",
     "ev_kavya_rain": "romance",
     "ev_haystack_fire": "tense",
-    "ev_unmask": "stadium"
+    "ev_unmask": "stadium",
+    "bg_harbour_stadium": "stadium",
+    "bg_lighthouse": "romance",
+    "bg_rao_house": "calm",
+    "bg_mariners_dressing": "tense",
+    "bg_announcer_booth": "romance",
+    "bg_fishing_harbour": "calm",
+    "ev_boo": "tense",
+    "ev_lighthouse_kiss": "romance",
+    "ev_cyclone": "tense",
+    "ev_armband": "stadium"
   }
 }

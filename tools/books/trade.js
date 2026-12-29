@@ -468,7 +468,7 @@ ep('One Reason', 'bg_lighthouse', [
   s('anjali', `That was for the reason. I'm still angry about the four years. You'll be paying that off in instalments.`, { mood: 'soft', ex: 'happy' }),
   lb('fin'),
   off(),
-  n(`Neither of you looks down. If you did, you'd see a motorbike parked by the gate, and a man with a long lens, changing his film card.`),
+  n(`Neither of you looks down. If you did, you'd see a motorbike parked by the gate, and a man with a long lens, changing his memory card.`),
   end(`You finally have her back. And somebody just took a photograph of it.`),
 ]);
 
