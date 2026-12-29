@@ -1591,6 +1591,86 @@
         "ep": "bn16",
         "file": "i18n/hinglish/bn16.json",
         "rev": 1
+      },
+      {
+        "ep": "tr1",
+        "file": "i18n/hinglish/tr1.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr2",
+        "file": "i18n/hinglish/tr2.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr3",
+        "file": "i18n/hinglish/tr3.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr4",
+        "file": "i18n/hinglish/tr4.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr5",
+        "file": "i18n/hinglish/tr5.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr6",
+        "file": "i18n/hinglish/tr6.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr7",
+        "file": "i18n/hinglish/tr7.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr8",
+        "file": "i18n/hinglish/tr8.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr9",
+        "file": "i18n/hinglish/tr9.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr10",
+        "file": "i18n/hinglish/tr10.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr11",
+        "file": "i18n/hinglish/tr11.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr12",
+        "file": "i18n/hinglish/tr12.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr13",
+        "file": "i18n/hinglish/tr13.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr14",
+        "file": "i18n/hinglish/tr14.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr15",
+        "file": "i18n/hinglish/tr15.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr16",
+        "file": "i18n/hinglish/tr16.json",
+        "rev": 1
       }
     ],
     "manglish": [
@@ -2073,6 +2153,86 @@
         "ep": "bn16",
         "file": "i18n/manglish/bn16.json",
         "rev": 1
+      },
+      {
+        "ep": "tr1",
+        "file": "i18n/manglish/tr1.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr2",
+        "file": "i18n/manglish/tr2.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr3",
+        "file": "i18n/manglish/tr3.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr4",
+        "file": "i18n/manglish/tr4.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr5",
+        "file": "i18n/manglish/tr5.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr6",
+        "file": "i18n/manglish/tr6.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr7",
+        "file": "i18n/manglish/tr7.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr8",
+        "file": "i18n/manglish/tr8.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr9",
+        "file": "i18n/manglish/tr9.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr10",
+        "file": "i18n/manglish/tr10.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr11",
+        "file": "i18n/manglish/tr11.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr12",
+        "file": "i18n/manglish/tr12.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr13",
+        "file": "i18n/manglish/tr13.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr14",
+        "file": "i18n/manglish/tr14.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr15",
+        "file": "i18n/manglish/tr15.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr16",
+        "file": "i18n/manglish/tr16.json",
+        "rev": 1
       }
     ],
     "banglish": [
@@ -2554,6 +2714,86 @@
       {
         "ep": "bn16",
         "file": "i18n/banglish/bn16.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr1",
+        "file": "i18n/banglish/tr1.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr2",
+        "file": "i18n/banglish/tr2.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr3",
+        "file": "i18n/banglish/tr3.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr4",
+        "file": "i18n/banglish/tr4.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr5",
+        "file": "i18n/banglish/tr5.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr6",
+        "file": "i18n/banglish/tr6.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr7",
+        "file": "i18n/banglish/tr7.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr8",
+        "file": "i18n/banglish/tr8.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr9",
+        "file": "i18n/banglish/tr9.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr10",
+        "file": "i18n/banglish/tr10.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr11",
+        "file": "i18n/banglish/tr11.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr12",
+        "file": "i18n/banglish/tr12.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr13",
+        "file": "i18n/banglish/tr13.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr14",
+        "file": "i18n/banglish/tr14.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr15",
+        "file": "i18n/banglish/tr15.json",
+        "rev": 1
+      },
+      {
+        "ep": "tr16",
+        "file": "i18n/banglish/tr16.json",
         "rev": 1
       }
     ]
